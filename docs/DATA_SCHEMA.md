@@ -48,6 +48,7 @@ O CSV é aceito pelo validador para exportações intermediárias do FO4Edit/xEd
 1. A quest precisa ter fim (`IsCompleted()` possível). Se for repetível ou radiant, não entra. Excluídos por isso: `Amoral Combat` (repetível) e `Shipbreaker` (EditorID `DLC03WorkshopRadiantOwned05`, radiant).
 2. A quest precisa ser iniciável de forma independente; caminhos alternativos de falha (ex.: `Burning Cover`) ficam fora.
 3. Não use hubs de diálogo (`Dialogue*` sem objetivo real), quests de ponteiro (`*QuestPointers`, ex.: `Acadian Ideals`, `What Atom Requires`) nem quests que compartilham FormID com outros usos.
+4. Confirme sempre o par FormID + EditorID no FO4Edit: a wiki às vezes lista FormIDs de objetos relacionados em vez do registro `QUST`. Foi o caso de `Message in a Bottle` (6 notas de garrafa na wiki; a quest real é `DNMessageInABottleQuest`, FormID `001DA041`). Use `scripts/xedit/DumpQuests.pas` + `scripts/xedit/verify_against_dump.py` para reconferir.
 4. Cada entrada recebe exatamente um Map Marker neutro; duas entradas podem compartilhar o mesmo local físico, mas não a mesma referência.
 5. `name` e `start_location` existem só no repositório. No jogo, todo marcador se chama `Ponto de Interesse`.
 
@@ -80,7 +81,8 @@ DN015,000284BC,Fallout4.esm,side,secondary,Cambridge Polymer Labs,Cambridge Poly
 
 ## Estado atual dos lotes
 
-- `quests_data.json`: 92 entradas, todas `Fallout4.esm`, todas `is_radiant: false`.
+- `quests_data.json`: 87 entradas, todas `Fallout4.esm`, todas `is_radiant: false`.
 - `quests_data_dlc.json`: 27 entradas (23 `DLCCoast.esm`, 4 `DLCNukaWorld.esm`), todas `is_radiant: false`. Automatron não tem side quests finitas e ficou fora.
 - `start_cell` e `approx_coords` ainda `null` em todas as entradas.
-- FormIDs e EditorIDs vieram do Fallout Wiki (CC BY-SA 4.0) e de gamerguides.com, e ainda não foram conferidos contra os ESMs locais nem contra o Unofficial Patch. O UP pode alterar registros e FormIDs; confirme no FO4Edit antes de publicar.
+- FormIDs e EditorIDs vieram do Fallout Wiki (CC BY-SA 4.0) e de gamerguides.com.
+- **Conferido com FO4Edit 4.1.5f em 26/12/2026:** 87/87 e 27/27 entradas conferem com o dump de `QUST` (`scripts/xedit/DumpQuests.pas` + `scripts/xedit/verify_against_dump.py`). O dump foi feito com o load order ativo do usuário, que inclui o Unofficial Fallout 4 Patch; os dados continuam apontando para os plugins de origem.

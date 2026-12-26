@@ -30,7 +30,7 @@ Crie uma quest para cada arquivo de dados. O limite é de 128 entradas por quest
 
 | Quest | Arquivo de dados | Entradas |
 | --- | --- | --- |
-| `UQM_QuestController` | `data/quests_data.json` (jogo base) | 92 |
+| `UQM_QuestController` | `data/quests_data.json` (jogo base) | 87 |
 | `UQM_QuestControllerDLC` | `data/quests_data_dlc.json` (Far Harbor + Nuka-World) | 27 |
 
 Para cada quest:
@@ -127,6 +127,6 @@ Testes recomendados:
 ## Observações técnicas
 
 - Papyrus não aceita `ObjectReference` nem `Quest` dentro de um struct; por isso o script usa arrays paralelos em vez de `QuestEntry`.
-- Arrays de script do Papyrus têm limite de 128 elementos. Por isso existem duas quests controladoras (92 + 27 entradas). Se algum arquivo passar de 128, crie uma terceira quest com o mesmo script.
+- Arrays de script do Papyrus têm limite de 128 elementos. Por isso existem duas quests controladoras (87 + 27 entradas). Se algum arquivo passar de 128, crie uma terceira quest com o mesmo script.
 - `StartTimer` usa tempo real e dispara uma única vez por chamada; o script reagenda no `OnTimer`. Um intervalo de 15–30 s evita custo de CPU e conflitos com mods pesados como Sim Settlements 2.
 - O script faz `IsRunning()`/`IsCompleted()` em todas as entradas a cada ciclo; com menos de 128 entradas o custo é irrelevante.

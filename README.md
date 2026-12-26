@@ -68,7 +68,10 @@ unstarted-quest-markers/
 │  ├─ Config/UQM/config.json        # configuração do MCM
 │  └─ Translations/                 # textos do MCM (en e pt)
 ├─ scripts/
-│  └─ validate_quests.py            # validador do arquivo de dados
+│  ├─ validate_quests.py            # validador do arquivo de dados
+│  └─ xedit/
+│     ├─ DumpQuests.pas             # script FO4Edit: exporta todas as quests (QUST)
+│     └─ verify_against_dump.py     # confere o JSON contra o dump do FO4Edit
 ├─ src/
 │  └─ Scripts/Source/User/
 │     ├─ UQM_QuestTrackerScript.psc # lógica principal (quest controladora)
@@ -84,15 +87,18 @@ Cada arquivo de dados corresponde a **uma** quest controladora, porque cada arra
 
 | Arquivo | Controller | Conteúdo |
 | --- | --- | --- |
-| `data/quests_data.json` | `UQM_QuestController` | **92 quests do jogo base** (`Fallout4.esm`): 35 secundárias, 20 de facção (Minutemen 4, Irmandade 3, Ferrovia 6, Instituto 3), 4 de companheiro, 33 miscellaneous e 4 não marcadas. |
+| `data/quests_data.json` | `UQM_QuestController` | **87 quests do jogo base** (`Fallout4.esm`): 35 secundárias, 20 de facção (Minutemen 4, Irmandade 3, Ferrovia 6, Instituto 3), 4 de companheiro, 28 miscellaneous e 4 não marcadas. |
 | `data/quests_data_dlc.json` | `UQM_QuestControllerDLC` | **27 quests de side quest dos DLCs**: 23 de Far Harbor (`DLCCoast.esm`) e 4 de Nuka-World (`DLCNukaWorld.esm`). |
 
-Total: 119 entradas, todas `is_radiant: false`.
+Total: 114 entradas, todas `is_radiant: false`.
 
-- Nomes, FormIDs e EditorIDs foram conferidos na [lista de quests do Fallout Wiki](https://fallout.wiki/wiki/Fallout_4_Quests) (CC BY-SA 4.0) e nas páginas de cada quest.
-- Ainda **não** foram conferidos contra o `Fallout4.esm`/DLCs locais nem contra o Unofficial Patch. Use o FO4Edit/xEdit para confirmar antes de publicar.
+- Nomes, FormIDs e EditorIDs foram levantados na [lista de quests do Fallout Wiki](https://fallout.wiki/wiki/Fallout_4_Quests) (CC BY-SA 4.0) e nas páginas de cada quest.
+- **Conferido com FO4Edit 4.1.5f (26/12/2026):** 87/87 entradas do jogo base e 27/27 dos DLCs conferem com o dump de registros `QUST` do `Fallout4.esm`, `DLCCoast.esm` e `DLCNukaWorld.esm` (FormID local + EditorID + plugin).
+- A conferência corrigiu `Message in a Bottle`: a wiki listava 6 FormIDs de notas de garrafa; a quest real é uma só, `DNMessageInABottleQuest` (`001DA041`).
+- O dump foi feito com o load order ativo do usuário (inclui Unofficial Fallout 4 Patch) e só foi usado para conferir; os dados continuam apontando para os plugins de origem.
 - Nos DLCs, `form_id` é o **FormID local do plugin** (6 dígitos hex, ex.: `036763`); o Creation Kit/xEdit adiciona o índice de load (ex.: `xx036763`).
 - `start_cell` e `approx_coords` estão `null`: as posições finais dos marcadores são definidas no Creation Kit (veja `docs/CK_SETUP.md`). O campo `start_location` traz o local de início para orientar o posicionamento.
+- Para reconferir depois de qualquer alteração: rode `DumpQuests.pas` no FO4Edit e depois `python scripts/xedit/verify_against_dump.py <dump_quests.tsv>`.
 - O segundo controller (`UQM_QuestControllerDLC`) usa o mesmo `UQM_QuestTrackerScript` e só deve ser ativado por quem tem os DLCs; deixe-o com Start Game Enabled apenas se `DLCCoast.esm`/`DLCNukaWorld.esm` estiverem carregados.
 
 ### Expandir com FO4Edit/xEdit
