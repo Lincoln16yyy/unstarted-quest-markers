@@ -47,7 +47,7 @@ Excluído estritamente:
 | --- | --- |
 | Fallout 4 | Next-Gen, runtime **1.11.240** |
 | F4SE | **0.7.9** (necessário para o MCM) |
-| Mod Configuration Menu (MCM) | Opcional, mas recomendado; depende do F4SE |
+| Mod Configuration Menu (MCM) | Opcional, mas recomendado; depende do F4SE. O `config.json` segue o formato do MCM 1.11 (JSON) |
 | Creation Kit para Fallout 4 | Para compilar Papyrus e gerar o `.esp` |
 | FallUI - Map | Opcional; o ícone neutro é compatível |
 | Python 3.10+ | Só para rodar o validador de dados |
@@ -65,9 +65,9 @@ unstarted-quest-markers/
 │  ├─ CK_SETUP.md                   # passo a passo no Creation Kit
 │  └─ DATA_SCHEMA.md                # campos do JSON/CSV e fluxo de expansão
 ├─ MCM/
-│  ├─ Config/UQM/config.json        # configuração do MCM
-│  └─ Translations/                 # textos do MCM (en e pt)
+│  └─ Config/UQM/config.json        # menu do MCM 1.11 (formato JSON, sem script extra)
 ├─ scripts/
+│  ├─ compile_papyrus.ps1           # compila os .psc com o PapyrusCompiler do CK
 │  ├─ validate_quests.py            # validador do arquivo de dados
 │  └─ xedit/
 │     ├─ DumpQuests.pas             # script FO4Edit: exporta todas as quests (QUST)
@@ -75,8 +75,7 @@ unstarted-quest-markers/
 ├─ src/
 │  └─ Scripts/Source/User/
 │     ├─ UQM_QuestTrackerScript.psc # lógica principal (quest controladora)
-│     ├─ UQM_PlayerAliasScript.psc  # alias do jogador (OnPlayerLoadGame)
-│     └─ UQM_MCM.psc                # menu MCM (opcional)
+│     └─ UQM_PlayerAliasScript.psc  # alias do jogador (OnPlayerLoadGame)
 ├─ .gitignore
 └─ README.md
 ```
@@ -134,9 +133,15 @@ Código de saída `0` = sem erros, `1` = há erros, `2` = falha de leitura.
 
 O repositório guarda os fontes `.psc`; os `.pex` e o `.esp` são gerados no seu ambiente e ignorados pelo Git.
 
-1. Copie `src/Scripts/Source/User/*.psc` para `Fallout 4/Data/Scripts/Source/User/`.
-2. Compile os scripts com o Creation Kit (Papyrus Script Manager) ou com o Caprica. `UQM_MCM.psc` precisa do `MCMExtended.psc` (fonte do MCM) no caminho de scripts.
-3. Siga `docs/CK_SETUP.md` para criar o plugin `UQM.esp` com as quests controladoras (`UQM_QuestController` e `UQM_QuestControllerDLC`), o alias do jogador, os Map Markers neutros e a quest opcional do MCM.
+1. Compile os dois scripts com o compilador que vem com o Creation Kit:
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\compile_papyrus.ps1
+   ```
+
+   O script extrai os fontes base do jogo (`Data\Scripts\Source\Base\Base.zip`), usa o `Institute_Papyrus_Flags.flg` e gera `build\Scripts\UQM_QuestTrackerScript.pex` e `build\Scripts\UQM_PlayerAliasScript.pex`. Use `-GamePath` se o jogo estiver em outro disco.
+2. **Compilação conferida em 26/12/2026** com o PapyrusCompiler 2.8.0.4 do Creation Kit (Steam): os dois scripts compilam sem erros.
+3. Siga `docs/CK_SETUP.md` para criar o plugin `UQM.esp` com as quests controladoras (`UQM_QuestController` e `UQM_QuestControllerDLC`), o alias do jogador e os Map Markers neutros.
 4. Ative `UQM.esp` (e o MCM, se usado) e carregue um save.
 5. Checklist de teste no jogo:
    - [ ] Com uma quest nova e não iniciada, existe **um** `Ponto de Interesse` no local correto do mapa.
@@ -149,10 +154,14 @@ O repositório guarda os fontes `.psc`; os `.pex` e o `.esp` são gerados no seu
 
 ## MCM (opcional)
 
-- Página única `Geral` com:
-  - Toggle **Mostrar Pontos de Interesse** (liga/desliga todos os marcadores).
-  - Botão **Atualizar Marcadores Agora** (chama `ForceRefresh()`).
-- Instale copiando `MCM/Config/UQM/` e `MCM/Translations/UQM_*.txt` para `Data/MCM/Config/UQM/` e `Data/MCM/Translations/`.
+O MCM 1.11 (o que vem sendo distribuído para o Next-Gen) usa menus em **JSON**, não o antigo `MCMExtended`. Por isso o MCM do mod é só `MCM/Config/UQM/config.json`, sem script Papyrus extra:
+
+- Página `Geral` com:
+  - Switcher **Mostrar Pontos de Interesse**, ligado ao GlobalValue `UQM_MCM_Enabled` do `UQM.esp`. A ação chama `OnMCMSettingChanged()` na quest controladora, que relê o GlobalValue e atualiza os marcadores na hora.
+  - Botão **Atualizar Marcadores Agora**, que chama `ForceRefresh()` na quest controladora.
+- Os dois controllers leem `MCMEnabledGlobal` (propriedade do script) a cada refresh. Assim o toggle vale para o jogo base e para os DLCs.
+- **Antes de usar:** troque os FormIDs de exemplo `000800` (quest `UQM_QuestController`) e `000801` (GlobalValue `UQM_MCM_Enabled`) pelos FormIDs reais do seu `UQM.esp` (veja o FormID no xEdit ou no CK).
+- Instale copiando `MCM/Config/UQM/` para `Data/MCM/Config/UQM/`. O `config.json` não foi testado dentro do jogo: a validação foi só de formato JSON e de comparação com configs de outros mods instalados.
 
 ## Roadmap
 

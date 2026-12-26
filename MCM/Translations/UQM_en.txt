@@ -1,6 +1,0 @@
-$UQM_TOGGLE_MARKERS	Show Points of Interest
-$UQM_TOGGLE_MARKERS_INFO	Show or hide all neutral Points of Interest on the Pip-Boy map.
-$UQM_FORCE_REFRESH	Refresh Markers Now
-$UQM_FORCE_REFRESH_INFO	Re-check every tracked quest and update the markers immediately.
-$UQM_RUN	Run
-$UQM_REFRESH_DONE	Markers updated.

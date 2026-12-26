@@ -4,13 +4,17 @@ Passo a passo para transformar os fontes e o `data/quests_data.json` em um plugi
 
 ## 1. Preparar os scripts
 
-1. Copie para `Fallout 4/Data/Scripts/Source/User/`:
-   - `UQM_QuestTrackerScript.psc`
-   - `UQM_PlayerAliasScript.psc`
-   - `UQM_MCM.psc` (opcional; precisa do `MCMExtended.psc` do MCM)
-2. Abra o Creation Kit (com o jogo carregado nos arquivos base).
-3. Abra **Gameplay → Papyrus Script Manager** e compile os scripts. Corrija qualquer erro antes de continuar.
-   - Alternativa: compile por linha de comando com o Caprica apontando para `Data/Scripts` e `Data/Scripts/Source`.
+1. Compile os scripts pela linha de comando (usa o PapyrusCompiler que vem com o Creation Kit):
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\compile_papyrus.ps1
+   ```
+
+   O resultado fica em `build\Scripts\`: `UQM_QuestTrackerScript.pex` e `UQM_PlayerAliasScript.pex`.
+2. Copie os dois `.pex` para `Fallout 4/Data/Scripts/` (ou deixe o Vortex/gerenciador instalar a partir da pasta `build\`).
+3. Alternativa: copie os `.psc` de `src/Scripts/Source/User/` para `Fallout 4/Data/Scripts/Source/User/` e compile pelo **Gameplay → Papyrus Script Manager** do Creation Kit.
+
+> Não existe mais script de MCM: o MCM 1.11 usa `MCM/Config/UQM/config.json` (veja a seção 6).
 
 ## 2. Criar o Base Object do Map Marker neutro
 
@@ -45,6 +49,7 @@ Para cada quest:
 3. Preencha as propriedades do script (botão **Properties**):
    - `TargetQuests`: array com as quests do arquivo de dados correspondente, **na ordem do arquivo**.
    - `MapMarkers`: array com as referências de Map Marker, **na mesma ordem**.
+   - `MCMEnabledGlobal`: aponte para o GlobalValue `UQM_MCM_Enabled` (criado na seção 6). Se não usar o MCM, deixe vazio.
    - `RefreshIntervalSeconds`: `20.0` (padrão).
    - `MinimumIntervalSeconds`: `5.0`.
    - `VerboseLog`: `false` na versão final; `true` para depurar.
@@ -79,13 +84,24 @@ Para cada entrada do arquivo de dados (jogo base e DLC):
 
 Se a ordem de colocação mudar, atualize os arrays na quest controladora. Uma forma segura de conferência é clicar em cada referência e anotar o FormID (prefira os FormIDs de 6 dígitos do próprio plugin, ex.: `xx000800`).
 
-## 6. Quest do MCM (opcional)
+## 6. MCM 1.11 (opcional)
 
-1. Crie uma quest `UQM_MCMQuest`:
-   - Marque **Start Game Enabled**.
-   - Anexe o script `UQM_MCM`.
-   - Preencha `Tracker` e `ControllerQuest` com `UQM_QuestController`. Se o picker não listar a quest, use o botão direito → **Edit** e digite `UQM_QuestController`.
-2. Copie a pasta `MCM/` do repositório para `Fallout 4/Data/MCM/` (mantendo `Config/UQM/config.json` e `Translations/UQM_en.txt`/`UQM_pt.txt`).
+O MCM 1.11 instalado com o Next-Gen usa menus em JSON (sem `MCMExtended`). O menu do mod esta em `MCM/Config/UQM/config.json`.
+
+1. No plugin `UQM.esp`, crie um GlobalValue:
+   - EditorID: `UQM_MCM_Enabled`.
+   - Tipo: `short`.
+   - Valor inicial: `1`.
+2. Preencha `MCMEnabledGlobal` nas duas quests controladoras (`UQM_QuestController` e `UQM_QuestControllerDLC`) com esse GlobalValue. Com isso o toggle do MCM vale para o jogo base e para os DLCs.
+3. Descubra os FormIDs reais (no xEdit ou no CK) de:
+   - quest `UQM_QuestController` → usado em `form` no `config.json`;
+   - GlobalValue `UQM_MCM_Enabled` → usado em `sourceForm` no `config.json`.
+4. Abra `MCM/Config/UQM/config.json` e troque os exemplos `UQM.esp|000800` e `UQM.esp|000801` pelos FormIDs reais.
+5. Copie `MCM/Config/UQM/` para `Fallout 4/Data/MCM/Config/UQM/`.
+
+O switcher grava no GlobalValue e chama `OnMCMSettingChanged()` na quest controladora; o botao chama `ForceRefresh()`. Os dois controllers leem o GlobalValue a cada refresh.
+
+> O `config.json` foi conferido apenas como JSON valido e comparado com configs de outros mods instalados; ele ainda nao foi carregado dentro do jogo.
 
 ## 7. Empacotar e testar
 
@@ -97,11 +113,9 @@ Data/
 ├─ Scripts/
 │  ├─ UQM_QuestTrackerScript.pex
 │  ├─ UQM_PlayerAliasScript.pex
-│  ├─ UQM_MCM.pex                 (opcional)
 │  └─ Source/User/*.psc           (opcional no pacote final)
 └─ MCM/
-   ├─ Config/UQM/config.json
-   └─ Translations/UQM_en.txt, UQM_pt.txt
+   └─ Config/UQM/config.json
 ```
 
 Testes recomendados:
@@ -121,7 +135,8 @@ Testes recomendados:
 | Nenhum marcador aparece | Contagem/tamanho dos arrays errada; marcador sem flag Visible; marcador não marcado como Initially Disabled e desligado por engano; quest controladora sem Start Game Enabled. |
 | Marcador não some ao iniciar a quest | Quest errada no array ou Fora de ordem; a referência pode ser de outro marcador; veja o log `[UQM] Refresh`. |
 | Marcador volta depois de concluído | `IsCompleted()` pode não ser verdadeiro em quests com fim alternativo; trate manualmente em `RefreshMarkers()` ou remova a entrada. |
-| Scripts não compilam | Falta `MCMExtended.psc` (só para `UQM_MCM.psc`) ou os fontes base do jogo. |
+| Scripts não compilam | Rode `scripts\compile_papyrus.ps1` (extrai os fontes base de `Base.zip` e usa o `.flg` do CK). Confira o caminho do jogo com `-GamePath`. |
+| MCM não aparece ou não acha o form | Os FormIDs de exemplo `000800`/`000801` no `config.json` ainda não foram trocados pelos reais do `UQM.esp`. |
 | Marcador com nome específico | Base Object ou referência foi renomeado. Use só `Ponto de Interesse`. |
 
 ## Observações técnicas

@@ -18,9 +18,10 @@ Scriptname UQM_QuestTrackerScript extends Quest
 ; Eventos usados:
 ;   OnInit             -> disparado quando a quest controladora inicia
 ;   OnTimer            -> refresh periodico leve (real time, padrao 20 s)
-;   OnQuestStop        -> cancela o timer
 ;   OnPlayerLoadGame   -> NAO chega aqui; o alias do jogador
 ;                         (UQM_PlayerAliasScript) chama HandlePlayerLoadGame()
+;   OnMCMSettingChanged -> chamado pelo MCM 1.11 (acao CallFunction) no botao
+;                         liga/desliga; tambem e possivel chamar via console.
 ; =============================================================================
 
 ; --- Configuracao (painel de propriedades da quest no Creation Kit) --------
@@ -40,8 +41,14 @@ float Property RefreshIntervalSeconds = 20.0 Auto Const
 ; Piso de seguranca para o intervalo (evita timer agressivo por engano).
 float Property MinimumIntervalSeconds = 5.0 Auto Const
 
-; Estado do toggle geral (MCM). True = marcadores podem aparecer.
+; Toggle geral (MCM 1.11). True = marcadores podem aparecer.
+; Quando MCMEnabledGlobal estiver preenchido, esse GlobalValue do plugin e a
+; fonte da verdade e sobrescreve MarkersEnabled a cada refresh.
 bool Property MarkersEnabled = true Auto Hidden
+
+; GlobalValue (GLOB) do plugin UQM.esp que guarda o estado do toggle do MCM
+; (0 = desligado, 1 = ligado). Opcional: deixe vazio se nao usar o MCM.
+GlobalVariable Property MCMEnabledGlobal Auto Const
 
 ; Liga logs detalhados no Papyrus log (papyrus.0.log). Use apenas em testes.
 bool Property VerboseLog = false Auto Const
@@ -94,18 +101,17 @@ Event OnTimer(int aiTimerID)
 EndEvent
 
 
-Event OnQuestStop()
-    CancelTimer(TIMER_ID)
-    Log("OnQuestStop - timer cancelado.")
-EndEvent
-
-
 ; -----------------------------------------------------------------------------
 ; Nucleo da logica
 ; -----------------------------------------------------------------------------
 ; Percorre a lista e ajusta cada marcador conforme o estado da quest.
 ; So chama Enable()/Disable() quando o estado muda, para evitar trabalho extra.
 Function RefreshMarkers()
+    ; Se o GlobalValue do MCM existir, ele manda no toggle geral.
+    if MCMEnabledGlobal != None
+        MarkersEnabled = (MCMEnabledGlobal.GetValue() >= 0.5)
+    endif
+
     int count = TargetQuests.Length
     if MapMarkers.Length < count
         count = MapMarkers.Length
@@ -162,6 +168,14 @@ EndFunction
 ; Inverte o toggle geral.
 Function ToggleMarkers()
     SetMarkersEnabled(!MarkersEnabled)
+EndFunction
+
+
+; Chamado pelo MCM 1.11 quando o jogador muda o toggle (acao CallFunction).
+; O MCM ja gravou o novo valor no GlobalValue MCMEnabledGlobal.
+Function OnMCMSettingChanged()
+    Log("OnMCMSettingChanged() chamado pelo MCM.")
+    RefreshMarkers()
 EndFunction
 
 
