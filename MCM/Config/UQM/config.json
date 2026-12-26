@@ -1,0 +1,10 @@
+{
+  "modName": "Unstarted Quest Markers",
+  "minMcmVersion": 1,
+  "content": [
+    {
+      "text": "<font size='18'>Unstarted Quest Markers</font>",
+      "type": "text"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+# Unstarted Quest Markers
+
+Mod para **Fallout 4 Next-Gen (runtime 1.11.240, F4SE 0.7.9)** que coloca marcadores neutros no mapa do Pip-Boy onde existe uma missão ainda não descoberta, no estilo de *The Witcher 3* e *Cyberpunk 2077*. O marcador não revela nome, tipo nem detalhes da missão (**zero spoiler**).
+
+Quando a missão começa ou termina, o marcador neutro some sozinho e o marcador nativo do jogo assume.
+
+## Como funciona
+
+- O motor do Fallout 4 não lista quests não iniciadas em tempo de execução. Por isso o mod usa uma **lista curada** (`data/quests_data.json`) com todas as quests finitas que devem receber um ponto de interesse.
+- No plugin `.esp`, uma **Quest Controladora** guarda dois arrays paralelos no script `UQM_QuestTrackerScript`:
+  - `TargetQuests[i]`: a quest monitorada.
+  - `MapMarkers[i]`: o Map Marker neutro correspondente, posicionado no local de início da quest.
+- O script avalia cada par com uma regra única:
+
+  ```
+  mostrar  = MarkersEnabled E (não TargetQuests[i].IsRunning()) E (não TargetQuests[i].IsCompleted())
+  esconder = caso contrário
+  ```
+
+- O refresh roda em `OnInit`, em `OnPlayerLoadGame` (via alias do jogador) e por um timer leve de 20 s (ajustável). Também há `ForceRefresh()` para atualização manual.
+- Todos os marcadores usam o **mesmo nome genérico** (`Ponto de Interesse`) e o **mesmo ícone neutro**.
+
+## Escopo das missões
+
+Incluído:
+
+- Side Quests (secundárias, de facção, de companheiro).
+- Miscellaneous Quests únicas.
+- Missões curtas, desde que tenham fim.
+- Quests escondidas/não marcadas que sejam quests de verdade (ex.: `Quality Assurance`, `A Pillar of the Community`).
+
+Excluído estritamente:
+
+- Quests radiant/infinitas/repetíveis: Minutemen radiant (`MinRadiant*`, `MinRecruit*` radiant), `Quartermastery` (`BosR02`), `Cleansing the Commonwealth` (`BoSR01`), `Feeding the Troops` (`BoSR05`), `Leading by Example` (`BoSR03`), `Learning Curve` (`BoSR04`), `Randolph Safehouse` (`RRR06`), `To the Mattresses` (`RRR08`), `Jackpot` (`RRR09`), `A Clean Equation` (`RRR10`), `High Ground` (`RRR11`), `InstR01` a `InstR04`, `RETreasureHuntSC*`, `Rogue Robot` e as quests radiant de Nuka-World (`DLC04_RQ_*`, `DLC04Raid*`).
+- Quests `Dialogue*` que são apenas hubs de diálogo (`DialogueVault81`, `DialogueGraygarden`, `DialogueTheSlog`, `DialogueGoodneighbor`, `DialogueAbernathyFarm`, `DialogueWarwickHomestead`). Elas não têm fim real e vários registros compartilham o mesmo FormID.
+- `Burning Cover` (`RRAct3Lost`): só existe como caminho alternativo de falha de `Underground Undercover`, não é iniciável de forma independente.
+- Quests principais (main quests): o foco do mod é conteúdo opcional ainda não descoberto. Para incluir, use `"type": "main"` no JSON e adicione manualmente.
+
+> **Importante:** `is_radiant` deve ser sempre `false` na build final. O validador transforma qualquer `true` em erro.
+
+## Requisitos
+
+| Requisito | Versão / observação |
+| --- | --- |
+| Fallout 4 | Next-Gen, runtime **1.11.240** |
+| F4SE | **0.7.9** (necessário para o MCM) |
+| Mod Configuration Menu (MCM) | Opcional, mas recomendado; depende do F4SE |
+| Creation Kit para Fallout 4 | Para compilar Papyrus e gerar o `.esp` |
+| FallUI - Map | Opcional; o ícone neutro é compatível |
+| Python 3.10+ | Só para rodar o validador de dados |
+
+## Estrutura do repositório
+
+```
+unstarted-quest-markers/
+├─ data/
+│  └─ quests_data.json              # lista curada (lote inicial do jogo base)
+├─ docs/
+│  ├─ CK_SETUP.md                   # passo a passo no Creation Kit
+│  └─ DATA_SCHEMA.md                # campos do JSON/CSV e fluxo de expansão
+├─ MCM/
+│  ├─ Config/UQM/config.json        # configuração do MCM
+│  └─ Translations/                 # textos do MCM (en e pt)
+├─ scripts/
+│  └─ validate_quests.py            # validador do arquivo de dados
+├─ src/
+│  └─ Scripts/Source/User/
+│     ├─ UQM_QuestTrackerScript.psc # lógica principal (quest controladora)
+│     ├─ UQM_PlayerAliasScript.psc  # alias do jogador (OnPlayerLoadGame)
+│     └─ UQM_MCM.psc                # menu MCM (opcional)
+├─ .gitignore
+└─ README.md
+```
+
+## Lote inicial de dados
+
+`data/quests_data.json` traz **92 quests do jogo base** (`Fallout4.esm`): 35 secundárias, 20 de facção (Minutemen 4, Irmandade 3, Ferrovia 6, Instituto 3), 4 de companheiro, 33 miscellaneous e 4 não marcadas.
+
+- Nomes, FormIDs e EditorIDs foram conferidos na [lista de quests do Fallout Wiki](https://fallout.wiki/wiki/Fallout_4_Quests) (CC BY-SA 4.0).
+- Ainda **não** foram conferidos contra o `Fallout4.esm` local nem contra o Unofficial Patch. Use o FO4Edit/xEdit para confirmar antes de publicar.
+- `start_cell` e `approx_coords` estão `null` neste lote: as posições finais dos marcadores são definidas no Creation Kit (veja `docs/CK_SETUP.md`). O campo `start_location` traz o local de início para orientar o posicionamento.
+- O lote tem 92 entradas, abaixo do limite de 128 elementos por array no Papyrus. Para passar de 128, divida a lista em mais de uma quest controladora.
+
+### Expandir com FO4Edit/xEdit
+
+1. Abra `Fallout4.esm` (e os DLCs desejados) no FO4Edit.
+2. Localize as quests em `Quest` e copie `EditorID` e `FormID` (`plugin` + 6 dígitos hexadecimais; o jogo aceita os 8 dígitos).
+3. Adicione a entrada em `data/quests_data.json` seguindo `docs/DATA_SCHEMA.md`.
+4. Rode o validador.
+
+## Validar os dados
+
+```bash
+python scripts/validate_quests.py data/quests_data.json
+```
+
+O validador aceita `.json` e `.csv` e verifica:
+
+- campos obrigatórios (`editor_id`, `form_id`, `plugin`, `is_radiant`);
+- `form_id` hexadecimal e `plugin` permitido (`Fallout4.esm`, `DLCRobot.esm`, `DLCCoast.esm`, `DLCNukaWorld.esm`);
+- **duplicatas** de `form_id` + `plugin` (erro);
+- mesmo `editor_id` + `plugin` com FormIDs diferentes (aviso; variantes legítimas, como as 6 `Message in a Bottle`);
+- qualquer quest marcada como **radiant** (erro);
+- `approx_coords` no formato `{"x": número, "y": número, "z": número}` ou `null`;
+- limite de 128 entradas por quest controladora.
+
+Código de saída `0` = sem erros, `1` = há erros, `2` = falha de leitura.
+
+## Compilar e testar
+
+O repositório guarda os fontes `.psc`; os `.pex` e o `.esp` são gerados no seu ambiente e ignorados pelo Git.
+
+1. Copie `src/Scripts/Source/User/*.psc` para `Fallout 4/Data/Scripts/Source/User/`.
+2. Compile os scripts com o Creation Kit (Papyrus Script Manager) ou com o Caprica. `UQM_MCM.psc` precisa do `MCMExtended.psc` (fonte do MCM) no caminho de scripts.
+3. Siga `docs/CK_SETUP.md` para criar o plugin `UQM.esp` com a quest controladora, o alias do jogador, os Map Markers neutros e a quest opcional do MCM.
+4. Ative `UQM.esp` (e o MCM, se usado) e carregue um save.
+5. Checklist de teste no jogo:
+   - [ ] Com uma quest nova e não iniciada, existe **um** `Ponto de Interesse` no local correto do mapa.
+   - [ ] Ao iniciar a quest, o `Ponto de Interesse` some e só o marcador nativo fica.
+   - [ ] Ao concluir a quest, o `Ponto de Interesse` não volta.
+   - [ ] O toggle do MCM esconde/mostra todos os marcadores.
+   - [ ] O botão `Atualizar Marcadores Agora` funciona sem esperar o timer.
+   - [ ] Depois de salvar e carregar o save, os marcadores continuam corretos.
+   - [ ] Com `VerboseLog = true`, o `papyrus.0.log` mostra `[UQM] Refresh: ...` a cada 20 s sem erros.
+
+## MCM (opcional)
+
+- Página única `Geral` com:
+  - Toggle **Mostrar Pontos de Interesse** (liga/desliga todos os marcadores).
+  - Botão **Atualizar Marcadores Agora** (chama `ForceRefresh()`).
+- Instale copiando `MCM/Config/UQM/` e `MCM/Translations/UQM_*.txt` para `Data/MCM/Config/UQM/` e `Data/MCM/Translations/`.
+
+## Roadmap
+
+- Preencher `start_cell` e `approx_coords` de cada entrada a partir do Creation Kit/xEdit.
+- Conferir FormIDs e EditorIDs no `Fallout4.esm` + Unofficial Fallout 4 Patch (os IDs do UP podem mudar).
+- Adicionar quests finitas dos DLCs: Far Harbor (`DLCCoast.esm`), Nuka-World (`DLCNukaWorld.esm`) e Automatron (`DLCRobot.esm`), sempre com `is_radiant: false`.
+- Opcional: holotape para `ForceRefresh()` sem MCM.
+- Opcional: exportador FO4Edit → `quests_data.json`.
+
+## Créditos e licença
+
+- Metadados de quests (nomes, FormIDs e EditorIDs) conferidos na [Fallout Wiki](https://fallout.wiki/wiki/Fallout_4_Quests), licença CC BY-SA 4.0.
+- Fallout 4 é marca da Bethesda Softworks. Este projeto não é afiliado à Bethesda.
+- Licença do código do mod: defina antes de publicar (sugestão: MIT para os scripts e CC BY-SA 4.0 para os dados derivados do wiki).

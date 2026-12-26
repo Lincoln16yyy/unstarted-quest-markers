@@ -1,0 +1,6 @@
+$UQM_TOGGLE_MARKERS	Mostrar Pontos de Interesse
+$UQM_TOGGLE_MARKERS_INFO	Mostra ou esconde todos os Pontos de Interesse neutros no mapa do Pip-Boy.
+$UQM_FORCE_REFRESH	Atualizar Marcadores Agora
+$UQM_FORCE_REFRESH_INFO	Confere todas as quests monitoradas e atualiza os marcadores na hora.
+$UQM_RUN	Executar
+$UQM_REFRESH_DONE	Marcadores atualizados.

@@ -1,0 +1,24 @@
+# Saidas de compilacao / build
+/build/
+*.pex
+*.esp
+*.esm
+*.esl
+*.ba2
+*.nif.bak
+*.zip
+*.7z
+*.rar
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

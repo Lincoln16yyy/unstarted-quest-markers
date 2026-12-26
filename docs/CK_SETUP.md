@@ -1,0 +1,121 @@
+# Guia do Creation Kit — Unstarted Quest Markers
+
+Passo a passo para transformar os fontes e o `data/quests_data.json` em um plugin `UQM.esp` funcional. Requer Fallout 4 Next-Gen (1.11.240) e Creation Kit atualizado.
+
+## 1. Preparar os scripts
+
+1. Copie para `Fallout 4/Data/Scripts/Source/User/`:
+   - `UQM_QuestTrackerScript.psc`
+   - `UQM_PlayerAliasScript.psc`
+   - `UQM_MCM.psc` (opcional; precisa do `MCMExtended.psc` do MCM)
+2. Abra o Creation Kit (com o jogo carregado nos arquivos base).
+3. Abra **Gameplay → Papyrus Script Manager** e compile os scripts. Corrija qualquer erro antes de continuar.
+   - Alternativa: compile por linha de comando com o Caprica apontando para `Data/Scripts` e `Data/Scripts/Source`.
+
+## 2. Criar o Base Object do Map Marker neutro
+
+Objetivo: todos os marcadores com o **mesmo nome genérico** e o **mesmo ícone neutro**.
+
+1. No Object Window, vá em **World Objects → Static** (ou no formulário de Map Marker usado pelo jogo, na categoria de map markers) e duplique o Map Marker base.
+2. EditorID: `UQM_NeutralMapMarker`.
+3. Full Name: `Ponto de Interesse`. Não use nome de local.
+4. Flags: deixe **Visible** (para aparecer no mapa do Pip-Boy). Não marque "Show All" sem testar.
+5. Salve o Base Object. Ele será reutilizado por todas as referências.
+
+> Dica de compatibilidade: com *FallUI - Map*, o ícone neutro do seu preset pode ser ajustado no lado do FallUI. O mod só precisa de um Map Marker comum com nome genérico.
+
+## 3. Criar a Quest Controladora
+
+1. No Object Window, em **Character → Quest**, crie uma nova quest:
+   - EditorID: `UQM_QuestController`.
+   - Nome: `Unstarted Quest Markers` (não aparece no Pip-Boy, pois a quest tem prioridade baixa e não é iniciada pelo jogador).
+   - Marque **Start Game Enabled**.
+   - Priority: `0` (ou deixe o padrão baixo).
+   - Quest Type: `None`.
+2. Abra a aba **Scripts**, clique em **Add**, escolha `UQM_QuestTrackerScript` e salve.
+3. Preencha as propriedades do script (botão **Properties**):
+   - `TargetQuests`: array com as 92 quests de `data/quests_data.json`, **na ordem do arquivo**.
+   - `MapMarkers`: array com as 92 referências de Map Marker, **na mesma ordem**.
+   - `RefreshIntervalSeconds`: `20.0` (padrão).
+   - `MinimumIntervalSeconds`: `5.0`.
+   - `VerboseLog`: `false` na versão final; `true` para depurar.
+   - Não preencha `MarkersEnabled`; o valor inicial é `true` e o MCM controla depois.
+
+> **Ordem importa.** `TargetQuests[i]` controla `MapMarkers[i]`. Confira a contagem dos dois arrays: o script registra erro no log se os tamanhos forem diferentes.
+
+## 4. Criar o Alias do Jogador
+
+O evento `OnPlayerLoadGame` não chega a scripts de Quest; ele é entregue a scripts de `ReferenceAlias` do jogador.
+
+1. Na quest `UQM_QuestController`, aba **Quest Aliases**, adicione um alias:
+   - Name: `PlayerRef`.
+   - Fill Type: **Specific Reference** → `PlayerRef` (FormID `00000014`).
+   - Deixe "Optional" desmarcado.
+2. No alias, adicione o script `UQM_PlayerAliasScript`.
+3. Salve a quest.
+
+## 5. Posicionar os Map Markers neutros
+
+Para cada entrada de `data/quests_data.json`:
+
+1. Vá até o local de início indicado em `start_location` (use `start_cell` e `approx_coords` quando estiverem preenchidos).
+2. Coloque uma referência de `UQM_NeutralMapMarker` no mundo, exatamente na ordem da lista `TargetQuests`.
+3. Na referência:
+   - Marque **Initially Disabled**. Isso é obrigatório: o script só deve ligar o marcador quando a quest ainda não começou.
+   - Nome de exibição: deixe o do Base Object (`Ponto de Interesse`). Não dê nome específico.
+   - Ao colocar, dê um EditorID previsível, ex.: `UQM_Marker_001_DN015`, para achar cada referência depois.
+4. Salve o plugin como `UQM.esp`.
+
+Se a ordem de colocação mudar, atualize os arrays na quest controladora. Uma forma segura de conferência é clicar em cada referência e anotar o FormID (prefira os FormIDs de 6 dígitos do próprio plugin, ex.: `xx000800`).
+
+## 6. Quest do MCM (opcional)
+
+1. Crie uma quest `UQM_MCMQuest`:
+   - Marque **Start Game Enabled**.
+   - Anexe o script `UQM_MCM`.
+   - Preencha `Tracker` e `ControllerQuest` com `UQM_QuestController`. Se o picker não listar a quest, use o botão direito → **Edit** e digite `UQM_QuestController`.
+2. Copie a pasta `MCM/` do repositório para `Fallout 4/Data/MCM/` (mantendo `Config/UQM/config.json` e `Translations/UQM_en.txt`/`UQM_pt.txt`).
+
+## 7. Empacotar e testar
+
+Estrutura de instalação (ou de arquivo para o gerenciador de mods):
+
+```
+Data/
+├─ UQM.esp
+├─ Scripts/
+│  ├─ UQM_QuestTrackerScript.pex
+│  ├─ UQM_PlayerAliasScript.pex
+│  ├─ UQM_MCM.pex                 (opcional)
+│  └─ Source/User/*.psc           (opcional no pacote final)
+└─ MCM/
+   ├─ Config/UQM/config.json
+   └─ Translations/UQM_en.txt, UQM_pt.txt
+```
+
+Testes recomendados:
+
+1. Inicie um jogo novo ou carregue um save antes de `Cambridge Polymer Labs` (`DN015`) e abra o mapa: deve existir um `Ponto de Interesse` na Cambridge Polymer Labs.
+2. Entre no prédio e fale com Molly para iniciar a quest: o marcador neutro deve sumir e o marcador nativo deve aparecer.
+3. Complete a quest e confirme que o marcador neutro não volta.
+4. Salve, volte ao menu principal e carregue o save: o estado deve continuar correto (testa `OnPlayerLoadGame`).
+5. No MCM, desligue o toggle e confirme que todos os marcadores somem; religue e confirme que os das quests ainda não iniciadas voltam.
+6. Use o botão do MCM para forçar a atualização sem esperar o timer.
+7. Ative `VerboseLog = true` e verifique no `papyrus.0.log` as linhas `[UQM] Refresh: visiveis=... ocultos=...`.
+
+## Solução de problemas
+
+| Sintoma | Causa provável |
+| --- | --- |
+| Nenhum marcador aparece | Contagem/tamanho dos arrays errada; marcador sem flag Visible; marcador não marcado como Initially Disabled e desligado por engano; quest controladora sem Start Game Enabled. |
+| Marcador não some ao iniciar a quest | Quest errada no array ou Fora de ordem; a referência pode ser de outro marcador; veja o log `[UQM] Refresh`. |
+| Marcador volta depois de concluído | `IsCompleted()` pode não ser verdadeiro em quests com fim alternativo; trate manualmente em `RefreshMarkers()` ou remova a entrada. |
+| Scripts não compilam | Falta `MCMExtended.psc` (só para `UQM_MCM.psc`) ou os fontes base do jogo. |
+| Marcador com nome específico | Base Object ou referência foi renomeado. Use só `Ponto de Interesse`. |
+
+## Observações técnicas
+
+- Papyrus não aceita `ObjectReference` nem `Quest` dentro de um struct; por isso o script usa arrays paralelos em vez de `QuestEntry`.
+- Arrays de script do Papyrus têm limite de 128 elementos. Com 92 entradas o lote inicial cabe. Para crescer, crie `UQM_QuestController2` com o mesmo script ou reduza a granularidade agrupando marcadores.
+- `StartTimer` usa tempo real e dispara uma única vez por chamada; o script reagenda no `OnTimer`. Um intervalo de 15–30 s evita custo de CPU e conflitos com mods pesados como Sim Settlements 2.
+- O script faz `IsRunning()`/`IsCompleted()` em todas as entradas a cada ciclo; com menos de 128 entradas o custo é irrelevante.

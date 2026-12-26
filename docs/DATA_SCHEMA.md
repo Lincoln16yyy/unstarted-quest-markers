@@ -1,0 +1,80 @@
+# Esquema dos dados — `quests_data.json` / `quests_data.csv`
+
+`data/quests_data.json` é a fonte da verdade para a lista curada. O CSV é aceito pelo validador para exportações intermediárias do FO4Edit/xEdit.
+
+## Estrutura do JSON
+
+```json
+{
+  "schema_version": 1,
+  "game": { "name": "Fallout 4", "runtime": "1.11.240", "f4se": "0.7.9" },
+  "description": "texto livre",
+  "source": "texto livre",
+  "quests": [ { ...entrada... } ]
+}
+```
+
+`quests` deve ser uma lista de objetos. O validador também aceita uma lista no topo do arquivo.
+
+## Campos de cada entrada
+
+| Campo | Tipo | Obrigatório | Descrição |
+| --- | --- | --- | --- |
+| `editor_id` | string | sim | EditorID da quest no plugin de origem (ex.: `DN015`). Letras, números, `_` e `-`. |
+| `form_id` | string hex | sim | FormID em hexadecimal, até 8 dígitos (ex.: `000284BC`). |
+| `plugin` | string | sim | Plugin de origem: `Fallout4.esm`, `DLCRobot.esm`, `DLCCoast.esm` ou `DLCNukaWorld.esm`. |
+| `is_radiant` | boolean | sim | **Sempre `false` na build final.** `true` é erro de validação. |
+| `type` | string | não | `side`, `misc` ou `main`. |
+| `category` | string | não | `secondary`, `faction_minutemen`, `faction_bos`, `faction_railroad`, `faction_institute`, `companion`, `miscellaneous`, `unmarked` ou `dlc`. |
+| `name` | string | não | Nome da quest (uso interno de desenvolvimento; nunca aparece no jogo). |
+| `start_location` | string | não | Local de início, em texto, para orientar o posicionamento do marcador. |
+| `start_cell` | string ou null | não | EditorID da célula/local onde o marcador fica. Preencher via CK/xEdit. |
+| `approx_coords` | objeto ou null | não | Coordenadas aproximadas do mundo: `{"x": número, "y": número, "z": número}`. `null` = ainda não levantado. |
+| `enabled_by_default` | boolean | não | `true` por padrão. `false` deixa a entrada fora da lista inicial (o validador não exige que o script use esse campo). |
+| `notes` | string | não | Observações de auditoria (ex.: início alternativo, variantes). |
+
+### Unicidade
+
+- A chave única é `(form_id normalizado em 8 dígitos maiúsculos, plugin)`. Repetição é **erro**.
+- O mesmo `editor_id` + `plugin` com FormIDs diferentes é permitido e gera **aviso**. Exemplo real: as 6 variantes `Message in a Bottle`, todas com EditorID `DNMessageInABottleQuest` e FormIDs `001DA03B` a `001DA063`.
+
+### Regras de curadoria
+
+1. A quest precisa ter fim (`IsCompleted()` possível). Se for repetível ou radiant, não entra.
+2. A quest precisa ser iniciável de forma independente; caminhos alternativos de falha (ex.: `Burning Cover`) ficam fora.
+3. Não use hubs de diálogo (`Dialogue*` sem objetivo real) nem quests que compartilham FormID com outros usos.
+4. Cada entrada recebe exatamente um Map Marker neutro; duas entradas podem compartilhar o mesmo local físico, mas não a mesma referência.
+5. `name` e `start_location` existem só no repositório. No jogo, todo marcador se chama `Ponto de Interesse`.
+
+## CSV
+
+Cabecalho mínimo:
+
+```csv
+editor_id,form_id,plugin,type,category,name,start_location,start_cell,approx_coords,is_radiant,enabled_by_default,notes
+DN015,000284BC,Fallout4.esm,side,secondary,Cambridge Polymer Labs,Cambridge Polymer Labs,,,false,true,
+```
+
+- `is_radiant` e `enabled_by_default`: texto `true`/`false`.
+- `approx_coords` em CSV não é validado como objeto; use JSON quando precisar de coordenadas.
+- Campos vazios são tratados como `null`/padrão.
+
+## Fluxo de expansão (FO4Edit/xEdit)
+
+1. Abra `Fallout4.esm` e os DLCs no FO4Edit.
+2. Em **Quest**, localize a quest pelo EditorID e copie o FormID.
+3. Confira se ela é finita: verifique se não há `+ADDN` repetível nem scripts radiant, e se o nome não tem `(número)`/local variável.
+4. Adicione a entrada no JSON na posição desejada (a ordem será espelhada nos arrays do CK).
+5. Rode:
+
+   ```bash
+   python scripts/validate_quests.py data/quests_data.json
+   ```
+
+6. Atualize os arrays `TargetQuests` e `MapMarkers` na quest controladora e posicione o novo marcador no CK.
+
+## Estado atual do lote
+
+- 92 entradas, todas `Fallout4.esm`, todas `is_radiant: false`.
+- `start_cell` e `approx_coords` ainda `null` em todas as entradas.
+- FormIDs e EditorIDs vieram do Fallout Wiki (CC BY-SA 4.0) e ainda não foram conferidos contra o ESM local nem contra o Unofficial Patch. O UP pode alterar registros e FormIDs; confirme no FO4Edit antes de publicar.
