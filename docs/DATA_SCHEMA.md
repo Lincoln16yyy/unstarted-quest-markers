@@ -1,6 +1,11 @@
 # Esquema dos dados — `quests_data.json` / `quests_data.csv`
 
-`data/quests_data.json` é a fonte da verdade para a lista curada. O CSV é aceito pelo validador para exportações intermediárias do FO4Edit/xEdit.
+Cada arquivo de dados é a fonte da verdade para **uma** quest controladora (limite de 128 elementos por array no Papyrus):
+
+- `data/quests_data.json` → `UQM_QuestController` (jogo base, `Fallout4.esm`).
+- `data/quests_data_dlc.json` → `UQM_QuestControllerDLC` (Far Harbor `DLCCoast.esm`, Nuka-World `DLCNukaWorld.esm`).
+
+O CSV é aceito pelo validador para exportações intermediárias do FO4Edit/xEdit.
 
 ## Estrutura do JSON
 
@@ -21,11 +26,11 @@
 | Campo | Tipo | Obrigatório | Descrição |
 | --- | --- | --- | --- |
 | `editor_id` | string | sim | EditorID da quest no plugin de origem (ex.: `DN015`). Letras, números, `_` e `-`. |
-| `form_id` | string hex | sim | FormID em hexadecimal, até 8 dígitos (ex.: `000284BC`). |
+| `form_id` | string hex | sim | FormID **local do plugin** em hexadecimal, até 8 dígitos. Jogo base: `000284BC`. DLC: 6 dígitos, ex.: `036763` (o CK/xEdit prefixa o índice de load, `xx036763`). |
 | `plugin` | string | sim | Plugin de origem: `Fallout4.esm`, `DLCRobot.esm`, `DLCCoast.esm` ou `DLCNukaWorld.esm`. |
 | `is_radiant` | boolean | sim | **Sempre `false` na build final.** `true` é erro de validação. |
 | `type` | string | não | `side`, `misc` ou `main`. |
-| `category` | string | não | `secondary`, `faction_minutemen`, `faction_bos`, `faction_railroad`, `faction_institute`, `companion`, `miscellaneous`, `unmarked` ou `dlc`. |
+| `category` | string | não | `secondary`, `faction_minutemen`, `faction_bos`, `faction_railroad`, `faction_institute`, `companion`, `miscellaneous`, `unmarked`, `dlc`, `dlc_farharbor`, `dlc_nukaworld` ou `dlc_automatron`. |
 | `name` | string | não | Nome da quest (uso interno de desenvolvimento; nunca aparece no jogo). |
 | `start_location` | string | não | Local de início, em texto, para orientar o posicionamento do marcador. |
 | `start_cell` | string ou null | não | EditorID da célula/local onde o marcador fica. Preencher via CK/xEdit. |
@@ -40,9 +45,9 @@
 
 ### Regras de curadoria
 
-1. A quest precisa ter fim (`IsCompleted()` possível). Se for repetível ou radiant, não entra.
+1. A quest precisa ter fim (`IsCompleted()` possível). Se for repetível ou radiant, não entra. Excluídos por isso: `Amoral Combat` (repetível) e `Shipbreaker` (EditorID `DLC03WorkshopRadiantOwned05`, radiant).
 2. A quest precisa ser iniciável de forma independente; caminhos alternativos de falha (ex.: `Burning Cover`) ficam fora.
-3. Não use hubs de diálogo (`Dialogue*` sem objetivo real) nem quests que compartilham FormID com outros usos.
+3. Não use hubs de diálogo (`Dialogue*` sem objetivo real), quests de ponteiro (`*QuestPointers`, ex.: `Acadian Ideals`, `What Atom Requires`) nem quests que compartilham FormID com outros usos.
 4. Cada entrada recebe exatamente um Map Marker neutro; duas entradas podem compartilhar o mesmo local físico, mas não a mesma referência.
 5. `name` e `start_location` existem só no repositório. No jogo, todo marcador se chama `Ponto de Interesse`.
 
@@ -73,8 +78,9 @@ DN015,000284BC,Fallout4.esm,side,secondary,Cambridge Polymer Labs,Cambridge Poly
 
 6. Atualize os arrays `TargetQuests` e `MapMarkers` na quest controladora e posicione o novo marcador no CK.
 
-## Estado atual do lote
+## Estado atual dos lotes
 
-- 92 entradas, todas `Fallout4.esm`, todas `is_radiant: false`.
+- `quests_data.json`: 92 entradas, todas `Fallout4.esm`, todas `is_radiant: false`.
+- `quests_data_dlc.json`: 27 entradas (23 `DLCCoast.esm`, 4 `DLCNukaWorld.esm`), todas `is_radiant: false`. Automatron não tem side quests finitas e ficou fora.
 - `start_cell` e `approx_coords` ainda `null` em todas as entradas.
-- FormIDs e EditorIDs vieram do Fallout Wiki (CC BY-SA 4.0) e ainda não foram conferidos contra o ESM local nem contra o Unofficial Patch. O UP pode alterar registros e FormIDs; confirme no FO4Edit antes de publicar.
+- FormIDs e EditorIDs vieram do Fallout Wiki (CC BY-SA 4.0) e de gamerguides.com, e ainda não foram conferidos contra os ESMs locais nem contra o Unofficial Patch. O UP pode alterar registros e FormIDs; confirme no FO4Edit antes de publicar.

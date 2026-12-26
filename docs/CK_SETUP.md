@@ -24,30 +24,41 @@ Objetivo: todos os marcadores com o **mesmo nome genérico** e o **mesmo ícone 
 
 > Dica de compatibilidade: com *FallUI - Map*, o ícone neutro do seu preset pode ser ajustado no lado do FallUI. O mod só precisa de um Map Marker comum com nome genérico.
 
-## 3. Criar a Quest Controladora
+## 3. Criar as Quests Controladoras
+
+Crie uma quest para cada arquivo de dados. O limite é de 128 entradas por quest (arrays do Papyrus).
+
+| Quest | Arquivo de dados | Entradas |
+| --- | --- | --- |
+| `UQM_QuestController` | `data/quests_data.json` (jogo base) | 92 |
+| `UQM_QuestControllerDLC` | `data/quests_data_dlc.json` (Far Harbor + Nuka-World) | 27 |
+
+Para cada quest:
 
 1. No Object Window, em **Character → Quest**, crie uma nova quest:
-   - EditorID: `UQM_QuestController`.
+   - EditorID: `UQM_QuestController` (ou `UQM_QuestControllerDLC`).
    - Nome: `Unstarted Quest Markers` (não aparece no Pip-Boy, pois a quest tem prioridade baixa e não é iniciada pelo jogador).
    - Marque **Start Game Enabled**.
    - Priority: `0` (ou deixe o padrão baixo).
    - Quest Type: `None`.
 2. Abra a aba **Scripts**, clique em **Add**, escolha `UQM_QuestTrackerScript` e salve.
 3. Preencha as propriedades do script (botão **Properties**):
-   - `TargetQuests`: array com as 92 quests de `data/quests_data.json`, **na ordem do arquivo**.
-   - `MapMarkers`: array com as 92 referências de Map Marker, **na mesma ordem**.
+   - `TargetQuests`: array com as quests do arquivo de dados correspondente, **na ordem do arquivo**.
+   - `MapMarkers`: array com as referências de Map Marker, **na mesma ordem**.
    - `RefreshIntervalSeconds`: `20.0` (padrão).
    - `MinimumIntervalSeconds`: `5.0`.
    - `VerboseLog`: `false` na versão final; `true` para depurar.
    - Não preencha `MarkersEnabled`; o valor inicial é `true` e o MCM controla depois.
 
 > **Ordem importa.** `TargetQuests[i]` controla `MapMarkers[i]`. Confira a contagem dos dois arrays: o script registra erro no log se os tamanhos forem diferentes.
+>
+> Para o controller de DLC: preencha `TargetQuests` com quests de `DLCCoast.esm`/`DLCNukaWorld.esm`. Se o jogador não tiver os DLCs, essas quests não existem no load order e o preenchimento falha; nesse caso deixe `UQM_QuestControllerDLC` sem Start Game Enabled ou distribua uma variante sem o controller de DLC.
 
 ## 4. Criar o Alias do Jogador
 
 O evento `OnPlayerLoadGame` não chega a scripts de Quest; ele é entregue a scripts de `ReferenceAlias` do jogador.
 
-1. Na quest `UQM_QuestController`, aba **Quest Aliases**, adicione um alias:
+1. Na quest `UQM_QuestController` (e repita na `UQM_QuestControllerDLC`), aba **Quest Aliases**, adicione um alias:
    - Name: `PlayerRef`.
    - Fill Type: **Specific Reference** → `PlayerRef` (FormID `00000014`).
    - Deixe "Optional" desmarcado.
@@ -56,7 +67,7 @@ O evento `OnPlayerLoadGame` não chega a scripts de Quest; ele é entregue a scr
 
 ## 5. Posicionar os Map Markers neutros
 
-Para cada entrada de `data/quests_data.json`:
+Para cada entrada do arquivo de dados (jogo base e DLC):
 
 1. Vá até o local de início indicado em `start_location` (use `start_cell` e `approx_coords` quando estiverem preenchidos).
 2. Coloque uma referência de `UQM_NeutralMapMarker` no mundo, exatamente na ordem da lista `TargetQuests`.
@@ -116,6 +127,6 @@ Testes recomendados:
 ## Observações técnicas
 
 - Papyrus não aceita `ObjectReference` nem `Quest` dentro de um struct; por isso o script usa arrays paralelos em vez de `QuestEntry`.
-- Arrays de script do Papyrus têm limite de 128 elementos. Com 92 entradas o lote inicial cabe. Para crescer, crie `UQM_QuestController2` com o mesmo script ou reduza a granularidade agrupando marcadores.
+- Arrays de script do Papyrus têm limite de 128 elementos. Por isso existem duas quests controladoras (92 + 27 entradas). Se algum arquivo passar de 128, crie uma terceira quest com o mesmo script.
 - `StartTimer` usa tempo real e dispara uma única vez por chamada; o script reagenda no `OnTimer`. Um intervalo de 15–30 s evita custo de CPU e conflitos com mods pesados como Sim Settlements 2.
 - O script faz `IsRunning()`/`IsCompleted()` em todas as entradas a cada ciclo; com menos de 128 entradas o custo é irrelevante.

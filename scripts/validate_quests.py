@@ -17,6 +17,7 @@ Regras verificadas:
     legitimas, como as 6 "Message in a Bottle").
   * approx_coords, quando presente, deve ser null ou {x, y, z} numericos.
   * Mais de MAX_ENTRIES entradas = ERRO (limite de array do Papyrus).
+    Cada arquivo de dados corresponde a UMA quest controladora.
 
 Codigos de saida: 0 = sem erros, 1 = erros de validacao, 2 = falha de leitura.
 """
@@ -52,6 +53,9 @@ CATEGORIAS_PERMITIDAS = {
     "miscellaneous",
     "unmarked",
     "dlc",
+    "dlc_farharbor",
+    "dlc_nukaworld",
+    "dlc_automatron",
 }
 
 # Arrays de script do Papyrus suportam no maximo 128 elementos.

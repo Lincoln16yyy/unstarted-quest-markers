@@ -1,0 +1,25 @@
+name: Validar dados das quests
+
+on:
+  push:
+    paths:
+      - "data/**"
+      - "scripts/validate_quests.py"
+      - ".github/workflows/validate-data.yml"
+  pull_request:
+    paths:
+      - "data/**"
+      - "scripts/validate_quests.py"
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validar data/quests_data.json (jogo base)
+        run: python scripts/validate_quests.py data/quests_data.json
+      - name: Validar data/quests_data_dlc.json (Far Harbor e Nuka-World)
+        run: python scripts/validate_quests.py data/quests_data_dlc.json

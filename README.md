@@ -32,6 +32,9 @@ Incluído:
 Excluído estritamente:
 
 - Quests radiant/infinitas/repetíveis: Minutemen radiant (`MinRadiant*`, `MinRecruit*` radiant), `Quartermastery` (`BosR02`), `Cleansing the Commonwealth` (`BoSR01`), `Feeding the Troops` (`BoSR05`), `Leading by Example` (`BoSR03`), `Learning Curve` (`BoSR04`), `Randolph Safehouse` (`RRR06`), `To the Mattresses` (`RRR08`), `Jackpot` (`RRR09`), `A Clean Equation` (`RRR10`), `High Ground` (`RRR11`), `InstR01` a `InstR04`, `RETreasureHuntSC*`, `Rogue Robot` e as quests radiant de Nuka-World (`DLC04_RQ_*`, `DLC04Raid*`).
+- Quests radiant/repetíveis dos DLCs: `Amoral Combat` (`DLC04SettlementFF01`, repetível), `Shipbreaker` (`DLC03WorkshopRadiantOwned05`, EditorID radiant), `Condensers Down`, `Deadliest Catch`, `Super Mutants in the Fog`, `Trapper Attack`, `Rogue Robot` (`DLC01MQPostQuestRadiant*`), `DLC04_RQ_*`, `DLC04Raid*` e `DLC04ParkPopulationHandler`.
+- Quests de ponteiro dos DLCs: `Acadian Ideals` (`DLC03AcadiaQuestPointers`) e `What Atom Requires` (`DLC03CoA_QuestPointers`). São só atalhos para outras quests e não têm objetivo próprio.
+- Main quests dos DLCs (`DLC03MQ*`, `DLC04MQ*`, `DLC01MQ*`, parques do Nuka-World) e as quests do Vault-Tec Workshop: ficam fora pelo mesmo critério das main quests do jogo base. Automatron não tem side quests finitas.
 - Quests `Dialogue*` que são apenas hubs de diálogo (`DialogueVault81`, `DialogueGraygarden`, `DialogueTheSlog`, `DialogueGoodneighbor`, `DialogueAbernathyFarm`, `DialogueWarwickHomestead`). Elas não têm fim real e vários registros compartilham o mesmo FormID.
 - `Burning Cover` (`RRAct3Lost`): só existe como caminho alternativo de falha de `Underground Undercover`, não é iniciável de forma independente.
 - Quests principais (main quests): o foco do mod é conteúdo opcional ainda não descoberto. Para incluir, use `"type": "main"` no JSON e adicione manualmente.
@@ -53,8 +56,11 @@ Excluído estritamente:
 
 ```
 unstarted-quest-markers/
+├─ .github/workflows/
+│  └─ validate-data.yml             # CI: roda o validador a cada push/PR
 ├─ data/
-│  └─ quests_data.json              # lista curada (lote inicial do jogo base)
+│  ├─ quests_data.json              # jogo base (controller UQM_QuestController)
+│  └─ quests_data_dlc.json          # Far Harbor + Nuka-World (controller UQM_QuestControllerDLC)
 ├─ docs/
 │  ├─ CK_SETUP.md                   # passo a passo no Creation Kit
 │  └─ DATA_SCHEMA.md                # campos do JSON/CSV e fluxo de expansão
@@ -72,27 +78,38 @@ unstarted-quest-markers/
 └─ README.md
 ```
 
-## Lote inicial de dados
+## Dados das quests
 
-`data/quests_data.json` traz **92 quests do jogo base** (`Fallout4.esm`): 35 secundárias, 20 de facção (Minutemen 4, Irmandade 3, Ferrovia 6, Instituto 3), 4 de companheiro, 33 miscellaneous e 4 não marcadas.
+Cada arquivo de dados corresponde a **uma** quest controladora, porque cada array do Papyrus aceita no máximo 128 elementos.
 
-- Nomes, FormIDs e EditorIDs foram conferidos na [lista de quests do Fallout Wiki](https://fallout.wiki/wiki/Fallout_4_Quests) (CC BY-SA 4.0).
-- Ainda **não** foram conferidos contra o `Fallout4.esm` local nem contra o Unofficial Patch. Use o FO4Edit/xEdit para confirmar antes de publicar.
-- `start_cell` e `approx_coords` estão `null` neste lote: as posições finais dos marcadores são definidas no Creation Kit (veja `docs/CK_SETUP.md`). O campo `start_location` traz o local de início para orientar o posicionamento.
-- O lote tem 92 entradas, abaixo do limite de 128 elementos por array no Papyrus. Para passar de 128, divida a lista em mais de uma quest controladora.
+| Arquivo | Controller | Conteúdo |
+| --- | --- | --- |
+| `data/quests_data.json` | `UQM_QuestController` | **92 quests do jogo base** (`Fallout4.esm`): 35 secundárias, 20 de facção (Minutemen 4, Irmandade 3, Ferrovia 6, Instituto 3), 4 de companheiro, 33 miscellaneous e 4 não marcadas. |
+| `data/quests_data_dlc.json` | `UQM_QuestControllerDLC` | **27 quests de side quest dos DLCs**: 23 de Far Harbor (`DLCCoast.esm`) e 4 de Nuka-World (`DLCNukaWorld.esm`). |
+
+Total: 119 entradas, todas `is_radiant: false`.
+
+- Nomes, FormIDs e EditorIDs foram conferidos na [lista de quests do Fallout Wiki](https://fallout.wiki/wiki/Fallout_4_Quests) (CC BY-SA 4.0) e nas páginas de cada quest.
+- Ainda **não** foram conferidos contra o `Fallout4.esm`/DLCs locais nem contra o Unofficial Patch. Use o FO4Edit/xEdit para confirmar antes de publicar.
+- Nos DLCs, `form_id` é o **FormID local do plugin** (6 dígitos hex, ex.: `036763`); o Creation Kit/xEdit adiciona o índice de load (ex.: `xx036763`).
+- `start_cell` e `approx_coords` estão `null`: as posições finais dos marcadores são definidas no Creation Kit (veja `docs/CK_SETUP.md`). O campo `start_location` traz o local de início para orientar o posicionamento.
+- O segundo controller (`UQM_QuestControllerDLC`) usa o mesmo `UQM_QuestTrackerScript` e só deve ser ativado por quem tem os DLCs; deixe-o com Start Game Enabled apenas se `DLCCoast.esm`/`DLCNukaWorld.esm` estiverem carregados.
 
 ### Expandir com FO4Edit/xEdit
 
 1. Abra `Fallout4.esm` (e os DLCs desejados) no FO4Edit.
-2. Localize as quests em `Quest` e copie `EditorID` e `FormID` (`plugin` + 6 dígitos hexadecimais; o jogo aceita os 8 dígitos).
-3. Adicione a entrada em `data/quests_data.json` seguindo `docs/DATA_SCHEMA.md`.
-4. Rode o validador.
+2. Localize as quests em `Quest` e copie `EditorID` e o FormID local (6 últimos dígitos hexadecimais; para o jogo base use os 8 dígitos). Anote o plugin de origem.
+3. Adicione a entrada no arquivo do controller correspondente (`quests_data.json` para o jogo base, `quests_data_dlc.json` para DLCs), seguindo `docs/DATA_SCHEMA.md`.
+4. Rode o validador no arquivo alterado.
 
 ## Validar os dados
 
 ```bash
 python scripts/validate_quests.py data/quests_data.json
+python scripts/validate_quests.py data/quests_data_dlc.json
 ```
+
+O GitHub Actions roda os dois comandos a cada push ou pull request que altere `data/` ou o validador (`.github/workflows/validate-data.yml`).
 
 O validador aceita `.json` e `.csv` e verifica:
 
@@ -102,7 +119,8 @@ O validador aceita `.json` e `.csv` e verifica:
 - mesmo `editor_id` + `plugin` com FormIDs diferentes (aviso; variantes legítimas, como as 6 `Message in a Bottle`);
 - qualquer quest marcada como **radiant** (erro);
 - `approx_coords` no formato `{"x": número, "y": número, "z": número}` ou `null`;
-- limite de 128 entradas por quest controladora.
+- limite de 128 entradas por arquivo/quest controladora.
+- `category` permitida (inclui `dlc_farharbor` e `dlc_nukaworld`).
 
 Código de saída `0` = sem erros, `1` = há erros, `2` = falha de leitura.
 
@@ -112,7 +130,7 @@ O repositório guarda os fontes `.psc`; os `.pex` e o `.esp` são gerados no seu
 
 1. Copie `src/Scripts/Source/User/*.psc` para `Fallout 4/Data/Scripts/Source/User/`.
 2. Compile os scripts com o Creation Kit (Papyrus Script Manager) ou com o Caprica. `UQM_MCM.psc` precisa do `MCMExtended.psc` (fonte do MCM) no caminho de scripts.
-3. Siga `docs/CK_SETUP.md` para criar o plugin `UQM.esp` com a quest controladora, o alias do jogador, os Map Markers neutros e a quest opcional do MCM.
+3. Siga `docs/CK_SETUP.md` para criar o plugin `UQM.esp` com as quests controladoras (`UQM_QuestController` e `UQM_QuestControllerDLC`), o alias do jogador, os Map Markers neutros e a quest opcional do MCM.
 4. Ative `UQM.esp` (e o MCM, se usado) e carregue um save.
 5. Checklist de teste no jogo:
    - [ ] Com uma quest nova e não iniciada, existe **um** `Ponto de Interesse` no local correto do mapa.
@@ -133,10 +151,11 @@ O repositório guarda os fontes `.psc`; os `.pex` e o `.esp` são gerados no seu
 ## Roadmap
 
 - Preencher `start_cell` e `approx_coords` de cada entrada a partir do Creation Kit/xEdit.
-- Conferir FormIDs e EditorIDs no `Fallout4.esm` + Unofficial Fallout 4 Patch (os IDs do UP podem mudar).
-- Adicionar quests finitas dos DLCs: Far Harbor (`DLCCoast.esm`), Nuka-World (`DLCNukaWorld.esm`) e Automatron (`DLCRobot.esm`), sempre com `is_radiant: false`.
+- Conferir FormIDs e EditorIDs no `Fallout4.esm`, DLCs e Unofficial Fallout 4 Patch (os IDs do UP podem mudar).
+- Decidir se main quests e quests do Vault-Tec Workshop entram como `"type": "main"`.
 - Opcional: holotape para `ForceRefresh()` sem MCM.
 - Opcional: exportador FO4Edit → `quests_data.json`.
+- Opcional: tradução de `docs/` e dos nomes de exibição para outros idiomas.
 
 ## Créditos e licença
 
