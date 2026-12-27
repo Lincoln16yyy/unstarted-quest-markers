@@ -11,6 +11,8 @@ Quando a missão real começa ou termina, o ponto neutro some sozinho e o marcad
 - Não existem mais MapMarkers no plugin. Por isso não aparece a mensagem "Local descoberto" e o marcador é o diamante flutuante de objetivo de quest.
 - Se o alvo estiver dentro de um interior, o jogo pode mostrar o ícone na entrada até o jogador entrar; depois o marcador passa para o alvo (comportamento nativo de objetivos).
 - Uma fita silenciosa **Unstarted Quest Markers** é adicionada ao inventário e abre um menu interativo no Pip-Boy via HAL7032. Passe o mouse ou use cima/baixo para destacar uma opção; clique ou pressione Enter para escolher. Pressione Tab para sair. O menu permite revelar um ponto, preencher até cinco, atualizar, diagnosticar a disponibilidade e ocultar todos. As ações de busca avisam quando estão verificando as quests; aguarde a notificação de conclusão.
+- O texto do objetivo mostra `Inicio: <nome do local>` para orientar o jogador sem revelar o nome da missão. Se não houver um alvo elegível no worldspace atual, a busca pode selecionar um em outra região; a notificação avisa e o texto do objetivo informa onde fica.
+- As buscas verificam até 114 quests. Aguarde a notificação de resultado antes de selecionar outra ação; o script reutiliza o resultado da verificação ao preencher até cinco pontos para evitar varreduras repetidas.
 - O MCM continua oferecendo as mesmas ações como alternativa.
 - Quando a quest real começa ou termina, o ponto some e libera uma vaga. Use a fita no Pip-Boy ou o MCM para revelar outros pontos.
 - A cada atualização (início, carregamento de save e timer de 20 s), o script verifica:
@@ -95,8 +97,8 @@ unstarted-quest-markers/
    python scripts/build_uqm_esp.py --out build/UQM.esp
    ```
 
-   Saída esperada: 114 quests, 92 alvos NPC, 22 alvos de local, 12 gates de facção.
-4. Copie `UQM.esp` para `Data\`, os três `.pex` para `Data\Scripts\` e `MCM\Config\UQM\config.json` para `Data\MCM\Config\UQM\`.
+   Saída esperada: 114 quests, 90 alvos NPC, 24 alvos de referência/local, 12 gates de facção.
+4. Com o Fallout 4 fechado, faça backup da instalação anterior e instale `build\UQM.esp` em `Data\`, os três `.pex` em `Data\Scripts\` e `MCM\Config\UQM\config.json` em `Data\MCM\Config\UQM\`. Se usar Vortex, atualize a pasta do mod e faça o Deploy; não instale os arquivos `.psc` de shim em `Data\Scripts\Source`.
 5. Ative `*UQM.esp` no `Plugins.txt` (depois de `DLCCoast.esm` e `DLCNukaWorld.esm`).
 6. Carregue um save (de preferência um save sem a versão anterior do UQM) e teste:
    - [ ] A fita silenciosa Unstarted Quest Markers aparece no inventário do Pip-Boy.
@@ -104,8 +106,9 @@ unstarted-quest-markers/
    - [ ] O mouse ou cima/baixo move a faixa branca; clique ou Enter executa a opção destacada.
    - [ ] `Mostrar o proximo ponto` revela um objetivo com o nome localizado do local de início.
    - [ ] `Mostrar ate cinco pontos` preenche as vagas disponiveis, ate 5 ativos; sem novos pontos, a fita informa que nao ha missoes elegiveis.
+   - [ ] As opções de busca mostram uma notificação enquanto verificam as quests e outra com o resultado; aguardar o resultado evita repetir a busca.
    - [ ] `Ocultar todos os pontos` remove os marcadores do mapa.
-   - [ ] O ponto aparece no NPC/objeto que inicia a quest (ou na porta, se o alvo estiver em interior).
+   - [ ] O texto do objetivo informa o local de início; o marcador aponta para o NPC/objeto, referência de local ou entrada de interior correspondente.
    - [ ] Não aparece mensagem de "local descoberto".
    - [ ] Ao iniciar a quest real, o `Ponto de Interesse` some e fica só o marcador nativo.
    - [ ] Quests de facção incompatível (Irmandade/Ferrovia/Instituto) e NPC iniciador morto não aparecem.
