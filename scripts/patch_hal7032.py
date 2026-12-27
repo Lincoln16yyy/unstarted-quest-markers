@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -11,7 +12,7 @@ import tempfile
 from pathlib import Path
 
 
-PATCH_SENTINEL = "SetMenuSelectionRangePapyrus"
+PATCH_SENTINEL = "SetUQMMenuSelection"
 
 PATCH_VARIABLES = """      // UQM menu highlight support
       private var iMenuOptionStartRow:int = -1;
@@ -21,21 +22,37 @@ PATCH_VARIABLES = """      // UQM menu highlight support
       private var aMenuOriginalStyles:Array = [];
 """
 
-PATCH_WRAPPER = """      public function SetMenuSelectionRangePapyrus(param1:Object, ... rest) : void
+PATCH_CURSOR_MOVE = """      public function CursorMovePapyrus(param1:Object, ... rest) : void
       {
-         if(param1 != null && rest != null && rest.length >= 2 && rest[0] != null && rest[1] != null)
+         var _loc3_:int = 0;
+         var _loc4_:int = 0;
+         if(param1 != null && rest != null && rest[0] != null)
          {
-            this.SetMenuSelectionRange(int(param1),int(rest[0]),int(rest[1]));
-         }
-         else
-         {
-            this.SetMenuSelectionRange(0,0,0);
+            _loc3_ = int(param1);
+            _loc4_ = int(rest[0]);
+            trace("Cursor moving to:" + _loc3_ + ", " + _loc4_);
+            if(_loc3_ == 0 && _loc4_ == 0)
+            {
+               this.ClearUQMMenuSelection();
+               return;
+            }
+            if(_loc4_ < 0)
+            {
+               this.SetUQMMenuSelection(_loc3_,-_loc4_);
+               return;
+            }
+            if(this.iMenuOptionCount > 0 && _loc3_ >= this.iMenuOptionStartRow && _loc3_ < this.iMenuOptionStartRow + this.iMenuOptionCount)
+            {
+               this.iMenuOptionIndex = _loc3_ - this.iMenuOptionStartRow;
+               this.ApplyMenuSelectionHighlight(_loc3_);
+            }
+            this.CursorMove(_loc3_,_loc4_);
          }
       }
 
 """
 
-PATCH_HELPERS = """      private function SetMenuSelectionRange(param1:int, param2:int, param3:int) : void
+PATCH_HELPERS = """      private function SetUQMMenuSelection(param1:int, param2:int) : void
       {
          this.ClearMenuSelectionHighlight();
          this.iMenuOptionStartRow = -1;
@@ -47,17 +64,16 @@ PATCH_HELPERS = """      private function SetMenuSelectionRange(param1:int, para
          }
          this.iMenuOptionStartRow = param1;
          this.iMenuOptionCount = param2;
-         this.iMenuOptionIndex = param3;
-         if(this.iMenuOptionIndex < 0)
-         {
-            this.iMenuOptionIndex = 0;
-         }
-         if(this.iMenuOptionIndex >= this.iMenuOptionCount)
-         {
-            this.iMenuOptionIndex = this.iMenuOptionCount - 1;
-         }
-         this.ApplyMenuSelectionHighlight(this.iMenuOptionStartRow + this.iMenuOptionIndex);
-         this.CursorMove(this.iMenuOptionStartRow + this.iMenuOptionIndex,1);
+         this.ApplyMenuSelectionHighlight(this.iMenuOptionStartRow);
+         this.CursorMove(this.iMenuOptionStartRow,1);
+      }
+
+      private function ClearUQMMenuSelection() : void
+      {
+         this.ClearMenuSelectionHighlight();
+         this.iMenuOptionStartRow = -1;
+         this.iMenuOptionCount = 0;
+         this.iMenuOptionIndex = 0;
       }
 
       private function MoveMenuSelection(param1:int) : void
@@ -140,7 +156,7 @@ def replace_once(source: str, old: str, new: str, label: str) -> str:
 
 
 def patch_source(source: str) -> str:
-    if PATCH_SENTINEL in source:
+    if PATCH_SENTINEL in source or "SetMenuSelectionRangePapyrus" in source:
         raise ValueError("This HAL7032.swf already contains the UQM selection patch.")
 
     source = replace_once(
@@ -149,13 +165,20 @@ def patch_source(source: str) -> str:
         "      private var bCursorEnabled:Boolean = true;\n\n" + PATCH_VARIABLES,
         "selection fields",
     )
-    source = replace_once(
-        source,
-        "      public function ReadLineAsyncBeginPapyrus(param1:Object, ... rest) : Boolean\n",
-        PATCH_WRAPPER
-        + "      public function ReadLineAsyncBeginPapyrus(param1:Object, ... rest) : Boolean\n",
-        "Papyrus API wrapper",
+    cursor_pattern = re.compile(
+        r"      public function CursorMovePapyrus\(param1:Object, \.\.\. rest\) : void\n"
+        r".*?\n"
+        r"      public function ReadLineAsyncBeginPapyrus\(param1:Object, \.\.\. rest\) : Boolean\n",
+        re.DOTALL,
     )
+    source, replacements = cursor_pattern.subn(
+        PATCH_CURSOR_MOVE
+        + "      public function ReadLineAsyncBeginPapyrus(param1:Object, ... rest) : Boolean\n",
+        source,
+        count=1,
+    )
+    if replacements != 1:
+        raise ValueError(f"Expected one cursor API wrapper anchor in HAL7032.as; found {replacements}.")
     source = replace_once(
         source,
         "      public function set CursorEnabled(param1:Boolean) : *\n",

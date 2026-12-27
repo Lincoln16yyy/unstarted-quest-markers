@@ -89,6 +89,16 @@ Function ShowMenu()
 EndFunction
 
 
+Function SetMenuSelectionRange(Int startRow, Int optionCount, Int selectedIndex)
+    if startRow <= 0 || optionCount <= 0
+        CursorMove(0, 0)
+        return
+    endif
+    CursorMove(startRow, -optionCount)
+    CursorMove(startRow + selectedIndex, 1)
+EndFunction
+
+
 Int Function DrawMenu(Int selectedIndex)
     SetMenuSelectionRange(0, 0, 0)
     ClearHome()
