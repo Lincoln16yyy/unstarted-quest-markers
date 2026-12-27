@@ -38,7 +38,6 @@ end;
 
 function Initialize: integer;
 var g, qBase, qDlc: IInterface;
-    fs: TFileStream;
 begin
   Result := 0;
   targetFile := FindFileByName('UQM.esp');
@@ -192,13 +191,7 @@ begin
   AddRefMarker('UQM_Marker_DLC04SettlementFF02', 'Ponto de Interesse', 596.18, -21443.79, 625.77);
   AddRefMarker('UQM_Marker_DLC04MS02', 'Ponto de Interesse', -17040.6, -34615.82, 423.83);
   AddMessage('MARKERS_DONE=114');
-  fs := TFileStream.Create(wbDataPath + 'UQM.esp', fmCreate);
-  try
-    FileWriteToStream(targetFile, fs, False);
-  finally
-    fs.Free;
-  end;
-  AddMessage('SAVED');
+  AddMessage('PRONTO: salve o UQM.esp no FO4Edit (Ctrl+S).');
 end;
 
 function Finalize: integer;
