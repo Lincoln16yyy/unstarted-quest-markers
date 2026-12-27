@@ -61,6 +61,8 @@ unstarted-quest-markers/
 ├─ docs/
 │  ├─ CK_SETUP.md                   # gerar/instalar o plugin e os scripts
 │  └─ DATA_SCHEMA.md                # campos do JSON e fluxo de expansão
+├─ LICENSE                          # código e documentação: MIT
+├─ LICENSE-DATA                     # datasets de quests: CC BY-SA 4.0
 ├─ scripts/
 │  ├─ build_uqm_esp.py              # gera UQM.esp (quest controladora)
 │  ├─ compile_papyrus.ps1           # compila os .psc com o PapyrusCompiler do CK
@@ -136,6 +138,6 @@ Veja `docs/DATA_SCHEMA.md` para todos os campos e para o fluxo de expansão.
 
 ## Créditos e licença
 
-- Metadados de quests (nomes, FormIDs e EditorIDs) conferidos na [Fallout Wiki](https://fallout.wiki), licença CC BY-SA 4.0.
+- O código original e a documentação, exceto `data/`, estão sob a licença [MIT](LICENSE).
+- Os arquivos em `data/` estão sob [CC BY-SA 4.0](LICENSE-DATA). Atribuição: contribuidores da [Fallout Wiki](https://fallout.wiki/wiki/Fallout_4_Quests) e artigos de quests vinculados; os dados foram selecionados e adaptados com referências-alvo e coordenadas.
 - Fallout 4 é marca da Bethesda Softworks. Este projeto não é afiliado à Bethesda.
-- Licença do código do mod: defina antes de publicar (sugestão: MIT para os scripts e CC BY-SA 4.0 para os dados derivados do wiki).
