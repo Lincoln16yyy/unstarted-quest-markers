@@ -10,7 +10,7 @@ Quando a missão real começa ou termina, o ponto neutro some sozinho e o marcad
 - O plugin `UQM.esp` tem **uma quest Misc controladora** (`UQM_QuestController`), que roda desde o início, com 114 objetivos neutros. Cada objetivo aponta para um alias preenchido com o **NPC/objeto que inicia a quest** (90 NPCs por *Unique Actor* e 24 locais por referência específica) e mostra o nome localizado do local de início.
 - Não existem mais MapMarkers no plugin. Por isso não aparece a mensagem "Local descoberto" e o marcador é o diamante flutuante de objetivo de quest.
 - Se o alvo estiver dentro de um interior, o jogo pode mostrar o ícone na entrada até o jogador entrar; depois o marcador passa para o alvo (comportamento nativo de objetivos).
-- Uma fita silenciosa **Unstarted Quest Markers** é adicionada ao inventário e abre um menu interativo no Pip-Boy via HAL7032. Passe o mouse ou use cima/baixo para destacar uma opção; clique ou pressione Enter para escolher. Pressione Tab para sair. O menu permite revelar um ponto, preencher até cinco, atualizar, diagnosticar a disponibilidade e ocultar todos. As ações de busca avisam quando estão verificando as quests; aguarde a notificação de conclusão.
+- Uma fita silenciosa **Unstarted Quest Markers** é adicionada ao inventário e abre um menu interativo no Pip-Boy via HAL7032. Passe o mouse ou use cima/baixo para destacar uma opção; clique ou pressione Enter para escolher. As teclas `1` a `6` também selecionam uma opção; use-as se uma versão do HAL não retornar o destaque ao pressionar Enter. Pressione Tab para sair. O menu permite revelar um ponto, preencher até cinco, atualizar, diagnosticar a disponibilidade e ocultar todos. As ações de busca avisam quando estão verificando as quests; aguarde a notificação de conclusão.
 - O texto do objetivo mostra `Inicio: <nome do local>` para orientar o jogador sem revelar o nome da missão. Se não houver um alvo elegível no worldspace atual, a busca pode selecionar um em outra região; a notificação avisa e o texto do objetivo informa onde fica.
 - As buscas verificam até 114 quests. Aguarde a notificação de resultado antes de selecionar outra ação; o script reutiliza o resultado da verificação ao preencher até cinco pontos para evitar varreduras repetidas.
 - O MCM continua oferecendo as mesmas ações como alternativa.
@@ -44,8 +44,9 @@ Excluído estritamente:
 | Requisito | Versão / observação |
 | --- | --- |
 | Fallout 4 | Next-Gen, runtime **1.11.240** |
+| Far Harbor e Nuka-World | **Obrigatórios**; o `UQM.esp` usa ambos como masters |
 | Creation Kit para Fallout 4 | Para compilar Papyrus |
-| HAL7032 (Papyrus Terminal) | Necessário para o menu interativo no Pip-Boy; aplicar o patch UQM para mostrar a faixa de seleção |
+| HAL7032 (Papyrus Terminal) | Necessário para o menu interativo no Pip-Boy; aplicar o patch UQM para mostrar a faixa de seleção, isolada ao menu UQM |
 | Mod Configuration Menu (MCM) | Opcional; oferece os mesmos controles |
 | Python 3.10+ | Para gerar o `UQM.esp` e validar os dados |
 | JPEXS FFDec CLI | Necessário apenas para aplicar o patch visual ao HAL7032 |
@@ -104,6 +105,7 @@ unstarted-quest-markers/
    - [ ] A fita silenciosa Unstarted Quest Markers aparece no inventário do Pip-Boy.
    - [ ] Abrir a fita mostra o menu HAL7032 sem reproduzir áudio narrativo.
    - [ ] O mouse ou cima/baixo move a faixa branca; clique ou Enter executa a opção destacada.
+   - [ ] Outras fitas HAL7032 mantêm o comportamento original; a seleção visual do patch só ativa na tela `UNSTARTED QUEST MARKERS`.
    - [ ] `Mostrar o proximo ponto` revela um objetivo com o nome localizado do local de início.
    - [ ] `Mostrar ate cinco pontos` preenche as vagas disponiveis, ate 5 ativos; sem novos pontos, a fita informa que nao ha missoes elegiveis.
    - [ ] As opções de busca mostram uma notificação enquanto verificam as quests e outra com o resultado; aguardar o resultado evita repetir a busca.

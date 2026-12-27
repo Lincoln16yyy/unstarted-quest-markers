@@ -51,8 +51,8 @@ O CSV é aceito pelo validador para exportações intermediárias do FO4Edit/xEd
 2. A quest precisa ser iniciável de forma independente; caminhos alternativos de falha (ex.: `Burning Cover`) ficam fora.
 3. Não use hubs de diálogo (`Dialogue*` sem objetivo real), quests de ponteiro (`*QuestPointers`, ex.: `Acadian Ideals`, `What Atom Requires`) nem quests que compartilham FormID com outros usos.
 4. Confirme sempre o par FormID + EditorID no FO4Edit: a wiki às vezes lista FormIDs de objetos relacionados em vez do registro `QUST`. Foi o caso de `Message in a Bottle` (6 notas de garrafa na wiki; a quest real é `DNMessageInABottleQuest`, FormID `001DA041`). Use `scripts/xedit/DumpQuests.pas` + `scripts/xedit/verify_against_dump.py` para reconferir.
-4. Cada entrada recebe exatamente um Map Marker neutro; duas entradas podem compartilhar o mesmo local físico, mas não a mesma referência.
-5. `name` e `start_location` existem só no repositório. O objetivo permanece neutro e mostra `Inicio: <vanilla_marker_name>` para orientar o jogador sem revelar o nome da quest.
+5. Cada entrada recebe um objetivo neutro ligado ao seu alias de alvo. O alvo pode ser um NPC/referência colocada ou um Map Marker vanilla quando a quest começa por evento ou local; não são criados Map Markers novos pelo mod.
+6. `name` e `start_location` existem só no repositório. O objetivo permanece neutro e mostra `Inicio: <vanilla_marker_name>` para orientar o jogador sem revelar o nome da quest.
 
 ## CSV
 

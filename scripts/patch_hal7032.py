@@ -15,6 +15,7 @@ from pathlib import Path
 PATCH_SENTINEL = "procMouseClick"
 
 PATCH_VARIABLES = """      // UQM menu highlight support
+      private const UQM_MENU_TITLE:String = "UNSTARTED QUEST MARKERS";
       private const UQM_MENU_FIRST_ROW:int = 3;
       private const UQM_MENU_OPTION_COUNT:int = 6;
       private var iMenuOptionStartRow:int = -1;
@@ -45,6 +46,27 @@ PATCH_HELPERS = """      private function SetUQMMenuSelection(param1:int, param2
          this.CursorMove(this.iMenuOptionStartRow,1);
       }
 
+      private function IsUQMMenuScreen() : Boolean
+      {
+         if(this.aScreenMemory == null || this.aScreenMemory.length < 23)
+         {
+            return false;
+         }
+         var _loc1_:String = "";
+         var _loc2_:int = 0;
+         while(_loc2_ < 23)
+         {
+            var _loc3_:TextField = this.aScreenMemory[_loc2_] as TextField;
+            if(_loc3_ == null)
+            {
+               return false;
+            }
+            _loc1_ += _loc3_.text;
+            _loc2_++;
+         }
+         return _loc1_ == this.UQM_MENU_TITLE;
+      }
+
       private function ClearUQMMenuSelection() : void
       {
          this.ClearMenuSelectionHighlight();
@@ -70,6 +92,10 @@ PATCH_HELPERS = """      private function SetUQMMenuSelection(param1:int, param2
 
       private function BeginUQMMenuSelection() : void
       {
+         if(!this.IsUQMMenuScreen())
+         {
+            return;
+         }
          if(!this.bUQMMenuStateSaved)
          {
             this.bUQMSavedScreenEcho = this.bScreenEchoEnable;
@@ -300,35 +326,9 @@ def patch_source(source: str) -> str:
         "         removeEventListener(InputEvent.TEXT_INPUT,this.procTextInput);\n"
         "         removeEventListener(MouseEvent.MOUSE_MOVE,this.procMouseMove);\n"
         "         removeEventListener(MouseEvent.CLICK,this.procMouseClick);\n"
-        "         Mouse.hide();\n",
+        "         this.ClearUQMMenuSelection();\n",
         "mouse event cleanup",
     )
-    mouse_setter_pattern = re.compile(
-        r"      public function set MousePointerEnable\(param1:Boolean\) : \*\n"
-        r".*?\n"
-        r"      public function get MousePointerEnable\(\) : Boolean\n",
-        re.DOTALL,
-    )
-    source, replacements = mouse_setter_pattern.subn(
-        "      public function set MousePointerEnable(param1:Boolean) : *\n"
-        "      {\n"
-        "         this.bMousePointerEnable = param1;\n"
-        "         if(param1)\n"
-        "         {\n"
-        "            Mouse.show();\n"
-        "         }\n"
-        "         else\n"
-        "         {\n"
-        "            Mouse.hide();\n"
-        "         }\n"
-        "      }\n"
-        "\n"
-        "      public function get MousePointerEnable() : Boolean\n",
-        source,
-        count=1,
-    )
-    if replacements != 1:
-        raise ValueError(f"Expected one MousePointerEnable anchor in HAL7032.as; found {replacements}.")
     source = replace_once(
         source,
         "      public function set CursorEnabled(param1:Boolean) : *\n",
@@ -473,8 +473,16 @@ def main() -> int:
         verify.mkdir()
         run_ffdec(ffdec_path, "-export", "script", str(verify), str(candidate))
         patched_script = verify / "scripts" / "HAL7032.as"
-        if not patched_script.is_file() or PATCH_SENTINEL not in patched_script.read_text(encoding="utf-8"):
+        if not patched_script.is_file():
             raise RuntimeError("The generated SWF is missing the UQM selection patch.")
+        patched_source = patched_script.read_text(encoding="utf-8")
+        required_markers = (
+            PATCH_SENTINEL,
+            "IsUQMMenuScreen",
+            "if(!this.IsUQMMenuScreen())",
+        )
+        if any(marker not in patched_source for marker in required_markers):
+            raise RuntimeError("The generated SWF is missing the isolated UQM selection patch.")
         shutil.copy2(candidate, output_path)
 
     print(f"Patched HAL7032.swf: {output_path}")
