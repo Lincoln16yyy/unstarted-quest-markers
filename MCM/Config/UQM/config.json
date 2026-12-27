@@ -19,14 +19,14 @@
         {
           "text": "Mostrar Pontos de Interesse",
           "type": "switcher",
-          "help": "Liga ou desliga todos os Pontos de Interesse neutros no mapa do Pip-Boy. Vale para as quests do jogo base e dos DLCs. | SUBSTITUA 000801 pelo FormID real do GlobalValue UQM_MCM_Enabled em UQM.esp.",
+          "help": "Liga ou desliga todos os Pontos de Interesse neutros no mapa do Pip-Boy. Vale para as quests do jogo base e dos DLCs.",
           "valueOptions": {
             "sourceType": "GlobalValue",
-            "sourceForm": "UQM.esp|000801"
+            "sourceForm": "UQM.esp|000001"
           },
           "action": {
             "type": "CallFunction",
-            "form": "UQM.esp|000800",
+            "form": "UQM.esp|000002",
             "function": "OnMCMSettingChanged"
           }
         },
@@ -37,10 +37,10 @@
         {
           "text": "Atualizar Marcadores Agora",
           "type": "button",
-          "help": "Confere todas as quests monitoradas e atualiza os marcadores na hora. | SUBSTITUA 000800 pelo FormID real de UQM_QuestController em UQM.esp.",
+          "help": "Confere todas as quests monitoradas e atualiza os marcadores na hora.",
           "action": {
             "type": "CallFunction",
-            "form": "UQM.esp|000800",
+            "form": "UQM.esp|000002",
             "function": "ForceRefresh"
           }
         }
