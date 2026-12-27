@@ -10,7 +10,7 @@ Quando a missão real começa ou termina, o ponto neutro some sozinho e o marcad
 - O plugin `UQM.esp` tem **uma quest Misc controladora** (`UQM_QuestController`), que roda desde o início, com 114 objetivos `Ponto de Interesse`. Cada objetivo aponta para um alias preenchido com o **NPC/objeto que inicia a quest** (92 NPCs por *Unique Actor* e 22 locais por referência específica).
 - Não existem mais MapMarkers no plugin. Por isso não aparece a mensagem "Local descoberto" e o marcador é o diamante flutuante de objetivo de quest.
 - Se o alvo estiver dentro de um interior, o jogo mostra o ícone de porta até o jogador entrar; depois o marcador passa para o alvo (comportamento nativo de objetivos).
-- Uma fita silenciosa **Unstarted Quest Markers** é adicionada ao inventário e abre um menu interativo no Pip-Boy via HAL7032. O menu permite revelar um ponto, preencher até cinco, atualizar, diagnosticar a disponibilidade e ocultar todos.
+- Uma fita silenciosa **Unstarted Quest Markers** é adicionada ao inventário e abre um menu interativo no Pip-Boy via HAL7032. Digite a tecla da opção e pressione Enter; Enter sem opção fecha a fita. O menu permite revelar um ponto, preencher até cinco, atualizar, diagnosticar a disponibilidade e ocultar todos.
 - O MCM continua oferecendo as mesmas ações como alternativa.
 - Quando a quest real começa ou termina, o ponto some e libera uma vaga. Use a fita no Pip-Boy ou o MCM para revelar outros pontos.
 - A cada atualização (início, carregamento de save e timer de 20 s), o script verifica:

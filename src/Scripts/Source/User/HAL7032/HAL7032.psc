@@ -19,7 +19,7 @@ String Function ReadKey()
     return ""
 EndFunction
 
-String Function ReadLine(Int maxLength)
+String Function ReadLine(Int maxLength, String defaultValue)
     return ""
 EndFunction
 

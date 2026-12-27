@@ -25,7 +25,7 @@ Function ShowMenu()
         ClearHome()
         PrintLine("UQM ERROR: controlador nao encontrado.")
         PrintLine("Digite qualquer tecla e pressione Enter para fechar.")
-        ReadLine(1)
+        ReadLine(1, "")
         End()
         return
     endif
@@ -43,11 +43,16 @@ Function ShowMenu()
     PrintLine("Digite a tecla da opcao e pressione Enter.")
     Print("> ")
 
-    String selectedOption = ReadLine(1)
+    String selectedOption = ReadLine(1, "")
     if menuShuttingDown
         return
     endif
     Debug.Trace("[UQM] Menu input: '" + selectedOption + "'")
+    if selectedOption == ""
+        menuShuttingDown = true
+        End()
+        return
+    endif
 
     if selectedOption == "1"
         Tracker.RevealNext()
@@ -65,6 +70,9 @@ Function ShowMenu()
         return
     else
         Debug.Notification("UQM: opcao invalida.")
+        menuShuttingDown = true
+        End()
+        return
     endif
 
     if !menuShuttingDown
