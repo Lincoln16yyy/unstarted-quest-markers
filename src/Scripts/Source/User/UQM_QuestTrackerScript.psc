@@ -56,6 +56,11 @@ bool Property VerboseLog = false Auto Const
 ; ID interno do timer. Nao precisa mudar.
 int Property TIMER_ID = 1 Auto Const
 
+; Controller irmao (ex.: UQM_QuestControllerDLC no controller base). Quando
+; preenchido, ForceRefresh() e OnMCMSettingChanged() tambem atualizam os
+; marcadores do controller irmao na hora, sem esperar o timer dele.
+UQM_QuestTrackerScript Property PeerController Auto Const
+
 
 Event OnInit()
     Initialize()
@@ -150,10 +155,19 @@ Function RefreshMarkers()
 EndFunction
 
 
+; Atualiza este controller e, se configurado, o controller irmao (DLC).
+Function RefreshAll()
+    RefreshMarkers()
+    if PeerController != None
+        PeerController.RefreshMarkers()
+    endif
+EndFunction
+
+
 ; Atualizacao manual (botao do MCM, holotape ou console: call UQM_QuestController.ForceRefresh).
 Function ForceRefresh()
     Log("ForceRefresh() solicitado.")
-    RefreshMarkers()
+    RefreshAll()
 EndFunction
 
 
@@ -175,7 +189,7 @@ EndFunction
 ; O MCM ja gravou o novo valor no GlobalValue MCMEnabledGlobal.
 Function OnMCMSettingChanged()
     Log("OnMCMSettingChanged() chamado pelo MCM.")
-    RefreshMarkers()
+    RefreshAll()
 EndFunction
 
 
