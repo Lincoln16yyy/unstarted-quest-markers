@@ -6,7 +6,7 @@
     "f4se": "0.7.9"
   },
   "description": "Quests finitas de side quest dos DLCs (Far Harbor e Nuka-World) para o controller UQM_QuestControllerDLC. FormIDs sao locais ao plugin de origem (6 digitos hex; o Creation Kit/xEdit prefixa o indice de load). Automatron nao tem side quests finitas (so main quests e radiant/Rogue Robot), por isso nao aparece aqui. is_radiant deve ser sempre false.",
-  "source": "Nomes, FormIDs e EditorIDs conferidos em https://fallout.wiki/wiki/Fallout_4_Quests, nas paginas de cada quest do Fallout Wiki e em https://www.gamerguides.com/fallout-4/database/add-on-quests/far-harbor (CC BY-SA 4.0). start_cell e approx_coords ficam nulos neste lote.",
+  "source": "Nomes, FormIDs e EditorIDs conferidos contra https://fallout.wiki/wiki/Fallout_4_Quests (CC BY-SA 4.0). approx_coords: posicao (x, y, z) do Map Marker vanilla correspondente ao local de inicio, extraida do jogo com FO4Edit (fallback quando o CK/xEdit ainda nao definiu o marcador).",
   "quests": [
     {
       "editor_id": "DLC03_V118_Quest",
@@ -17,7 +17,16 @@
       "name": "Brain Dead",
       "start_location": "Vault 118 (Cliff's Edge)",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 31357.15,
+        "y": 36893.0,
+        "z": 3708.8,
+        "worldspace": "FarHarbor",
+        "worldspace_form_id": "03000B0F",
+        "vanilla_marker_form_id": "01016E37",
+        "vanilla_marker_plugin": "DLCCoast.esm",
+        "vanilla_marker_name": "Hotel Cliff's Edge"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -31,7 +40,16 @@
       "name": "Blood Tide",
       "start_location": "Far Harbor",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 55296.0,
+        "y": 34112.0,
+        "z": 1109.38,
+        "worldspace": "FarHarbor",
+        "worldspace_form_id": "03000B0F",
+        "vanilla_marker_form_id": "01005C7A",
+        "vanilla_marker_plugin": "DLCCoast.esm",
+        "vanilla_marker_name": "Far Harbor"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por Cassie Dalton."
@@ -45,7 +63,16 @@
       "name": "Hull Breach",
       "start_location": "Far Harbor",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 55296.0,
+        "y": 34112.0,
+        "z": 1109.38,
+        "worldspace": "FarHarbor",
+        "worldspace_form_id": "03000B0F",
+        "vanilla_marker_form_id": "01005C7A",
+        "vanilla_marker_plugin": "DLCCoast.esm",
+        "vanilla_marker_name": "Far Harbor"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por The Mariner."
@@ -59,7 +86,16 @@
       "name": "Hull Breach 2",
       "start_location": "Far Harbor",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 55296.0,
+        "y": 34112.0,
+        "z": 1109.38,
+        "worldspace": "FarHarbor",
+        "worldspace_form_id": "03000B0F",
+        "vanilla_marker_form_id": "01005C7A",
+        "vanilla_marker_plugin": "DLCCoast.esm",
+        "vanilla_marker_name": "Far Harbor"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por The Mariner."
@@ -73,7 +109,16 @@
       "name": "Hull Breach 3",
       "start_location": "Far Harbor",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 55296.0,
+        "y": 34112.0,
+        "z": 1109.38,
+        "worldspace": "FarHarbor",
+        "worldspace_form_id": "03000B0F",
+        "vanilla_marker_form_id": "01005C7A",
+        "vanilla_marker_plugin": "DLCCoast.esm",
+        "vanilla_marker_name": "Far Harbor"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por The Mariner."
@@ -87,7 +132,16 @@
       "name": "Safe Passage",
       "start_location": "Far Harbor",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 55296.0,
+        "y": 34112.0,
+        "z": 1109.38,
+        "worldspace": "FarHarbor",
+        "worldspace_form_id": "03000B0F",
+        "vanilla_marker_form_id": "01005C7A",
+        "vanilla_marker_plugin": "DLCCoast.esm",
+        "vanilla_marker_name": "Far Harbor"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por Captain Avery."
@@ -101,7 +155,16 @@
       "name": "Living on the Edge",
       "start_location": "Far Harbor",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 55296.0,
+        "y": 34112.0,
+        "z": 1109.38,
+        "worldspace": "FarHarbor",
+        "worldspace_form_id": "03000B0F",
+        "vanilla_marker_form_id": "01005C7A",
+        "vanilla_marker_plugin": "DLCCoast.esm",
+        "vanilla_marker_name": "Far Harbor"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por Captain Avery."
@@ -115,7 +178,16 @@
       "name": "Rite of Passage",
       "start_location": "Far Harbor",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 55296.0,
+        "y": 34112.0,
+        "z": 1109.38,
+        "worldspace": "FarHarbor",
+        "worldspace_form_id": "03000B0F",
+        "vanilla_marker_form_id": "01005C7A",
+        "vanilla_marker_plugin": "DLCCoast.esm",
+        "vanilla_marker_name": "Far Harbor"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por Teddy Wright."
@@ -129,7 +201,16 @@
       "name": "The Changing Tide",
       "start_location": "Far Harbor",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 55296.0,
+        "y": 34112.0,
+        "z": 1109.38,
+        "worldspace": "FarHarbor",
+        "worldspace_form_id": "03000B0F",
+        "vanilla_marker_form_id": "01005C7A",
+        "vanilla_marker_plugin": "DLCCoast.esm",
+        "vanilla_marker_name": "Far Harbor"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por Captain Avery."
@@ -143,7 +224,16 @@
       "name": "The Great Hunt",
       "start_location": "Far Harbor",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 55296.0,
+        "y": 34112.0,
+        "z": 1109.38,
+        "worldspace": "FarHarbor",
+        "worldspace_form_id": "03000B0F",
+        "vanilla_marker_form_id": "01005C7A",
+        "vanilla_marker_plugin": "DLCCoast.esm",
+        "vanilla_marker_name": "Far Harbor"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por The Mariner; quest finita (nao e radiant)."
@@ -157,7 +247,16 @@
       "name": "The Hold Out",
       "start_location": "National Park Visitor's Center",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 24294.78,
+        "y": 45804.98,
+        "z": 1686.39,
+        "worldspace": "FarHarbor",
+        "worldspace_form_id": "03000B0F",
+        "vanilla_marker_form_id": "01009351",
+        "vanilla_marker_plugin": "DLCCoast.esm",
+        "vanilla_marker_name": "Centro de Visitas Parque Nacional"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por Mitch."
@@ -171,7 +270,16 @@
       "name": "Turn Back the Fog",
       "start_location": "Far Harbor",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 55296.0,
+        "y": 34112.0,
+        "z": 1109.38,
+        "worldspace": "FarHarbor",
+        "worldspace_form_id": "03000B0F",
+        "vanilla_marker_form_id": "01005C7A",
+        "vanilla_marker_plugin": "DLCCoast.esm",
+        "vanilla_marker_name": "Far Harbor"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por Small Bertha."
@@ -185,7 +293,16 @@
       "name": "Data Recovery",
       "start_location": "Acadia",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 38868.43,
+        "y": 5734.16,
+        "z": 7816.0,
+        "worldspace": "FarHarbor",
+        "worldspace_form_id": "03000B0F",
+        "vanilla_marker_form_id": "01006128",
+        "vanilla_marker_plugin": "DLCCoast.esm",
+        "vanilla_marker_name": "Acadia"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por Faraday."
@@ -199,7 +316,16 @@
       "name": "The Arrival",
       "start_location": "Acadia",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 38868.43,
+        "y": 5734.16,
+        "z": 7816.0,
+        "worldspace": "FarHarbor",
+        "worldspace_form_id": "03000B0F",
+        "vanilla_marker_form_id": "01006128",
+        "vanilla_marker_plugin": "DLCCoast.esm",
+        "vanilla_marker_name": "Acadia"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por Chase."
@@ -213,7 +339,16 @@
       "name": "The Price of Memory",
       "start_location": "Acadia",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 38868.43,
+        "y": 5734.16,
+        "z": 7816.0,
+        "worldspace": "FarHarbor",
+        "worldspace_form_id": "03000B0F",
+        "vanilla_marker_form_id": "01006128",
+        "vanilla_marker_plugin": "DLCCoast.esm",
+        "vanilla_marker_name": "Acadia"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por Cog."
@@ -227,7 +362,16 @@
       "name": "Hunting the Hunter",
       "start_location": "Acadia",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 38868.43,
+        "y": 5734.16,
+        "z": 7816.0,
+        "worldspace": "FarHarbor",
+        "worldspace_form_id": "03000B0F",
+        "vanilla_marker_form_id": "01006128",
+        "vanilla_marker_plugin": "DLCCoast.esm",
+        "vanilla_marker_name": "Acadia"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por Dejen."
@@ -241,7 +385,16 @@
       "name": "Ablutions",
       "start_location": "The Nucleus",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -1047.7,
+        "y": -8350.19,
+        "z": 1135.63,
+        "worldspace": "FarHarbor",
+        "worldspace_form_id": "03000B0F",
+        "vanilla_marker_form_id": "0100448D",
+        "vanilla_marker_plugin": "DLCCoast.esm",
+        "vanilla_marker_name": "O Núcleo"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por Sister Mai."
@@ -255,7 +408,16 @@
       "name": "The Heretic",
       "start_location": "The Nucleus",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -1047.7,
+        "y": -8350.19,
+        "z": 1135.63,
+        "worldspace": "FarHarbor",
+        "worldspace_form_id": "03000B0F",
+        "vanilla_marker_form_id": "0100448D",
+        "vanilla_marker_plugin": "DLCCoast.esm",
+        "vanilla_marker_name": "O Núcleo"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por Grand Zealot Richter."
@@ -269,7 +431,16 @@
       "name": "Visions in the Fog",
       "start_location": "The Nucleus",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -1047.7,
+        "y": -8350.19,
+        "z": 1135.63,
+        "worldspace": "FarHarbor",
+        "worldspace_form_id": "03000B0F",
+        "vanilla_marker_form_id": "0100448D",
+        "vanilla_marker_plugin": "DLCCoast.esm",
+        "vanilla_marker_name": "O Núcleo"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por Grand Zealot Richter."
@@ -283,7 +454,16 @@
       "name": "The Trial of Brother Devin",
       "start_location": "The Nucleus",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -1047.7,
+        "y": -8350.19,
+        "z": 1135.63,
+        "worldspace": "FarHarbor",
+        "worldspace_form_id": "03000B0F",
+        "vanilla_marker_form_id": "0100448D",
+        "vanilla_marker_plugin": "DLCCoast.esm",
+        "vanilla_marker_name": "O Núcleo"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por Zealot Ware."
@@ -297,7 +477,16 @@
       "name": "Witch Hunt",
       "start_location": "The Nucleus",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -1047.7,
+        "y": -8350.19,
+        "z": 1135.63,
+        "worldspace": "FarHarbor",
+        "worldspace_form_id": "03000B0F",
+        "vanilla_marker_form_id": "0100448D",
+        "vanilla_marker_plugin": "DLCCoast.esm",
+        "vanilla_marker_name": "O Núcleo"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por High Confessor Tektus."
@@ -311,7 +500,16 @@
       "name": "Forbidden Knowledge",
       "start_location": "The Institute",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -16775.35,
+        "y": 1159.66,
+        "z": 1116.98,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002B7CC",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "O Instituto"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por William Moseley."
@@ -325,7 +523,16 @@
       "name": "Search and Destroy",
       "start_location": "The Prydwen",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 54805.49,
+        "y": -9271.69,
+        "z": 4032.0,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "00090E59",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "A Prydwen"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por Lancer Captain Kells."
@@ -339,7 +546,16 @@
       "name": "Cappy in a Haystack",
       "start_location": "Nuka-Town USA",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 596.18,
+        "y": -21443.79,
+        "z": 625.77,
+        "worldspace": "NukaWorld",
+        "worldspace_form_id": "0600290F",
+        "vanilla_marker_form_id": "0102446D",
+        "vanilla_marker_plugin": "DLCNukaWorld.esm",
+        "vanilla_marker_name": "Nuka-Town EUA"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por Sierra Petrovita."
@@ -353,7 +569,16 @@
       "name": "Open Season",
       "start_location": "Nuka-Town USA",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 596.18,
+        "y": -21443.79,
+        "z": 625.77,
+        "worldspace": "NukaWorld",
+        "worldspace_form_id": "0600290F",
+        "vanilla_marker_form_id": "0102446D",
+        "vanilla_marker_plugin": "DLCNukaWorld.esm",
+        "vanilla_marker_name": "Nuka-Town EUA"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por Preston Garvey ou Mackenzie Bridgeman."
@@ -367,7 +592,16 @@
       "name": "Precious Medals",
       "start_location": "Nuka-Town USA",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 596.18,
+        "y": -21443.79,
+        "z": 625.77,
+        "worldspace": "NukaWorld",
+        "worldspace_form_id": "0600290F",
+        "vanilla_marker_form_id": "0102446D",
+        "vanilla_marker_plugin": "DLCNukaWorld.esm",
+        "vanilla_marker_name": "Nuka-Town EUA"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por N.I.R.A."
@@ -381,7 +615,16 @@
       "name": "Trip to the Stars",
       "start_location": "Hubologist's Camp",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -17040.6,
+        "y": -34615.82,
+        "z": 423.83,
+        "worldspace": "NukaWorld",
+        "worldspace_form_id": "0600290F",
+        "vanilla_marker_form_id": "0101CD2A",
+        "vanilla_marker_plugin": "DLCNukaWorld.esm",
+        "vanilla_marker_name": "Acampamento Hubologista"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Dada por Dara Hubbell."

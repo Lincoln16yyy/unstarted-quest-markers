@@ -6,7 +6,7 @@
     "f4se": "0.7.9"
   },
   "description": "Lote inicial de quests finitas do jogo base para o controller de Unstarted Quest Markers. Cada entrada aponta para exatamente um Map Marker neutro que sera ligado/desligado conforme o estado da quest. NAO incluir quests radiant/repetiveis: is_radiant deve ser sempre false.",
-  "source": "Nomes, FormIDs e EditorIDs conferidos contra https://fallout.wiki/wiki/Fallout_4_Quests (CC BY-SA 4.0). start_cell e approx_coords ficam nulos neste lote e devem ser preenchidos no Creation Kit / xEdit.",
+  "source": "Nomes, FormIDs e EditorIDs conferidos contra https://fallout.wiki/wiki/Fallout_4_Quests (CC BY-SA 4.0). approx_coords: posicao (x, y, z) do Map Marker vanilla correspondente ao local de inicio, extraida do jogo com FO4Edit (fallback quando o CK/xEdit ainda nao definiu o marcador).",
   "quests": [
     {
       "editor_id": "InstKickOut",
@@ -17,7 +17,16 @@
       "name": "Banished from the Institute",
       "start_location": "The Institute",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -16775.35,
+        "y": 1159.66,
+        "z": 1116.98,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002B7CC",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "O Instituto"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Inicia ao se tornar inimigo do Instituto."
@@ -31,7 +40,16 @@
       "name": "Cambridge Polymer Labs",
       "start_location": "Cambridge Polymer Labs",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -27347.43,
+        "y": -2568.37,
+        "z": 1729.29,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "00025561",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Laboratório Cambridge Polymer"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -45,7 +63,16 @@
       "name": "Confidence Man",
       "start_location": "Dugout Inn, Diamond City",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -1080.94,
+        "y": -2097.57,
+        "z": -804.31,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD5",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Diamond City"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -59,7 +86,16 @@
       "name": "Curtain Call",
       "start_location": "Trinity Tower",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 3739.32,
+        "y": -24263.55,
+        "z": 2112.69,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002112F",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Trinity Tower"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -73,7 +109,16 @@
       "name": "Dependency",
       "start_location": "Vault 81",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -37803.2,
+        "y": -23720.89,
+        "z": 2060.54,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "00047650",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Refúgio 81"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -87,7 +132,16 @@
       "name": "Diamond City Blues",
       "start_location": "Colonial Taphouse, Diamond City",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -1080.94,
+        "y": -2097.57,
+        "z": -804.31,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD5",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Diamond City"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -101,7 +155,16 @@
       "name": "Emogene Takes a Lover",
       "start_location": "Cabot House",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 18353.6,
+        "y": 2118.95,
+        "z": 691.57,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002BB46",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Cabot House"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -115,7 +178,16 @@
       "name": "Here Kitty, Kitty",
       "start_location": "Vault 81",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -37803.2,
+        "y": -23720.89,
+        "z": 2060.54,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "00047650",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Refúgio 81"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -129,7 +201,16 @@
       "name": "Here There Be Monsters",
       "start_location": "Docks behind The Shamrock Taphouse",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 31491.13,
+        "y": -17614.85,
+        "z": 971.86,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002BC76",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Taverna Shamrock"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -143,7 +224,16 @@
       "name": "Hole in the Wall",
       "start_location": "Vault 81",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -37803.2,
+        "y": -23720.89,
+        "z": 2060.54,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "00047650",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Refúgio 81"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -157,7 +247,16 @@
       "name": "Human Error",
       "start_location": "Covenant",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -7896.41,
+        "y": 47115.72,
+        "z": 1010.47,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "000F0C6D",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Covenant"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -171,7 +270,16 @@
       "name": "In Sheep's Clothing",
       "start_location": "Diamond City",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -1080.94,
+        "y": -2097.57,
+        "z": -804.31,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD5",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Diamond City"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -185,7 +293,16 @@
       "name": "Kid in a Fridge",
       "start_location": "The fridge near Quincy",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 27461.74,
+        "y": -85579.98,
+        "z": 1381.24,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002C611",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Ruínas de Quincy"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -199,7 +316,16 @@
       "name": "Last Voyage of the U.S.S. Constitution",
       "start_location": "USS Constitution",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 27233.63,
+        "y": 13174.52,
+        "z": 765.84,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0009B040",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "USS Constitution"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -213,7 +339,16 @@
       "name": "Mystery Meat",
       "start_location": "Longneck Lukowski's Cannery",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 79992.0,
+        "y": 55488.0,
+        "z": 1286.51,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0003D833",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Fábrica da Longneck Lukowski's"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -227,7 +362,16 @@
       "name": "Order Up",
       "start_location": "Drumlin Diner",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -50291.46,
+        "y": 55078.93,
+        "z": 4767.87,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "000EDCEE",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Lanchonete Drumlin"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -241,7 +385,16 @@
       "name": "Out in Left Field",
       "start_location": "Diamond City",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -1080.94,
+        "y": -2097.57,
+        "z": -804.31,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD5",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Diamond City"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -255,7 +408,16 @@
       "name": "Painting the Town",
       "start_location": "Diamond City",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -1080.94,
+        "y": -2097.57,
+        "z": -804.31,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD5",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Diamond City"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -269,7 +431,16 @@
       "name": "Pickman's Gift",
       "start_location": "Pickman Gallery",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 26023.6,
+        "y": 3203.48,
+        "z": 585.71,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0008CB75",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Galeria Pickman"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -283,7 +454,16 @@
       "name": "Public Knowledge",
       "start_location": "Goodneighbor",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 20826.12,
+        "y": -11904.71,
+        "z": 762.97,
+        "worldspace": "Goodneighbor",
+        "worldspace_form_id": "00054BD5",
+        "vanilla_marker_form_id": "00022628",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Goodneighbor"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -297,7 +477,16 @@
       "name": "Pull the Plug",
       "start_location": "Thicket Excavations",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -45164.98,
+        "y": 82241.07,
+        "z": 5275.85,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "00024FA1",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Thicket Excavations"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -311,7 +500,16 @@
       "name": "Short Stories",
       "start_location": "Vault 81",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -37803.2,
+        "y": -23720.89,
+        "z": 2060.54,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "00047650",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Refúgio 81"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -325,7 +523,16 @@
       "name": "Special Delivery",
       "start_location": "Cabot House",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 18353.6,
+        "y": 2118.95,
+        "z": 691.57,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002BB46",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Cabot House"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -339,7 +546,16 @@
       "name": "Story of the Century",
       "start_location": "Publick Occurrences, Diamond City",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -1080.94,
+        "y": -2097.57,
+        "z": -804.31,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD5",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Diamond City"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -353,7 +569,16 @@
       "name": "The Big Dig",
       "start_location": "Goodneighbor",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 20826.12,
+        "y": -11904.71,
+        "z": 762.97,
+        "worldspace": "Goodneighbor",
+        "worldspace_form_id": "00054BD5",
+        "vanilla_marker_form_id": "00022628",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Goodneighbor"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -367,7 +592,16 @@
       "name": "The Devil's Due",
       "start_location": "Museum of Witchcraft",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 84599.69,
+        "y": 73939.55,
+        "z": 721.51,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "000B3CBA",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Museu de Bruxaria"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -381,7 +615,16 @@
       "name": "The Disappearing Act",
       "start_location": "Valentine Detective Agency, Diamond City",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -1080.94,
+        "y": -2097.57,
+        "z": -804.31,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD5",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Diamond City"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -395,7 +638,16 @@
       "name": "The Gilded Grasshopper",
       "start_location": "Faneuil Hall",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 26407.37,
+        "y": -5545.84,
+        "z": 584.89,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002BBA3",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Faneuil Hall"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -409,7 +661,16 @@
       "name": "The Marowski Heist",
       "start_location": "Colonial Taphouse, Diamond City",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -1080.94,
+        "y": -2097.57,
+        "z": -804.31,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD5",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Diamond City"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -423,7 +684,16 @@
       "name": "The Memory Den",
       "start_location": "Memory Den, Goodneighbor",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 20826.12,
+        "y": -11904.71,
+        "z": 762.97,
+        "worldspace": "Goodneighbor",
+        "worldspace_form_id": "00054BD5",
+        "vanilla_marker_form_id": "00022628",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Goodneighbor"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -437,7 +707,16 @@
       "name": "The Secret of Cabot House",
       "start_location": "Parsons State Insane Asylum",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 52694.7,
+        "y": 86705.83,
+        "z": 3241.14,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002C10D",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Manicômio Estadual Parsons"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -451,7 +730,16 @@
       "name": "The Silver Shroud",
       "start_location": "Goodneighbor",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 20826.12,
+        "y": -11904.71,
+        "z": 762.97,
+        "worldspace": "Goodneighbor",
+        "worldspace_form_id": "00054BD5",
+        "vanilla_marker_form_id": "00022628",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Goodneighbor"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -465,7 +753,16 @@
       "name": "Trouble Brewin'",
       "start_location": "Goodneighbor",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 20826.12,
+        "y": -11904.71,
+        "z": 762.97,
+        "worldspace": "Goodneighbor",
+        "worldspace_form_id": "00054BD5",
+        "vanilla_marker_form_id": "00022628",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Goodneighbor"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -479,7 +776,16 @@
       "name": "Vault 75",
       "start_location": "Vault 75",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 18994.78,
+        "y": 61599.38,
+        "z": 1490.3,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002C088",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Refúgio 75"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -493,7 +799,16 @@
       "name": "Vault 81",
       "start_location": "Vault 81",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -37803.2,
+        "y": -23720.89,
+        "z": 2060.54,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "00047650",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Refúgio 81"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -507,7 +822,16 @@
       "name": "Out of the Fire",
       "start_location": "Finch Farm",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 55168.01,
+        "y": 47680.0,
+        "z": 792.0,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "00026469",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Fazenda Finch"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -521,7 +845,16 @@
       "name": "Returning the Favor",
       "start_location": "Abernathy Farm",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -76640.0,
+        "y": 67872.0,
+        "z": 8080.0,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0006F5D4",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Fazenda Abernathy"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -535,7 +868,16 @@
       "name": "Sanctuary",
       "start_location": "Sanctuary Hills",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -80768.19,
+        "y": 88174.8,
+        "z": 8199.04,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "00072A48",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Sanctuary"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -549,7 +891,16 @@
       "name": "Troubled Waters",
       "start_location": "Graygarden",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -47985.35,
+        "y": 18472.77,
+        "z": 2749.1,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002B889",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Graygarden"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -563,7 +914,16 @@
       "name": "A Loose End",
       "start_location": "The Prydwen",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 54805.49,
+        "y": -9271.69,
+        "z": 4032.0,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "00090E59",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "A Prydwen"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -577,7 +937,16 @@
       "name": "Duty or Dishonor",
       "start_location": "The Prydwen",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 54805.49,
+        "y": -9271.69,
+        "z": 4032.0,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "00090E59",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "A Prydwen"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -591,7 +960,16 @@
       "name": "The Lost Patrol",
       "start_location": "Cambridge Police Station",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -28908.46,
+        "y": 10171.89,
+        "z": 1710.9,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0003DAB6",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Delegacia de Cambridge"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -605,7 +983,16 @@
       "name": "Boston After Dark",
       "start_location": "Railroad HQ",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 32562.1,
+        "y": 234.41,
+        "z": 542.15,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0014D16F",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "QG da Ferrovia"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -619,7 +1006,16 @@
       "name": "Mercer Safehouse",
       "start_location": "Railroad HQ",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 32562.1,
+        "y": 234.41,
+        "z": 542.15,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0014D16F",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "QG da Ferrovia"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -633,7 +1029,16 @@
       "name": "Butcher's Bill",
       "start_location": "Railroad HQ",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 32562.1,
+        "y": 234.41,
+        "z": 542.15,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0014D16F",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "QG da Ferrovia"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -647,7 +1052,16 @@
       "name": "Butcher's Bill 2",
       "start_location": "Railroad HQ",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 32562.1,
+        "y": 234.41,
+        "z": 542.15,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0014D16F",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "QG da Ferrovia"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -661,7 +1075,16 @@
       "name": "Memory Interrupted",
       "start_location": "Railroad HQ",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 32562.1,
+        "y": 234.41,
+        "z": 542.15,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0014D16F",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "QG da Ferrovia"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -675,7 +1098,16 @@
       "name": "Operation Ticonderoga",
       "start_location": "Railroad HQ",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 32562.1,
+        "y": 234.41,
+        "z": 542.15,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0014D16F",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "QG da Ferrovia"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -689,7 +1121,16 @@
       "name": "A House Divided",
       "start_location": "The Institute",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -16775.35,
+        "y": 1159.66,
+        "z": 1116.98,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002B7CC",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "O Instituto"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -703,7 +1144,16 @@
       "name": "Building a Better Crop",
       "start_location": "The Institute",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -16775.35,
+        "y": 1159.66,
+        "z": 1116.98,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002B7CC",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "O Instituto"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -717,7 +1167,16 @@
       "name": "Plugging a Leak",
       "start_location": "The Institute",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -16775.35,
+        "y": 1159.66,
+        "z": 1116.98,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002B7CC",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "O Instituto"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -731,7 +1190,16 @@
       "name": "Benign Intervention",
       "start_location": "Vault 95",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -49106.95,
+        "y": -89462.19,
+        "z": 4330.48,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002BC4B",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Refúgio 95"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -745,7 +1213,16 @@
       "name": "Emergent Behavior",
       "start_location": "Memory Den, Goodneighbor",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 20826.12,
+        "y": -11904.71,
+        "z": 762.97,
+        "worldspace": "Goodneighbor",
+        "worldspace_form_id": "00054BD5",
+        "vanilla_marker_form_id": "00022628",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Goodneighbor"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -759,7 +1236,16 @@
       "name": "Long Road Ahead",
       "start_location": "Med-Tek Research",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 23112.79,
+        "y": 54460.94,
+        "z": 2705.23,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002BFE5",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Med-Tek Research"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -773,7 +1259,16 @@
       "name": "Long Time Coming",
       "start_location": "Andrew Station",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 21952.0,
+        "y": -42976.0,
+        "z": 704.0,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002BD42",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Estação Andrew"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -787,7 +1282,16 @@
       "name": "Art Appreciation",
       "start_location": "Goodneighbor",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 20826.12,
+        "y": -11904.71,
+        "z": 762.97,
+        "worldspace": "Goodneighbor",
+        "worldspace_form_id": "00054BD5",
+        "vanilla_marker_form_id": "00022628",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Goodneighbor"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -801,7 +1305,16 @@
       "name": "Atom Cats",
       "start_location": "Atom Cats Garage",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 38379.49,
+        "y": -71075.15,
+        "z": 591.49,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002C71D",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Garagem dos Gatos do Átomo"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -815,7 +1328,16 @@
       "name": "Botany Class",
       "start_location": "Diamond City Market",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 1373.42,
+        "y": 410.82,
+        "z": -1345.24,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD8",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Mercado de Diamond City"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -829,7 +1351,16 @@
       "name": "The Combat Zone",
       "start_location": "Combat Zone",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 13185.0,
+        "y": -23091.61,
+        "z": 894.67,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0003F035",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Zona de Combate"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -843,7 +1374,16 @@
       "name": "Detective Case Files",
       "start_location": "Valentine Detective Agency, Diamond City",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -1080.94,
+        "y": -2097.57,
+        "z": -804.31,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD5",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Diamond City"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -857,7 +1397,16 @@
       "name": "Diamond City's Most Wanted (raiders)",
       "start_location": "Dugout Inn / Diamond City Market",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 1373.42,
+        "y": 410.82,
+        "z": -1345.24,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD8",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Mercado de Diamond City"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Variante de poster fixo; nao e radiant."
@@ -871,7 +1420,16 @@
       "name": "Diamond City's Most Wanted (super mutants)",
       "start_location": "Dugout Inn / Diamond City Market",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 1373.42,
+        "y": 410.82,
+        "z": -1345.24,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD8",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Mercado de Diamond City"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Variante de poster fixo; nao e radiant."
@@ -885,7 +1443,16 @@
       "name": "Diamond City's Most Wanted (feral ghouls)",
       "start_location": "Dugout Inn / Diamond City Market",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 1373.42,
+        "y": 410.82,
+        "z": -1345.24,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD8",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Mercado de Diamond City"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Variante de poster fixo; nao e radiant."
@@ -899,7 +1466,16 @@
       "name": "Fallen Hero",
       "start_location": "Bunker Hill",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 18232.31,
+        "y": 14378.21,
+        "z": 1271.72,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002B880",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Bunker Hill"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -913,7 +1489,16 @@
       "name": "Find the Treasures of Jamaica Plain",
       "start_location": "Jamaica Plain",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 9968.91,
+        "y": -63015.94,
+        "z": 546.78,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0005E630",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Jamaica Plain"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -927,7 +1512,16 @@
       "name": "Fly Fishing",
       "start_location": "Diamond City",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -1080.94,
+        "y": -2097.57,
+        "z": -804.31,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD5",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Diamond City"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -941,7 +1535,16 @@
       "name": "Galleria",
       "start_location": "General Atomics Galleria",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 6244.0,
+        "y": 82260.0,
+        "z": 1706.0,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "000EAE52",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Galeria da General Atomics"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -955,7 +1558,16 @@
       "name": "Greet the Dog",
       "start_location": "Red Rocket Truck Stop",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -69379.0,
+        "y": 80148.05,
+        "z": 7341.84,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "00024FBE",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Parada de caminhoneiros Red Rocket"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -969,7 +1581,16 @@
       "name": "Gun Run",
       "start_location": "Rook Family House",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 94874.05,
+        "y": 86668.87,
+        "z": 1791.93,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002C1B7",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Casa da Família Rook"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -983,7 +1604,16 @@
       "name": "Hazardous Material",
       "start_location": "Goodneighbor",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 20826.12,
+        "y": -11904.71,
+        "z": 762.97,
+        "worldspace": "Goodneighbor",
+        "worldspace_form_id": "00054BD5",
+        "vanilla_marker_form_id": "00022628",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Goodneighbor"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -997,7 +1627,16 @@
       "name": "Home Plate",
       "start_location": "Diamond City",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -1080.94,
+        "y": -2097.57,
+        "z": -804.31,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD5",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Diamond City"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -1011,7 +1650,16 @@
       "name": "MacCready for Action",
       "start_location": "Goodneighbor",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 20826.12,
+        "y": -11904.71,
+        "z": 762.97,
+        "worldspace": "Goodneighbor",
+        "worldspace_form_id": "00054BD5",
+        "vanilla_marker_form_id": "00022628",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Goodneighbor"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -1025,7 +1673,16 @@
       "name": "Meet Ness at the Crash Site",
       "start_location": "Skylanes Flight 1981",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -5564.83,
+        "y": 78981.03,
+        "z": 2959.29,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002C170",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Voo Skylanes 1981"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -1039,7 +1696,16 @@
       "name": "Message in a Bottle",
       "start_location": "One of six bottle message notes (Crater House, The Castle, Wreck of the FMS Northern Star, Boston Airport, Mahkra Fishpacking, Nahant Oceanological Society)",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 60962.55,
+        "y": -84373.24,
+        "z": 742.81,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002BC1A",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Restos do FMS Northern Star"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": "Quest unica confirmada no Fallout4.esm via FO4Edit (001DA041). Os FormIDs 001DA03B, 001DA045, 001DA050, 001DA058, 001DA060 e 001DA063 citados na wiki sao as notas de garrafa, nao registros QUST. Um marcador global cobre a quest; para cobrir varios locais, crie marcadores extras no CK apontando para esta mesma quest."
@@ -1053,7 +1719,16 @@
       "name": "Nuka Cola Needs",
       "start_location": "Diamond City",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -1080.94,
+        "y": -2097.57,
+        "z": -804.31,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD5",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Diamond City"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -1067,7 +1742,16 @@
       "name": "Pool Cleaning",
       "start_location": "Diamond City",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -1080.94,
+        "y": -2097.57,
+        "z": -804.31,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD5",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Diamond City"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -1081,7 +1765,16 @@
       "name": "Prep School",
       "start_location": "Bunker Hill",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 18232.31,
+        "y": 14378.21,
+        "z": 1271.72,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002B880",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Bunker Hill"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -1095,7 +1788,16 @@
       "name": "Recruiting Hancock",
       "start_location": "Goodneighbor",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 20826.12,
+        "y": -11904.71,
+        "z": 762.97,
+        "worldspace": "Goodneighbor",
+        "worldspace_form_id": "00054BD5",
+        "vanilla_marker_form_id": "00022628",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Goodneighbor"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -1109,7 +1811,16 @@
       "name": "The Cleaner",
       "start_location": "Goodneighbor",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 20826.12,
+        "y": -11904.71,
+        "z": 762.97,
+        "worldspace": "Goodneighbor",
+        "worldspace_form_id": "00054BD5",
+        "vanilla_marker_form_id": "00022628",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Goodneighbor"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -1123,7 +1834,16 @@
       "name": "Traffic Jam",
       "start_location": "Bunker Hill",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 18232.31,
+        "y": 14378.21,
+        "z": 1271.72,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002B880",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Bunker Hill"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -1137,7 +1857,16 @@
       "name": "Vault 81 Tour",
       "start_location": "Vault 81",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -37803.2,
+        "y": -23720.89,
+        "z": 2060.54,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "00047650",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Refúgio 81"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -1151,7 +1880,16 @@
       "name": "Virgil's Cure",
       "start_location": "Rocky Cave",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -116397.02,
+        "y": -136728.78,
+        "z": 9939.05,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "000B4654",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Caverna Rochosa"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -1165,7 +1903,16 @@
       "name": "The Sight",
       "start_location": "Sanctuary Hills",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -80768.19,
+        "y": 88174.8,
+        "z": 8199.04,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "00072A48",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Sanctuary"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -1179,7 +1926,16 @@
       "name": "Quality Assurance",
       "start_location": "General Atomics Factory",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 37859.43,
+        "y": -35456.15,
+        "z": 696.0,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "000F75E9",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Fábrica da General Atomics"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -1193,7 +1949,16 @@
       "name": "A Pillar of the Community",
       "start_location": "Charles View Amphitheater",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": 6837.8,
+        "y": -8581.57,
+        "z": 576.0,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002BB54",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Anfiteatro Charles View"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -1207,7 +1972,16 @@
       "name": "Brother Against Brother",
       "start_location": "Diamond City",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -1080.94,
+        "y": -2097.57,
+        "z": -804.31,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD5",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Diamond City"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
@@ -1221,7 +1995,16 @@
       "name": "Wedding Day",
       "start_location": "Diamond City",
       "start_cell": null,
-      "approx_coords": null,
+      "approx_coords": {
+        "x": -1080.94,
+        "y": -2097.57,
+        "z": -804.31,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD5",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Diamond City"
+      },
       "is_radiant": false,
       "enabled_by_default": true,
       "notes": ""
