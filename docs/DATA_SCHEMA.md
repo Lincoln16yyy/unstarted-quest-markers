@@ -79,7 +79,7 @@ DN015,000284BC,Fallout4.esm,side,secondary,Cambridge Polymer Labs,Cambridge Poly
    python scripts/validate_quests.py data/quests_data.json
    ```
 
-6. Atualize os arrays `TargetQuests` e `MapMarkers` na quest controladora e posicione o novo marcador no CK.
+6. Regere o plugin com `scripts/build_uqm_esp.py`; os arrays `TargetQuests`, coordenadas, worldspaces e gates sao escritos automaticamente.
 
 ## Estado atual dos lotes
 

@@ -11,8 +11,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\compile_papyrus.ps1
 Gera em `build\Scripts`:
 
 - `UQM_QuestTrackerScript.pex` (quest controladora);
-- `UQM_HolotapeScript.pex` (holotape);
-- `UQM_PlayerAliasScript.pex` (alias do jogador).
+- `UQM_PlayerAliasScript.pex` (alias do jogador);
+- `UQM_HolotapeScript.pex` (menu HAL7032 da fita).
 
 ## 2. Gerar o plugin
 
@@ -22,8 +22,9 @@ python scripts/build_uqm_esp.py --out build/UQM.esp
 
 O `UQM.esp` contém:
 
-- `QUST 03000810 UQM_QuestController`: quest Misc, Start Game Enabled, com 114 objetivos `Ponto de Interesse` (índices 0..113), 114 aliases de alvo (IDs 1..114) e o alias do jogador (ID 0). O VMAD do script guarda `TargetQuests`, `CoordsX/Y/Z`, `QuestWorldspaces`, `FactionGate`, as três facções e `HolotapeForm`.
-- `NOTE 03000811 UQM_Holotape`: holotape "Unstarted Quest Markers" (cópia normalizada do `CommonHolotape` do jogo base), com o script `UQM_HolotapeScript` apontando para a quest controladora.
+- `QUST 03000810 UQM_QuestController`: quest Misc, Start Game Enabled, com 114 objetivos `Ponto de Interesse` (índices 0..113), 114 aliases de alvo (IDs 1..114) e o alias do jogador (ID 0). O VMAD do script guarda `TargetQuests`, `CoordsX/Y/Z`, `QuestWorldspaces`, `FactionGate` e as três facções.
+- `NOTE 03000811 UQM_Holotape`: fita de programa (`DNAM=2`, `PNAM=HAL7032.swf`) com menu Pip-Boy; não tem subregistro `SNAM` de áudio.
+- `MCM\Config\UQM\config.json`: ações alternativas para revelar o próximo ponto, revelar até cinco, atualizar, diagnosticar e ocultar marcadores.
 
 Masters: `Fallout4.esm`, `DLCCoast.esm`, `DLCNukaWorld.esm`.
 
@@ -31,8 +32,9 @@ Masters: `Fallout4.esm`, `DLCCoast.esm`, `DLCNukaWorld.esm`.
 
 1. Copie `build\UQM.esp` para `<Fallout 4>\Data\UQM.esp`.
 2. Copie os três `.pex` de `build\Scripts` para `<Fallout 4>\Data\Scripts\`.
-3. Remova a pasta antiga `Data\MCM\Config\UQM` (o MCM foi substituído pelo holotape).
+3. Copie `MCM\Config\UQM\config.json` para `<Fallout 4>\Data\MCM\Config\UQM\config.json`.
 4. Em `Plugins.txt`, deixe `*UQM.esp` depois de `DLCCoast.esm` e `DLCNukaWorld.esm`.
+5. Instale HAL7032; o menu da fita depende do framework e funciona no Pip-Boy.
 
 ## 4. Ajustar alvos ou gates
 

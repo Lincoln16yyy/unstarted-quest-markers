@@ -10,8 +10,9 @@ Quando a missão real começa ou termina, o ponto neutro some sozinho e o marcad
 - O plugin `UQM.esp` tem **uma quest Misc controladora** (`UQM_QuestController`), que roda desde o início, com 114 objetivos `Ponto de Interesse`. Cada objetivo aponta para um alias preenchido com o **NPC/objeto que inicia a quest** (92 NPCs por *Unique Actor* e 22 locais por referência específica).
 - Não existem mais MapMarkers no plugin. Por isso não aparece a mensagem "Local descoberto" e o marcador é o diamante flutuante de objetivo de quest.
 - Se o alvo estiver dentro de um interior, o jogo mostra o ícone de porta até o jogador entrar; depois o marcador passa para o alvo (comportamento nativo de objetivos).
-- O holotape **Unstarted Quest Markers** (`UQM_Holotape`) é entregue ao jogador quando a quest inicia. Cada uso no Pip-Boy revela **mais um** ponto disponível, o mais perto do jogador, até o limite de **5 pontos ativos**.
-- Quando a quest real começa ou termina, o ponto some e libera uma vaga. O próximo uso do holotape revela outro.
+- Uma fita silenciosa **Unstarted Quest Markers** é adicionada ao inventário e abre um menu interativo no Pip-Boy via HAL7032. O menu permite revelar um ponto, preencher até cinco, atualizar, diagnosticar a disponibilidade e ocultar todos.
+- O MCM continua oferecendo as mesmas ações como alternativa.
+- Quando a quest real começa ou termina, o ponto some e libera uma vaga. Use a fita no Pip-Boy ou o MCM para revelar outros pontos.
 - A cada atualização (início, carregamento de save e timer de 20 s), o script verifica:
   - a quest não está rodando nem concluída;
   - o alias do alvo foi preenchido;
@@ -42,6 +43,8 @@ Excluído estritamente:
 | --- | --- |
 | Fallout 4 | Next-Gen, runtime **1.11.240** |
 | Creation Kit para Fallout 4 | Para compilar Papyrus |
+| HAL7032 (Papyrus Terminal) | Necessário para o menu interativo no Pip-Boy |
+| Mod Configuration Menu (MCM) | Opcional; oferece os mesmos controles |
 | Python 3.10+ | Para gerar o `UQM.esp` e validar os dados |
 
 ## Estrutura do repositório
@@ -55,14 +58,16 @@ unstarted-quest-markers/
 │  ├─ CK_SETUP.md                   # gerar/instalar o plugin e os scripts
 │  └─ DATA_SCHEMA.md                # campos do JSON e fluxo de expansão
 ├─ scripts/
-│  ├─ build_uqm_esp.py              # gera UQM.esp (QUST + holotape NOTE)
+│  ├─ build_uqm_esp.py              # gera UQM.esp (quest controladora)
 │  ├─ compile_papyrus.ps1           # compila os .psc com o PapyrusCompiler do CK
 │  ├─ validate_quests.py            # validador do arquivo de dados
 │  └─ xedit/                        # dump e conferência de QUST/FO4Edit
 ├─ src/Scripts/Source/User/
-│  ├─ UQM_QuestTrackerScript.psc   # quest controladora (objetivos, limite, filtros)
-│  ├─ UQM_HolotapeScript.psc        # holotape (RevealNext)
-│  └─ UQM_PlayerAliasScript.psc     # alias do jogador (OnPlayerLoadGame)
+│  ├─ UQM_QuestTrackerScript.psc    # quest controladora (objetivos, limite, filtros)
+│  ├─ UQM_PlayerAliasScript.psc     # alias do jogador (OnPlayerLoadGame)
+│  ├─ UQM_HolotapeScript.psc        # menu de controle HAL7032 no Pip-Boy
+│  └─ HAL7032/HAL7032.psc           # assinatura de compilacao; nao instalar
+├─ MCM/Config/UQM/config.json       # ações do menu MCM
 └─ README.md
 ```
 
@@ -74,7 +79,7 @@ unstarted-quest-markers/
    powershell -NoProfile -ExecutionPolicy Bypass -File scripts\compile_papyrus.ps1
    ```
 
-   Saída: `build\Scripts\UQM_QuestTrackerScript.pex`, `UQM_HolotapeScript.pex` e `UQM_PlayerAliasScript.pex`.
+   Saída: `build\Scripts\UQM_QuestTrackerScript.pex`, `UQM_PlayerAliasScript.pex` e `UQM_HolotapeScript.pex`.
 2. Gere o plugin:
 
    ```bash
@@ -82,11 +87,14 @@ unstarted-quest-markers/
    ```
 
    Saída esperada: 114 quests, 92 alvos NPC, 22 alvos de local, 12 gates de facção.
-3. Copie `UQM.esp` para `Data\` e os três `.pex` para `Data\Scripts\`.
-4. Ative `*UQM.esp` no `Plugins.txt` (depois de `DLCCoast.esm` e `DLCNukaWorld.esm`). Se existir a pasta antiga `Data\MCM\Config\UQM`, remova-a.
+3. Copie `UQM.esp` para `Data\`, os três `.pex` para `Data\Scripts\` e `MCM\Config\UQM\config.json` para `Data\MCM\Config\UQM\`.
+4. Ative `*UQM.esp` no `Plugins.txt` (depois de `DLCCoast.esm` e `DLCNukaWorld.esm`).
 5. Carregue um save (de preferência um save sem a versão anterior do UQM) e teste:
-   - [ ] O holotape `Unstarted Quest Markers` aparece no inventário/Pip-Boy.
-   - [ ] Cada uso do holotape mostra um novo `Ponto de Interesse` (ponto mais perto), até 5 ativos.
+   - [ ] A fita silenciosa Unstarted Quest Markers aparece no inventário do Pip-Boy.
+   - [ ] Abrir a fita mostra o menu HAL7032 sem reproduzir áudio narrativo.
+   - [ ] `Mostrar o proximo ponto` revela um `Ponto de Interesse`.
+   - [ ] `Mostrar ate cinco pontos` preenche as vagas disponiveis, ate 5 ativos; sem novos pontos, a fita informa que nao ha missoes elegiveis.
+   - [ ] `Ocultar todos os pontos` remove os marcadores do mapa.
    - [ ] O ponto aparece no NPC/objeto que inicia a quest (ou na porta, se o alvo estiver em interior).
    - [ ] Não aparece mensagem de "local descoberto".
    - [ ] Ao iniciar a quest real, o `Ponto de Interesse` some e fica só o marcador nativo.

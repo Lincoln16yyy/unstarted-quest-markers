@@ -1,0 +1,72 @@
+{
+  "modName": "UQM",
+  "displayName": "Unstarted Quest Markers",
+  "minMcmVersion": 1,
+  "content": [
+    {
+      "text": "<font size='18'>Pontos de Interesse</font>",
+      "type": "text"
+    },
+    {
+      "text": "Os marcadores nao revelam o nome da missao. Sao exibidos ate cinco pontos por vez.",
+      "type": "text"
+    }
+  ],
+  "pages": [
+    {
+      "pageDisplayName": "Marcadores",
+      "content": [
+        {
+          "text": "Mostrar o proximo ponto",
+          "type": "button",
+          "help": "Revela o ponto elegivel mais proximo do jogador.",
+          "action": {
+            "type": "CallFunction",
+            "form": "UQM.esp|000810",
+            "function": "RevealNext"
+          }
+        },
+        {
+          "text": "Mostrar ate cinco pontos",
+          "type": "button",
+          "help": "Preenche as vagas disponiveis, ate cinco marcadores ativos.",
+          "action": {
+            "type": "CallFunction",
+            "form": "UQM.esp|000810",
+            "function": "RevealFive"
+          }
+        },
+        {
+          "text": "Atualizar pontos ativos",
+          "type": "button",
+          "help": "Reavalia as missoes e atualiza os marcadores ativos.",
+          "action": {
+            "type": "CallFunction",
+            "form": "UQM.esp|000810",
+            "function": "ForceRefresh"
+          }
+        },
+        {
+          "text": "Diagnosticar missoes",
+          "type": "button",
+          "help": "Mostra quantas quests estao elegiveis, sem revelar nomes.",
+          "action": {
+            "type": "CallFunction",
+            "form": "UQM.esp|000810",
+            "function": "DiagnoseAvailability"
+          }
+        },
+        {
+          "text": "Ocultar todos os pontos",
+          "type": "button",
+          "help": "Remove os marcadores do mapa. Eles nao voltam ate serem revelados de novo.",
+          "action": {
+            "type": "CallFunction",
+            "form": "UQM.esp|000810",
+            "function": "HideAll"
+          }
+        }
+      ]
+    }
+  ]
+}

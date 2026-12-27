@@ -9,10 +9,9 @@ Scriptname UQM_QuestTrackerScript extends Quest
 ; o NPC/objeto que inicia a quest. O jogo mostra o marcador flutuante de
 ; objetivo (inclusive na porta quando o alvo esta dentro de um interior).
 ;
-; O holotape (UQM_Holotape) chama RevealNext():
-;   - mostra no maximo MaxActive (5) pontos por vez;
-;   - cada uso revela mais um ponto, o mais perto do jogador;
-;   - quando a quest real comeca ou termina, o ponto some e libera a vaga;
+; O menu HAL7032 e o MCM chamam as funcoes de controle dos marcadores.
+;   - revela o ponto elegivel mais proximo ou preenche ate cinco vagas;
+;   - remove pontos de quests iniciadas/concluidas;
 ;   - quests bloqueadas por faccao (gate) ou com o NPC iniciador morto nao
 ;     sao reveladas.
 ;
@@ -35,6 +34,7 @@ int[] Property FactionGate Auto Const
 Faction Property BoSFaction Auto Const
 Faction Property RailroadFaction Auto Const
 Faction Property InstituteFaction Auto Const
+Form Property QuestHolotape Auto Const
 
 ; --- Configuracao ------------------------------------------------------------
 int Property MaxActive = 5 Auto Const
@@ -42,7 +42,6 @@ float Property RefreshIntervalSeconds = 20.0 Auto Const
 float Property MinimumIntervalSeconds = 5.0 Auto Const
 bool Property VerboseLog = false Auto Const
 int Property TIMER_ID = 1 Auto Const
-Form Property HolotapeForm Auto Const
 
 ; --- Estado (persistido no save) --------------------------------------------
 bool[] Revealed
@@ -57,7 +56,7 @@ EndEvent
 
 Function Initialize()
     EnsureInit()
-    GiveHolotape()
+    EnsureHolotape()
     RefreshMarkers()
     RestartTimer()
 EndFunction
@@ -76,24 +75,26 @@ Function EnsureInit()
 EndFunction
 
 
-Function GiveHolotape()
-    if HolotapeForm == None
-        return
-    endif
-    Actor player = Game.GetPlayer()
-    if player != None && player.GetItemCount(HolotapeForm) < 1
-        player.AddItem(HolotapeForm, 1, true)
-    endif
-EndFunction
-
-
 ; Chamado pelo script do alias do jogador quando um save e carregado.
 Function HandlePlayerLoadGame()
     EnsureInit()
-    GiveHolotape()
+    EnsureHolotape()
     CancelTimer(TIMER_ID)
     RefreshMarkers()
     RestartTimer()
+EndFunction
+
+
+Function EnsureHolotape()
+    if QuestHolotape == None
+        Debug.Trace("[UQM] ERROR: QuestHolotape property is not set.")
+        return
+    endif
+    Actor p = Game.GetPlayer()
+    if p != None && p.GetItemCount(QuestHolotape) == 0
+        p.AddItem(QuestHolotape, 1, true)
+        Debug.Notification("UQM: fita de controle adicionada ao Pip-Boy.")
+    endif
 EndFunction
 
 
@@ -143,17 +144,55 @@ Function RefreshMarkers()
 EndFunction
 
 
-; Chamado pelo holotape: revela o proximo ponto disponivel (o mais perto do
-; jogador), respeitando o limite de MaxActive pontos ativos.
+; Chamado pelo menu Pip-Boy ou pelo MCM: revela o ponto elegivel mais proximo.
 Function RevealNext()
     EnsureInit()
+    EnsureHolotape()
     RefreshMarkers()
     int active = CountActive()
     if active >= MaxActive
-        Debug.Notification("Ponto de Interesse: limite de " + MaxActive + " pontos ativos.")
+        Debug.Notification("UQM: ja ha " + MaxActive + " pontos ativos.")
         return
     endif
 
+    if RevealNearest()
+        Debug.Notification("Ponto revelado (" + CountActive() + "/" + MaxActive + ").")
+    else
+        Debug.Notification("UQM: nenhuma missao elegivel disponivel.")
+    endif
+EndFunction
+
+
+; Chamado pelo menu Pip-Boy ou pelo MCM: preenche vagas, ate o limite de cinco.
+Function RevealFive()
+    EnsureInit()
+    EnsureHolotape()
+    RefreshMarkers()
+    int initial = CountActive()
+    if initial >= MaxActive
+        Debug.Notification("UQM: ja ha " + MaxActive + " pontos ativos.")
+        return
+    endif
+
+    int revealedCount = 0
+    bool canReveal = true
+    while CountActive() < MaxActive && canReveal
+        if RevealNearest()
+            revealedCount += 1
+        else
+            canReveal = false
+        endif
+    endwhile
+
+    if revealedCount == 0
+        Debug.Notification("UQM: nenhuma missao elegivel disponivel.")
+    else
+        Debug.Notification("UQM: " + revealedCount + " ponto(s) revelado(s), " + CountActive() + "/" + MaxActive + " ativos.")
+    endif
+EndFunction
+
+
+bool Function RevealNearest()
     Actor p = Game.GetPlayer()
     Worldspace pws = None
     float px = 0.0
@@ -185,14 +224,85 @@ Function RevealNext()
     endwhile
 
     if best < 0
-        Debug.Notification("Ponto de Interesse: nenhuma missao disponivel.")
-        return
+        return false
     endif
 
     Revealed[best] = true
     RefreshMarkers()
-    Debug.Notification("Ponto de Interesse revelado (" + CountActive() + "/" + MaxActive + ").")
     Log("RevealNext: indice=" + best + " quest=" + TargetQuests[best])
+    return true
+EndFunction
+
+
+Function ForceRefresh()
+    EnsureHolotape()
+    RefreshMarkers()
+    Debug.Notification("UQM: marcadores atualizados.")
+EndFunction
+
+
+Function DiagnoseAvailability()
+    EnsureHolotape()
+    if TargetQuests == None
+        Debug.Notification("UQM: lista de quests nao carregou.")
+        Debug.Trace("[UQM] Diagnose: TargetQuests is None")
+        return
+    endif
+
+    int missingQuest = 0
+    int runningQuest = 0
+    int completedQuest = 0
+    int factionBlocked = 0
+    int emptyAlias = 0
+    int deadActor = 0
+    int available = 0
+    int i = 0
+    while i < TargetQuests.Length
+        Quest q = TargetQuests[i]
+        if q == None
+            missingQuest += 1
+        elseif q.IsRunning()
+            runningQuest += 1
+        elseif q.IsCompleted()
+            completedQuest += 1
+        elseif !FactionAllowed(i)
+            factionBlocked += 1
+        else
+            ReferenceAlias a = (GetAlias(i + 1)) as ReferenceAlias
+            if a == None || a.GetReference() == None
+                emptyAlias += 1
+            else
+                Actor act = a.GetReference() as Actor
+                if act != None && act.IsDead()
+                    deadActor += 1
+                else
+                    available += 1
+                endif
+            endif
+        endif
+        i += 1
+    endwhile
+
+    Debug.Notification("UQM diag: elegiveis " + available + ", ativas " + runningQuest + ", concluidas " + completedQuest + ".")
+    Utility.Wait(2.0)
+    Debug.Notification("UQM diag: faccao " + factionBlocked + ", alias vazio " + emptyAlias + ", ator morto " + deadActor + ", quest None " + missingQuest + ".")
+    Debug.Trace("[UQM] Diagnose: total=" + TargetQuests.Length + " available=" + available + " missingQuest=" + missingQuest + " running=" + runningQuest + " completed=" + completedQuest + " factionBlocked=" + factionBlocked + " emptyAlias=" + emptyAlias + " deadActor=" + deadActor)
+EndFunction
+
+
+Function HideAll()
+    EnsureInit()
+    EnsureHolotape()
+    int i = 0
+    while i < TargetQuests.Length
+        if Shown[i]
+            SetObjectiveDisplayed(i, false)
+            Shown[i] = false
+        endif
+        Revealed[i] = false
+        i += 1
+    endwhile
+    Debug.Notification("UQM: todos os pontos foram ocultados.")
 EndFunction
 
 

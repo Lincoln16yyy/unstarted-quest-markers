@@ -1,17 +1,71 @@
-Scriptname UQM_HolotapeScript extends ObjectReference
-; =============================================================================
-; Unstarted Quest Markers - HolotapeScript
-; -----------------------------------------------------------------------------
-; Script do holotape UQM_Holotape (NOTE 03000811 no UQM.esp).
-; Cada vez que o jogador usa o holotape no Pip-Boy, RevealNext() revela mais
-; um "Ponto de Interesse" (ate o limite de 5 ativos).
-; =============================================================================
+Scriptname UQM_HolotapeScript extends HAL7032:HAL7032
 
 UQM_QuestTrackerScript Property Tracker Auto Const
+Bool menuShuttingDown = false
 
 
-Event OnHolotapePlay(ObjectReference akTerminalRef)
-    if Tracker != None
-        Tracker.RevealNext()
-    endif
+Event OnHAL7032Ready()
+    menuShuttingDown = false
+    Debug.Trace("[UQM] HAL7032 holotape ready.")
+    Dispatch("ShowMenu", None, None, None, None, None, None)
 EndEvent
+
+
+Event OnHAL7032Shutdown()
+    menuShuttingDown = true
+EndEvent
+
+
+Function ShowMenu()
+    Debug.Trace("[UQM] ShowMenu entered.")
+    if menuShuttingDown
+        return
+    endif
+    if Tracker == None
+        ClearHome()
+        PrintLine("UQM ERROR: controlador nao encontrado.")
+        PrintLine("Pressione qualquer tecla para fechar.")
+        ReadKey()
+        End()
+        return
+    endif
+
+    ClearHome()
+    PrintLine("UNSTARTED QUEST MARKERS")
+    PrintLine("")
+    PrintLine("1 - Mostrar o proximo ponto")
+    PrintLine("5 - Mostrar ate cinco pontos")
+    PrintLine("R - Atualizar pontos ativos")
+    PrintLine("D - Diagnosticar disponibilidade")
+    PrintLine("H - Ocultar todos os pontos")
+    PrintLine("X - Fechar")
+    PrintLine("")
+    Print("> ")
+
+    String selectedOption = ReadKey()
+    if menuShuttingDown
+        return
+    endif
+
+    if selectedOption == "1"
+        Tracker.RevealNext()
+    elseif selectedOption == "5"
+        Tracker.RevealFive()
+    elseif selectedOption == "r" || selectedOption == "R"
+        Tracker.ForceRefresh()
+    elseif selectedOption == "d" || selectedOption == "D"
+        Tracker.DiagnoseAvailability()
+    elseif selectedOption == "h" || selectedOption == "H"
+        Tracker.HideAll()
+    elseif selectedOption == "x" || selectedOption == "X" || selectedOption == "c" || selectedOption == "C"
+        menuShuttingDown = true
+        End()
+        return
+    else
+        Debug.Notification("UQM: opcao invalida.")
+    endif
+
+    if !menuShuttingDown
+        Dispatch("ShowMenu", None, None, None, None, None, None)
+    endif
+EndFunction

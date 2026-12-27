@@ -39,7 +39,13 @@ $flg = Join-Path $sourceRoot "Institute_Papyrus_Flags.flg"
 if (-not (Test-Path $flg)) { $flg = Join-Path $baseDir "Institute_Papyrus_Flags.flg" }
 if (-not (Test-Path $flg)) { throw "Institute_Papyrus_Flags.flg nao encontrado." }
 
-Copy-Item (Join-Path $repo "src\Scripts\Source\User\*.psc") $srcDir -Force
+$userSource = Join-Path $repo "src\Scripts\Source\User"
+Get-ChildItem $userSource -Filter "*.psc" -File -Recurse | ForEach-Object {
+    $relative = $_.FullName.Substring($userSource.Length).TrimStart("\")
+    $destination = Join-Path $srcDir $relative
+    New-Item -ItemType Directory -Path (Split-Path -Parent $destination) -Force | Out-Null
+    Copy-Item $_.FullName $destination -Force
+}
 
 $imports = @($srcDir, $baseDir, $sourceRoot, (Join-Path $sourceRoot "User"))
 Get-ChildItem $sourceRoot -Directory | Where-Object { $_.Name -like "DLC*" -or $_.Name -eq "CreationClub" } | ForEach-Object {

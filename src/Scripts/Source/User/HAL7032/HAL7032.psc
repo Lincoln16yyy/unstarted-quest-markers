@@ -1,0 +1,26 @@
+Scriptname HAL7032:HAL7032 extends ObjectReference
+
+Event OnHAL7032Ready()
+EndEvent
+
+Event OnHAL7032Shutdown()
+EndEvent
+
+Function ClearHome()
+EndFunction
+
+Function PrintLine(String lineText = "")
+EndFunction
+
+Function Print(String text)
+EndFunction
+
+String Function ReadKey()
+    return ""
+EndFunction
+
+Function Dispatch(String functionName, Var arg1 = None, Var arg2 = None, Var arg3 = None, Var arg4 = None, Var arg5 = None, Var arg6 = None)
+EndFunction
+
+Function End()
+EndFunction

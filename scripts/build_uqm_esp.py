@@ -1,26 +1,22 @@
 #!/usr/bin/env python3
-"""Gera o plugin UQM.esp (nao-localizado) do mod Unstarted Quest Markers.
+"""Gera o plugin UQM.esp do mod Unstarted Quest Markers.
 
 O plugin gerado contem:
   * QUST 03000810 UQM_QuestController: quest Misc que roda desde o inicio, com
     114 objetivos (QOBJ) "Ponto de Interesse" (87 base + 27 DLC). Cada objetivo
     aponta (QSTA) para um alias proprio, preenchido com o NPC/objeto que inicia
-    a quest (Unique Actor/ALUA ou Reference/ALFR). Nao existem mais MapMarkers
-    no plugin, entao nada dispara "local descoberto".
-  * NOTE 03000811 UQM_Holotape: holotape "Unstarted Quest Markers" (copia
-    normalizada do CommonHolotape do jogo base), com o script
-    UQM_HolotapeScript. O script da quest entrega o holotape ao jogador.
+    a quest (Unique Actor/ALUA ou Reference/ALFR). Nao existem MapMarkers no
+    plugin, entao nada dispara "local descoberto".
 
 O plugin tambem guarda no VMAD do script da quest os dados de apoio:
   * TargetQuests[]     - quests monitoradas;
   * CoordsX/Y/Z[]      - coordenadas aproximadas (para escolher a mais perto);
   * QuestWorldspaces[] - worldspace de cada quest;
   * FactionGate[]      - 0=nada, 1=BoS, 2=Railroad, 3=Institute;
-  * HolotapeForm       - o holotape entregue ao jogador.
 
 Uso:
   python scripts/build_uqm_esp.py
-  python scripts/build_uqm_esp.py --out build/UQM.esp --game-data "C:/.../Fallout 4/Data"
+  python scripts/build_uqm_esp.py --out build/UQM.esp
 """
 from __future__ import annotations
 
@@ -28,8 +24,7 @@ import argparse
 import json
 import struct
 import sys
-import zlib
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
@@ -40,19 +35,16 @@ MASTERS = ["Fallout4.esm", "DLCCoast.esm", "DLCNukaWorld.esm"]
 SELF_INDEX = len(MASTERS)  # 0x03 no UQM.esp
 
 QUST_FID = 0x03000810
-NOTE_FID = 0x03000811
+HOLOTAPE_FID = 0x03000811
 
 PLAYER_REF = 0x00000014  # PlayerRef (Fallout4.esm)
-COMMON_HOLOTAPE_FID = 0x0021C986  # CommonHolotape (Fallout4.esm)
-HOLOTAPE_EDID = "UQM_Holotape"
-HOLOTAPE_FULL = "Unstarted Quest Markers"
-HOLOTAPE_SCRIPT = "UQM_HolotapeScript"
 
 OBJ_TEXT = "Ponto de Interesse"
 QUEST_FULL = "Ponto de Interesse"
 QUEST_EDID = "UQM_QuestController"
 SCRIPT_NAME = "UQM_QuestTrackerScript"
 ALIAS_SCRIPT_NAME = "UQM_PlayerAliasScript"
+HOLOTAPE_SCRIPT_NAME = "UQM_HolotapeScript"
 PLAYER_ALIAS_ID = 0
 PLAYER_ALIAS_NAME = "UQM_Player"
 ALIAS_FLAGS = 0x290  # Allow Dead (0x10) + Allow Disabled (0x80) + Allow Reserved (0x200)
@@ -75,8 +67,6 @@ WORLDSPACES = {
     "NukaWorld": {"json_form_id": "0600290F", "ws_fid": 0x0200290F},
 }
 
-FLAG_COMPRESSED = 0x00040000
-
 # Tipos de propriedade do VMAD (Fallout 4)
 PTYPE_OBJECT = 1
 PTYPE_STRING = 2
@@ -90,139 +80,10 @@ PTYPE_ARRAY_FLOAT = 14
 PTYPE_ARRAY_BOOL = 15
 
 
-# ---------------------------------------------------------------------------
-# Leitura dos mestres
-# ---------------------------------------------------------------------------
-
 @dataclass
 class Subrecord:
     sig: bytes
     data: bytes
-
-
-@dataclass
-class Record:
-    sig: bytes
-    flags: int
-    form_id: int
-    vcs1: int
-    form_version: int
-    vcs2: int
-    data: bytes
-
-
-@dataclass
-class Group:
-    label: bytes
-    group_type: int
-    stamp: int
-    offset: int
-    blob: bytes
-    end: int
-    _children: list | None = field(default=None, repr=False)
-
-    @property
-    def children(self) -> list:
-        if self._children is None:
-            self._children = list(_iter_children(self.blob, self.offset + 24, self.end))
-        return self._children
-
-
-def _parse_record_header(blob: bytes, pos: int) -> tuple[Record, int]:
-    sig, size, flags, form_id, vcs1, form_version, vcs2 = struct.unpack_from("<4sIIIIHH", blob, pos)
-    data = blob[pos + 24:pos + 24 + size]
-    return Record(sig, flags, form_id, vcs1, form_version, vcs2, data), pos + 24 + size
-
-
-def _iter_children(blob: bytes, start: int, end: int):
-    pos = start
-    while pos < end:
-        if blob[pos:pos + 4] == b"GRUP":
-            size, label, group_type, stamp, _unknown = struct.unpack_from("<I4sIIH", blob, pos + 4)
-            if size < 24:
-                raise ValueError(f"GRUP invalido em {pos}: tamanho {size}")
-            yield Group(label, group_type, stamp, pos, blob, pos + size)
-            pos += size
-        else:
-            rec, pos = _parse_record_header(blob, pos)
-            yield rec
-
-
-class MasterFile:
-    def __init__(self, path: Path):
-        self.blob = path.read_bytes()
-        header, self.header_end = _parse_record_header(self.blob, 0)
-        if header.sig != b"TES4":
-            raise ValueError(f"{path.name} nao e um TES4/ESM")
-        self.header = header
-        self.masters: list[str] = []
-        for sr in parse_subrecords(header.data):
-            if sr.sig == b"MAST":
-                self.masters.append(sr.data.rstrip(b"\x00").decode("utf-8", "replace"))
-
-    def top_groups(self, label: bytes):
-        pos = self.header_end
-        blob = self.blob
-        while pos < len(blob):
-            if blob[pos:pos + 4] == b"GRUP":
-                size, lab, gtype, stamp, _unk = struct.unpack_from("<I4sIIH", blob, pos + 4)
-                if lab == label:
-                    yield Group(lab, gtype, stamp, pos, blob, pos + size)
-                pos += size
-            else:
-                _rec, pos = _parse_record_header(blob, pos)
-
-    def find(self, top_label: bytes, form_id: int) -> Record | None:
-        def walk(children):
-            for ch in children:
-                if isinstance(ch, Group):
-                    rec = walk(ch.children)
-                    if rec is not None:
-                        return rec
-                elif ch.form_id == form_id:
-                    return ch
-            return None
-
-        for group in self.top_groups(top_label):
-            rec = walk(group.children)
-            if rec is not None:
-                return rec
-        return None
-
-
-def parse_subrecords(data: bytes) -> list[Subrecord]:
-    out: list[Subrecord] = []
-    pos = 0
-    n = len(data)
-    pending: int | None = None
-    while pos + 6 <= n:
-        sig = data[pos:pos + 4]
-        size = struct.unpack_from("<H", data, pos + 4)[0]
-        pos += 6
-        if sig == b"XXXX":
-            pending = struct.unpack_from("<I", data, pos)[0]
-            pos += 4
-            continue
-        if size == 0 and pending is not None:
-            size = pending
-            pending = None
-        if pos + size > n:
-            raise ValueError(f"subrecord {sig!r} estoura o buffer")
-        out.append(Subrecord(sig, data[pos:pos + size]))
-        pos += size
-    if pos != n or pending is not None:
-        raise ValueError("sobra de bytes ou XXXX pendente no registro")
-    return out
-
-
-def decompress_payload(rec: Record) -> bytes:
-    if not (rec.flags & FLAG_COMPRESSED):
-        return rec.data
-    expected = struct.unpack_from("<I", rec.data, 0)[0]
-    raw = zlib.decompress(rec.data[4:])
-    if len(raw) != expected:
-        raise ValueError(f"tamanho descomprimido divergente: {len(raw)} != {expected}")
-    return raw
 
 
 # ---------------------------------------------------------------------------
@@ -347,6 +208,11 @@ def build_qust_vmad(quest_fid: int, scripts: list[tuple], alias_scripts: list[tu
     return bytes(out)
 
 
+def build_note_vmad() -> bytes:
+    props = [("Tracker", PTYPE_OBJECT, QUST_FID)]
+    return struct.pack("<hhH", 6, 2, 1) + encode_script(HOLOTAPE_SCRIPT_NAME, props)
+
+
 # ---------------------------------------------------------------------------
 # Quests
 # ---------------------------------------------------------------------------
@@ -374,7 +240,7 @@ def build_qust(quest_fids: list[int], target_aliases: list[tuple[str, int]],
         ("MinimumIntervalSeconds", PTYPE_FLOAT, MIN_SECONDS),
         ("VerboseLog", PTYPE_BOOL, False),
         ("TIMER_ID", PTYPE_INT, 1),
-        ("HolotapeForm", PTYPE_OBJECT, NOTE_FID),
+        ("QuestHolotape", PTYPE_OBJECT, HOLOTAPE_FID),
     ]
     vmad = build_qust_vmad(QUST_FID, [(SCRIPT_NAME, props)],
                            [(PLAYER_ALIAS_ID, ALIAS_SCRIPT_NAME, [])])
@@ -421,30 +287,28 @@ def build_qust(quest_fids: list[int], target_aliases: list[tuple[str, int]],
     return record_subs(b"QUST", QUST_FID, 0, subs)
 
 
-def build_holotape(master: MasterFile) -> bytes:
-    rec = master.find(b"NOTE", COMMON_HOLOTAPE_FID)
-    if rec is None:
-        raise ValueError(f"NOTE CommonHolotape {COMMON_HOLOTAPE_FID:08X} nao encontrado em Fallout4.esm")
-    src = parse_subrecords(decompress_payload(rec))
-    vmad = bytearray()
-    vmad += struct.pack("<hhH", 6, 2, 1)
-    vmad += encode_script(HOLOTAPE_SCRIPT, [("Tracker", PTYPE_OBJECT, QUST_FID)])
-
-    subs: list[Subrecord] = []
-    for sr in src:
-        if sr.sig == b"EDID":
-            subs.append(sub(b"EDID", zstr(HOLOTAPE_EDID)))
-            subs.append(sub(b"VMAD", bytes(vmad)))
-        elif sr.sig == b"FULL":
-            subs.append(sub(b"FULL", zstr(HOLOTAPE_FULL)))
-        elif sr.sig == b"VMAD":
-            continue
-        elif sr.sig in (b"YNAM", b"ZNAM", b"SNAM", b"PTRN"):
-            # FormIDs do jogo base (indice 0): mantem.
-            subs.append(sub(sr.sig, sr.data))
-        else:
-            subs.append(sub(sr.sig, sr.data))
-    return record_subs(b"NOTE", NOTE_FID, 0, subs)
+def build_holotape() -> bytes:
+    subs = [
+        sub(b"EDID", zstr("UQM_Holotape")),
+        sub(b"VMAD", build_note_vmad()),
+        sub(b"OBND", struct.pack("<hhhhhh", -3, -3, 0, 3, 3, 1)),
+        sub(b"PTRN", struct.pack("<I", 0x000995A5)),
+        sub(b"FULL", zstr("Unstarted Quest Markers")),
+        sub(b"MODL", zstr("Props\\Holotape_Prop.nif")),
+        sub(
+            b"MODT",
+            bytes.fromhex(
+                "0400000002000000000000000100000000000000"
+                "8685f3b8646473007b24d06c986c2658646473007b24d06c"
+            ),
+        ),
+        sub(b"YNAM", struct.pack("<I", 0x000BBFA8)),
+        sub(b"ZNAM", struct.pack("<I", 0x000BBFA9)),
+        sub(b"DNAM", b"\x02"),
+        sub(b"DATA", b"\x00" * 8),
+        sub(b"PNAM", zstr("HAL7032.swf")),
+    ]
+    return record_subs(b"NOTE", HOLOTAPE_FID, 0, subs)
 
 
 # ---------------------------------------------------------------------------
@@ -471,7 +335,7 @@ def quest_form_id(entry: dict, plugin_index: dict[str, int]) -> int:
     return (plugin_index[plugin] << 24) | raw
 
 
-def build(repo: Path, game_data: Path, out_path: Path) -> dict:
+def build(repo: Path, out_path: Path) -> dict:
     base, dlc = load_entries(repo)
     entries = base + dlc
     plugin_index = {"DLCCoast.esm": 1, "DLCNukaWorld.esm": 2}
@@ -519,21 +383,13 @@ def build(repo: Path, game_data: Path, out_path: Path) -> dict:
             raise ValueError(f"gate invalido em {entry['editor_id']}: {gate!r}")
         gates.append(GATE_CODE[gate])
 
-    masters: dict[str, MasterFile] = {}
-
-    def get_master(name: str) -> MasterFile:
-        if name not in masters:
-            masters[name] = MasterFile(game_data / name)
-        return masters[name]
-
     qust_group = group(0, b"QUST", build_qust(quest_fids, target_aliases, xs, ys, zs, ws_fids, gates))
-    note_group = group(0, b"NOTE", build_holotape(get_master("Fallout4.esm")))
-
-    body = qust_group + note_group
+    note_group = group(0, b"NOTE", build_holotape())
+    body = note_group + qust_group
 
     # --- Cabecalho TES4 ------------------------------------------------------
     num_records = 2
-    next_object_id = NOTE_FID + 1
+    next_object_id = 0x00000812
     hedrs = [
         sub(b"HEDR", struct.pack("<fII", 1.0, num_records, next_object_id)),
         sub(b"CNAM", zstr("UQM")),
@@ -562,17 +418,13 @@ def build(repo: Path, game_data: Path, out_path: Path) -> dict:
 # CLI
 # ---------------------------------------------------------------------------
 
-DEFAULT_GAME_DATA = Path(r"C:\Program Files (x86)\Steam\steamapps\common\Fallout 4\Data")
-
-
 def main() -> int:
     repo = Path(__file__).resolve().parent.parent
     ap = argparse.ArgumentParser(description="Gera UQM.esp para o Unstarted Quest Markers.")
     ap.add_argument("--out", default=str(repo / "build" / "UQM.esp"), help="caminho do .esp de saida")
-    ap.add_argument("--game-data", default=str(DEFAULT_GAME_DATA), help="pasta Data do Fallout 4 (para ler os mestres)")
     args = ap.parse_args()
 
-    info = build(repo, Path(args.game_data), Path(args.out))
+    info = build(repo, Path(args.out))
     for key, value in info.items():
         print(f"{key}: {value}")
     return 0
