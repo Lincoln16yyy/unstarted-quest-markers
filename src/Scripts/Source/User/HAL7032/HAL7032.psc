@@ -19,6 +19,10 @@ String Function ReadKey()
     return ""
 EndFunction
 
+String Function ReadLine(Int maxLength)
+    return ""
+EndFunction
+
 Function Dispatch(String functionName, Var arg1 = None, Var arg2 = None, Var arg3 = None, Var arg4 = None, Var arg5 = None, Var arg6 = None)
 EndFunction
 

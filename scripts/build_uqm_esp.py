@@ -47,7 +47,8 @@ ALIAS_SCRIPT_NAME = "UQM_PlayerAliasScript"
 HOLOTAPE_SCRIPT_NAME = "UQM_HolotapeScript"
 PLAYER_ALIAS_ID = 0
 PLAYER_ALIAS_NAME = "UQM_Player"
-ALIAS_FLAGS = 0x290  # Allow Dead (0x10) + Allow Disabled (0x80) + Allow Reserved (0x200)
+PLAYER_ALIAS_FLAGS = 0x290  # Allow Dead (0x10) + Allow Disabled (0x80) + Allow Reserved (0x200)
+TARGET_ALIAS_FLAGS = 0x29A  # Optional (0x02) + Allow Reuse (0x08) + player alias flags
 MAX_ACTIVE = 5
 REFRESH_SECONDS = 20.0
 MIN_SECONDS = 5.0
@@ -268,7 +269,7 @@ def build_qust(quest_fids: list[int], target_aliases: list[tuple[str, int]],
     subs += [
         sub(b"ALST", struct.pack("<I", PLAYER_ALIAS_ID)),
         sub(b"ALID", zstr(PLAYER_ALIAS_NAME)),
-        sub(b"FNAM", struct.pack("<I", ALIAS_FLAGS)),
+        sub(b"FNAM", struct.pack("<I", PLAYER_ALIAS_FLAGS)),
         sub(b"ALFR", struct.pack("<I", PLAYER_REF)),
         sub(b"VTCK", struct.pack("<I", 0)),
         sub(b"ALED"),
@@ -279,7 +280,7 @@ def build_qust(quest_fids: list[int], target_aliases: list[tuple[str, int]],
         subs += [
             sub(b"ALST", struct.pack("<I", alias_id)),
             sub(b"ALID", zstr(f"UQM_Target_{alias_id}")),
-            sub(b"FNAM", struct.pack("<I", ALIAS_FLAGS)),
+            sub(b"FNAM", struct.pack("<I", TARGET_ALIAS_FLAGS)),
             sub(fill_sig.encode(), struct.pack("<I", fid)),
             sub(b"VTCK", struct.pack("<I", 0)),
             sub(b"ALED"),

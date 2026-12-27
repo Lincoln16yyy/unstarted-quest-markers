@@ -47,6 +47,7 @@ int Property TIMER_ID = 1 Auto Const
 bool[] Revealed
 bool[] Shown
 bool initialized = false
+bool markerStateReconciled = false
 
 
 Event OnInit()
@@ -118,6 +119,7 @@ EndEvent
 ; -----------------------------------------------------------------------------
 Function RefreshMarkers()
     EnsureInit()
+    bool resetDisplayedObjectives = !markerStateReconciled
     int count = TargetQuests.Length
     int visibleCount = 0
     int i = 0
@@ -126,20 +128,24 @@ Function RefreshMarkers()
         if Revealed[i] && !avail
             Revealed[i] = false
         endif
-        if Revealed[i] && avail
+        if Revealed[i] && avail && visibleCount < MaxActive
             if !Shown[i]
                 SetObjectiveDisplayed(i, true)
                 Shown[i] = true
             endif
             visibleCount += 1
         else
-            if Shown[i]
-                SetObjectiveDisplayed(i, false)
-                Shown[i] = false
+            if Revealed[i] && visibleCount >= MaxActive
+                Revealed[i] = false
             endif
+            if resetDisplayedObjectives || Shown[i]
+                SetObjectiveDisplayed(i, false)
+            endif
+            Shown[i] = false
         endif
         i += 1
     endwhile
+    markerStateReconciled = true
     Log("Refresh: visiveis=" + visibleCount + " total=" + count)
 EndFunction
 
