@@ -29,7 +29,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "01032509",
+        "plugin": "DLCCoast.esm",
+        "name": "Pearl",
+        "edid": "DLC03_Vault118_HandyPearl",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC03FarHarborFF01",
@@ -52,7 +61,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por Cassie Dalton."
+      "notes": "Dada por Cassie Dalton.",
+      "target": {
+        "type": "npc",
+        "form_id": "01005C95",
+        "plugin": "DLCCoast.esm",
+        "name": "Cassie Dalton",
+        "edid": "DLC03CassieDalton",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC03FarHarborFF03a",
@@ -75,7 +93,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por The Mariner."
+      "notes": "Dada por The Mariner.",
+      "target": {
+        "type": "npc",
+        "form_id": "01005C91",
+        "plugin": "DLCCoast.esm",
+        "name": "The Mariner",
+        "edid": "Mariner",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC03FarHarborFF03b",
@@ -98,7 +125,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por The Mariner."
+      "notes": "Dada por The Mariner.",
+      "target": {
+        "type": "npc",
+        "form_id": "01005C91",
+        "plugin": "DLCCoast.esm",
+        "name": "The Mariner",
+        "source": "manual"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC03FarHarborFF03c",
@@ -121,7 +156,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por The Mariner."
+      "notes": "Dada por The Mariner.",
+      "target": {
+        "type": "npc",
+        "form_id": "01005C91",
+        "plugin": "DLCCoast.esm",
+        "name": "The Mariner",
+        "edid": "Mariner",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC03FarHarborFF02",
@@ -144,7 +188,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por Captain Avery."
+      "notes": "Dada por Captain Avery.",
+      "target": {
+        "type": "npc",
+        "form_id": "01005C80",
+        "plugin": "DLCCoast.esm",
+        "name": "Captain Avery",
+        "edid": "Avery",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC03FarHarborM02",
@@ -167,7 +220,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por Captain Avery."
+      "notes": "Dada por Captain Avery.",
+      "target": {
+        "type": "npc",
+        "form_id": "01005C80",
+        "plugin": "DLCCoast.esm",
+        "name": "Captain Avery",
+        "edid": "CaptainAvery",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC03FarHarborM01",
@@ -190,7 +252,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por Teddy Wright."
+      "notes": "Dada por Teddy Wright.",
+      "target": {
+        "type": "ref",
+        "form_id": "01005C7A",
+        "plugin": "DLCCoast.esm",
+        "name": "Far Harbor",
+        "source": "location"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC03FarHarborM03",
@@ -213,7 +283,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por Captain Avery."
+      "notes": "Dada por Captain Avery.",
+      "target": {
+        "type": "npc",
+        "form_id": "01005C97",
+        "plugin": "DLCCoast.esm",
+        "name": "Teddy Wright",
+        "edid": "DLC03TeddyWright",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC03FarHarborS03",
@@ -236,7 +315,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por The Mariner; quest finita (nao e radiant)."
+      "notes": "Dada por The Mariner; quest finita (nao e radiant).",
+      "target": {
+        "type": "npc",
+        "form_id": "01005C91",
+        "plugin": "DLCCoast.esm",
+        "name": "The Mariner",
+        "edid": "Mariner",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC03FarHarborS01",
@@ -259,7 +347,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por Mitch."
+      "notes": "Dada por Mitch.",
+      "target": {
+        "type": "npc",
+        "form_id": "01005C9F",
+        "plugin": "DLCCoast.esm",
+        "name": "Mitch",
+        "edid": "DLC03Mitch",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC03FarHarborS02",
@@ -282,7 +379,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por Small Bertha."
+      "notes": "Dada por Small Bertha.",
+      "target": {
+        "type": "npc",
+        "form_id": "01005C83",
+        "plugin": "DLCCoast.esm",
+        "name": "Small Bertha",
+        "edid": "SmallBertha",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC03AcadiaM03",
@@ -305,7 +411,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por Faraday."
+      "notes": "Dada por Faraday.",
+      "target": {
+        "type": "npc",
+        "form_id": "0100463C",
+        "plugin": "DLCCoast.esm",
+        "name": "Faraday",
+        "edid": "DLC03Faraday",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC03AcadiaM01",
@@ -328,7 +443,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por Chase."
+      "notes": "Dada por Chase.",
+      "target": {
+        "type": "npc",
+        "form_id": "0100463A",
+        "plugin": "DLCCoast.esm",
+        "name": "Chase",
+        "edid": "Chase",
+        "source": "alias"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC03AcadiaM04",
@@ -351,7 +475,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por Cog."
+      "notes": "Dada por Cog.",
+      "target": {
+        "type": "npc",
+        "form_id": "01004640",
+        "plugin": "DLCCoast.esm",
+        "name": "Cog",
+        "edid": "DLC03Cog",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC03AcadiaM02",
@@ -374,7 +507,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por Dejen."
+      "notes": "Dada por Dejen.",
+      "target": {
+        "type": "npc",
+        "form_id": "0100463F",
+        "plugin": "DLCCoast.esm",
+        "name": "Dejen",
+        "edid": "DLC03Dejen",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC03CoA_FFNucleus03",
@@ -397,7 +539,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por Sister Mai."
+      "notes": "Dada por Sister Mai.",
+      "target": {
+        "type": "npc",
+        "form_id": "0100446D",
+        "plugin": "DLCCoast.esm",
+        "name": "Sister Mai",
+        "source": "manual"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC03AtomM02",
@@ -420,7 +570,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por Grand Zealot Richter."
+      "notes": "Dada por Grand Zealot Richter.",
+      "target": {
+        "type": "npc",
+        "form_id": "01004465",
+        "plugin": "DLCCoast.esm",
+        "name": "Grand Zealot Richter",
+        "edid": "Richter",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC03AtomM01",
@@ -443,7 +602,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por Grand Zealot Richter."
+      "notes": "Dada por Grand Zealot Richter.",
+      "target": {
+        "type": "npc",
+        "form_id": "01004465",
+        "plugin": "DLCCoast.esm",
+        "name": "Grand Zealot Richter",
+        "edid": "GrandZealot",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC03CoA_FFNucleus01",
@@ -466,7 +634,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por Zealot Ware."
+      "notes": "Dada por Zealot Ware.",
+      "target": {
+        "type": "npc",
+        "form_id": "01004467",
+        "plugin": "DLCCoast.esm",
+        "name": "Zealot Ware",
+        "edid": "ZealotWare",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC03CoA_FFNucleus02",
@@ -489,7 +666,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por High Confessor Tektus."
+      "notes": "Dada por High Confessor Tektus.",
+      "target": {
+        "type": "npc",
+        "form_id": "01004464",
+        "plugin": "DLCCoast.esm",
+        "name": "High Confessor Tektus",
+        "edid": "HighConfessor",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC03Acadia_Institute",
@@ -512,7 +698,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por William Moseley."
+      "notes": "Dada por William Moseley.",
+      "target": {
+        "type": "npc",
+        "form_id": "0102F3F6",
+        "plugin": "DLCCoast.esm",
+        "name": "Dr. Moseley",
+        "edid": "WilliamMoseley",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC03Acadia_BoS",
@@ -535,7 +730,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por Lancer Captain Kells."
+      "notes": "Dada por Lancer Captain Kells.",
+      "target": {
+        "type": "npc",
+        "form_id": "000642B2",
+        "plugin": "Fallout4.esm",
+        "name": "Lancer Captain Kells",
+        "edid": "BoSLancerCaptainKells",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC04MS01",
@@ -558,7 +762,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por Sierra Petrovita."
+      "notes": "Dada por Sierra Petrovita.",
+      "target": {
+        "type": "npc",
+        "form_id": "02013A43",
+        "plugin": "DLCNukaWorld.esm",
+        "name": "Sierra Petrovita",
+        "edid": "SierraPetrovita {{Icon|FO3}}<br />DLC04SierraPetrovita {{Icon|FO4NW}}",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC04RaiderKickout",
@@ -581,7 +794,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por Preston Garvey ou Mackenzie Bridgeman."
+      "notes": "Dada por Preston Garvey ou Mackenzie Bridgeman.",
+      "target": {
+        "type": "npc",
+        "form_id": "0201CB65",
+        "plugin": "DLCNukaWorld.esm",
+        "name": "Mackenzie Bridgeman",
+        "edid": "DLC04MackenzieBridgeman",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC04SettlementFF02",
@@ -604,7 +826,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por N.I.R.A."
+      "notes": "Dada por N.I.R.A.",
+      "target": {
+        "type": "npc",
+        "form_id": "0201A5C2",
+        "plugin": "DLCNukaWorld.esm",
+        "name": "N.I.R.A.",
+        "edid": "DLC04EncNira",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DLC04MS02",
@@ -627,7 +858,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada por Dara Hubbell."
+      "notes": "Dada por Dara Hubbell.",
+      "target": {
+        "type": "npc",
+        "form_id": "0200CC90",
+        "plugin": "DLCNukaWorld.esm",
+        "name": "Dara Hubbell",
+        "edid": "DLC04_DaraHubbell",
+        "source": "wiki"
+      },
+      "gate": null
     }
   ]
 }

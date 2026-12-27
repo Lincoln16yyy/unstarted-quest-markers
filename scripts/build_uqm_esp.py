@@ -2,18 +2,21 @@
 """Gera o plugin UQM.esp (nao-localizado) do mod Unstarted Quest Markers.
 
 O plugin gerado contem:
-  * GLOB 03000800 UQM_MarkersEnabled (toggle do MCM, valor inicial 1.0);
-  * QUST 03000801 UQM_QuestController    (87 quests do jogo base);
-  * QUST 03000802 UQM_QuestControllerDLC (27 quests de Far Harbor / Nuka-World);
-  * 114 REFR de MapMarker persistentes (03000900..03000971) nas celulas
-    persistentes de Commonwealth, FarHarbor (DLCCoast) e NukaWorld
-    (DLCNukaWorld), todos "Initially Disabled" e com o nome generico
-    "Ponto de Interesse".
+  * QUST 03000810 UQM_QuestController: quest Misc que roda desde o inicio, com
+    114 objetivos (QOBJ) "Ponto de Interesse" (87 base + 27 DLC). Cada objetivo
+    aponta (QSTA) para um alias proprio, preenchido com o NPC/objeto que inicia
+    a quest (Unique Actor/ALUA ou Reference/ALFR). Nao existem mais MapMarkers
+    no plugin, entao nada dispara "local descoberto".
+  * NOTE 03000811 UQM_Holotape: holotape "Unstarted Quest Markers" (copia
+    normalizada do CommonHolotape do jogo base), com o script
+    UQM_HolotapeScript. O script da quest entrega o holotape ao jogador.
 
-Os registros WRLD/CELL de cada worldspace sao copias normalizadas dos mestres
-(sem RNAM/OFST/CLSZ, FULL como string simples, FormIDs remapeados para a lista
-de mestres do UQM.esp). O plugin e non-localized, portanto todos os textos
-(FULL, EDID) sao strings simples terminadas em NUL.
+O plugin tambem guarda no VMAD do script da quest os dados de apoio:
+  * TargetQuests[]     - quests monitoradas;
+  * CoordsX/Y/Z[]      - coordenadas aproximadas (para escolher a mais perto);
+  * QuestWorldspaces[] - worldspace de cada quest;
+  * FactionGate[]      - 0=nada, 1=BoS, 2=Railroad, 3=Institute;
+  * HolotapeForm       - o holotape entregue ao jogador.
 
 Uso:
   python scripts/build_uqm_esp.py
@@ -36,62 +39,42 @@ from pathlib import Path
 MASTERS = ["Fallout4.esm", "DLCCoast.esm", "DLCNukaWorld.esm"]
 SELF_INDEX = len(MASTERS)  # 0x03 no UQM.esp
 
-GLOB_FID = 0x03000800
-QUST_BASE_FID = 0x03000801
-QUST_DLC_FID = 0x03000802
-FIRST_REFR_FID = 0x03000900
+QUST_FID = 0x03000810
+NOTE_FID = 0x03000811
 
-MARKER_BASE = 0x00000010  # MapMarker (Fallout4.esm)
 PLAYER_REF = 0x00000014  # PlayerRef (Fallout4.esm)
-REFR_FLAGS = 0x00000C00  # Persistent (0x400) + Initially Disabled (0x800)
-MAP_FNAM = 0x01  # Visible (sem "Can Travel To")
-MAP_TNAM = 0x4D  # 77 = POI
-MARKER_FULL = "Ponto de Interesse"
-MARKER_PREFIX = "UQM_Marker_"
+COMMON_HOLOTAPE_FID = 0x0021C986  # CommonHolotape (Fallout4.esm)
+HOLOTAPE_EDID = "UQM_Holotape"
+HOLOTAPE_FULL = "Unstarted Quest Markers"
+HOLOTAPE_SCRIPT = "UQM_HolotapeScript"
+
+OBJ_TEXT = "Ponto de Interesse"
+QUEST_FULL = "Ponto de Interesse"
+QUEST_EDID = "UQM_QuestController"
 SCRIPT_NAME = "UQM_QuestTrackerScript"
 ALIAS_SCRIPT_NAME = "UQM_PlayerAliasScript"
-ALIAS_ID = 0
-ALIAS_NAME = "UQM_Player"
+PLAYER_ALIAS_ID = 0
+PLAYER_ALIAS_NAME = "UQM_Player"
 ALIAS_FLAGS = 0x290  # Allow Dead (0x10) + Allow Disabled (0x80) + Allow Reserved (0x200)
+MAX_ACTIVE = 5
+REFRESH_SECONDS = 20.0
+MIN_SECONDS = 5.0
 
-# Mapeamento worldspace (JSON) -> FormIDs no espaco de indices do UQM.esp
-# e origem dos registros WRLD/CELL nos arquivos mestres.
+# Factions usadas no filtro de disponibilidade.
+FACTIONS = {
+    "bos": 0x0005DE41,       # BrotherhoodofSteelFaction
+    "railroad": 0x000994F6,  # RailroadFaction
+    "institute": 0x0005E558, # InstituteFaction
+}
+GATE_CODE = {None: 0, "bos": 1, "railroad": 2, "institute": 3}
+
+# Mapeamento worldspace (JSON) -> FormIDs no espaco de indices do UQM.esp.
 WORLDSPACES = {
-    "Commonwealth": {
-        "json_form_id": "0000003C",
-        "ws_fid": 0x0000003C,
-        "cell_fid": 0x00018AA2,
-        "full": "Commonwealth",
-        "source": "Fallout4.esm",
-        "source_ws_fid": 0x0000003C,
-        "source_cell_fid": 0x00018AA2,
-        "remap": {},  # indices de mestre do arquivo de origem -> UQM.esp
-    },
-    "FarHarbor": {
-        "json_form_id": "03000B0F",
-        "ws_fid": 0x01000B0F,
-        "cell_fid": 0x01001942,
-        "full": "The Island",
-        "source": "DLCCoast.esm",
-        "source_ws_fid": 0x01000B0F,
-        "source_cell_fid": 0x01001942,
-        "remap": {},  # DLCCoast ja e indice 1 no UQM.esp
-    },
-    "NukaWorld": {
-        "json_form_id": "0600290F",
-        "ws_fid": 0x0200290F,
-        "cell_fid": 0x02007B9C,
-        "full": "Nuka-World",
-        "source": "DLCNukaWorld.esm",
-        "source_ws_fid": 0x0100290F,
-        "source_cell_fid": 0x01007B9C,
-        "remap": {1: 2},  # registros proprios do DLCNukaWorld (01) -> 02
-    },
+    "Commonwealth": {"json_form_id": "0000003C", "ws_fid": 0x0000003C},
+    "FarHarbor": {"json_form_id": "03000B0F", "ws_fid": 0x01000B0F},
+    "NukaWorld": {"json_form_id": "0600290F", "ws_fid": 0x0200290F},
 }
 
-# Subrecords do WRLD que carregam FormID (ver wbDefinitionsFO4.pas).
-WRLD_FORM_SIGS = {b"XEZN", b"XLCN", b"CNAM", b"ZNAM", b"WNAM", b"LTMP", b"NAM2", b"NAM3"}
-WRLD_DROP_SIGS = {b"RNAM", b"OFST", b"CLSZ"}
 FLAG_COMPRESSED = 0x00040000
 
 # Tipos de propriedade do VMAD (Fallout 4)
@@ -101,10 +84,14 @@ PTYPE_INT = 3
 PTYPE_FLOAT = 4
 PTYPE_BOOL = 5
 PTYPE_ARRAY_OBJECT = 11
+PTYPE_ARRAY_STRING = 12
+PTYPE_ARRAY_INT = 13
+PTYPE_ARRAY_FLOAT = 14
+PTYPE_ARRAY_BOOL = 15
 
 
 # ---------------------------------------------------------------------------
-# Leitura dos mestres (lazy, apenas WRLD/CELL)
+# Leitura dos mestres
 # ---------------------------------------------------------------------------
 
 @dataclass
@@ -173,17 +160,19 @@ class MasterFile:
             if sr.sig == b"MAST":
                 self.masters.append(sr.data.rstrip(b"\x00").decode("utf-8", "replace"))
 
-    def top_group(self, label: bytes) -> Group | None:
-        for ch in _iter_children(self.blob, self.header_end, len(self.blob)):
-            if isinstance(ch, Group) and ch.group_type == 0 and ch.label == label:
-                return ch
-        return None
+    def top_groups(self, label: bytes):
+        pos = self.header_end
+        blob = self.blob
+        while pos < len(blob):
+            if blob[pos:pos + 4] == b"GRUP":
+                size, lab, gtype, stamp, _unk = struct.unpack_from("<I4sIIH", blob, pos + 4)
+                if lab == label:
+                    yield Group(lab, gtype, stamp, pos, blob, pos + size)
+                pos += size
+            else:
+                _rec, pos = _parse_record_header(blob, pos)
 
     def find(self, top_label: bytes, form_id: int) -> Record | None:
-        group = self.top_group(top_label)
-        if group is None:
-            return None
-
         def walk(children):
             for ch in children:
                 if isinstance(ch, Group):
@@ -194,7 +183,11 @@ class MasterFile:
                     return ch
             return None
 
-        return walk(group.children)
+        for group in self.top_groups(top_label):
+            rec = walk(group.children)
+            if rec is not None:
+                return rec
+        return None
 
 
 def parse_subrecords(data: bytes) -> list[Subrecord]:
@@ -267,7 +260,7 @@ def group(group_type: int, label, children: bytes, stamp: int = 0) -> bytes:
         label = struct.pack("<I", label)
     assert len(label) == 4
     size = 24 + len(children)
-    header = struct.pack("<4sI4sIIHH", b"GRUP", size, label, group_type, stamp, 0, 0)
+    header = struct.pack("<<4sI4sIIHH".replace("<<", "<"), b"GRUP", size, label, group_type, stamp, 0, 0).replace(b"GRUP", b"GRUP")
     return header + children
 
 
@@ -280,13 +273,11 @@ def zstr(text: str) -> bytes:
 # ---------------------------------------------------------------------------
 
 def _ls(text: str) -> bytes:
-    """Length-prefixed string do VMAD (u16 com o tamanho, sem NUL)."""
     raw = text.encode("utf-8")
     return struct.pack("<H", len(raw)) + raw
 
 
 def vmad_object(form_id: int, alias: int = -1) -> bytes:
-    # Formato de objeto 2: u16 desconhecido (0), s16 alias, u32 FormID
     return struct.pack("<HhI", 0, alias, form_id)
 
 
@@ -308,6 +299,26 @@ def encode_property(name: str, ptype: int, value, flags: int = 0x01) -> bytes:
         out += struct.pack("<I", len(fids))
         for fid in fids:
             out += vmad_object(int(fid))
+    elif ptype == PTYPE_ARRAY_INT:
+        vals = list(value)
+        out += struct.pack("<I", len(vals))
+        for v in vals:
+            out += struct.pack("<i", int(v))
+    elif ptype == PTYPE_ARRAY_FLOAT:
+        vals = list(value)
+        out += struct.pack("<I", len(vals))
+        for v in vals:
+            out += struct.pack("<f", float(v))
+    elif ptype == PTYPE_ARRAY_BOOL:
+        vals = list(value)
+        out += struct.pack("<I", len(vals))
+        for v in vals:
+            out += struct.pack("<B", 1 if v else 0)
+    elif ptype == PTYPE_ARRAY_STRING:
+        vals = list(value)
+        out += struct.pack("<I", len(vals))
+        for v in vals:
+            out += _ls(str(v))
     else:
         raise ValueError(f"tipo de propriedade VMAD nao suportado: {ptype}")
     return bytes(out)
@@ -322,19 +333,16 @@ def encode_script(name: str, props: list[tuple], flags: int = 0) -> bytes:
 
 
 def build_qust_vmad(quest_fid: int, scripts: list[tuple], alias_scripts: list[tuple]) -> bytes:
-    """VMAD de QUST com 0 fragmentos e 1 alias de referencia (script no alias)."""
     out = bytearray()
     out += struct.pack("<hhH", 6, 2, len(scripts))
     for name, props in scripts:
         out += encode_script(name, props)
-    # Secao de fragmentos: versao 3, 0 fragmentos, nome de script vazio
     out += struct.pack("<BH", 3, 0)
     out += struct.pack("<H", 0)
-    # Alias: 1 alias (ID 0) pertencente a esta quest
-    out += struct.pack("<H", 1)
-    out += vmad_object(quest_fid, ALIAS_ID)
-    out += struct.pack("<hhH", 6, 2, len(alias_scripts))
-    for name, props in alias_scripts:
+    out += struct.pack("<H", len(alias_scripts))
+    for alias_id, name, props in alias_scripts:
+        out += vmad_object(quest_fid, alias_id)
+        out += struct.pack("<hhH", 6, 2, 1)
         out += encode_script(name, props)
     return bytes(out)
 
@@ -343,100 +351,100 @@ def build_qust_vmad(quest_fid: int, scripts: list[tuple], alias_scripts: list[tu
 # Quests
 # ---------------------------------------------------------------------------
 
-def build_glob() -> bytes:
-    subs = [
-        sub(b"EDID", zstr("UQM_MarkersEnabled")),
-        sub(b"FNAM", b"s"),  # short
-        sub(b"FLTV", struct.pack("<f", 1.0)),
-    ]
-    return record_subs(b"GLOB", GLOB_FID, 0, subs)
+def build_qust(quest_fids: list[int], target_aliases: list[tuple[str, int]],
+               xs: list[float], ys: list[float], zs: list[float],
+               ws_fids: list[int], gates: list[int]) -> bytes:
+    n = len(quest_fids)
+    assert len(target_aliases) == n == len(xs) == len(ys) == len(zs) == len(ws_fids) == len(gates)
+    if n > 127:
+        raise ValueError("a quest suporta no maximo 127 alvos (limite de 128 elementos por array)")
 
-
-def build_qust(record_fid: int, edid: str, full: str, quest_fids: list[int],
-               marker_fids: list[int], peer_fid: int) -> bytes:
-    assert len(quest_fids) == len(marker_fids)
     props = [
         ("TargetQuests", PTYPE_ARRAY_OBJECT, quest_fids),
-        ("MapMarkers", PTYPE_ARRAY_OBJECT, marker_fids),
-        ("RefreshIntervalSeconds", PTYPE_FLOAT, 20.0),
-        ("MinimumIntervalSeconds", PTYPE_FLOAT, 5.0),
-        ("MarkersEnabled", PTYPE_BOOL, True),
-        ("MCMEnabledGlobal", PTYPE_OBJECT, GLOB_FID),
+        ("CoordsX", PTYPE_ARRAY_FLOAT, xs),
+        ("CoordsY", PTYPE_ARRAY_FLOAT, ys),
+        ("CoordsZ", PTYPE_ARRAY_FLOAT, zs),
+        ("QuestWorldspaces", PTYPE_ARRAY_OBJECT, ws_fids),
+        ("FactionGate", PTYPE_ARRAY_INT, gates),
+        ("BoSFaction", PTYPE_OBJECT, FACTIONS["bos"]),
+        ("RailroadFaction", PTYPE_OBJECT, FACTIONS["railroad"]),
+        ("InstituteFaction", PTYPE_OBJECT, FACTIONS["institute"]),
+        ("MaxActive", PTYPE_INT, MAX_ACTIVE),
+        ("RefreshIntervalSeconds", PTYPE_FLOAT, REFRESH_SECONDS),
+        ("MinimumIntervalSeconds", PTYPE_FLOAT, MIN_SECONDS),
         ("VerboseLog", PTYPE_BOOL, False),
         ("TIMER_ID", PTYPE_INT, 1),
-        ("PeerController", PTYPE_OBJECT, peer_fid),
+        ("HolotapeForm", PTYPE_OBJECT, NOTE_FID),
     ]
-    vmad = build_qust_vmad(record_fid, [(SCRIPT_NAME, props)],
-                           [(ALIAS_SCRIPT_NAME, [])])
+    vmad = build_qust_vmad(QUST_FID, [(SCRIPT_NAME, props)],
+                           [(PLAYER_ALIAS_ID, ALIAS_SCRIPT_NAME, [])])
     # DNAM: Flags=Start Game Enabled(1)|Allow repeated stages(8)|Starts Enabled(0x10),
     # Priority=50, Type=6 (Miscellaneous), Delay=0
     dnam = struct.pack("<HBBfB3s", 0x0019, 50, 0, 0.0, 6, b"\x00\x00\x00")
     subs = [
-        sub(b"EDID", zstr(edid)),
+        sub(b"EDID", zstr(QUEST_EDID)),
         sub(b"VMAD", vmad),
-        sub(b"FULL", zstr(full)),
+        sub(b"FULL", zstr(QUEST_FULL)),
         sub(b"DNAM", dnam),
         sub(b"NEXT"),
-        sub(b"ANAM", struct.pack("<I", 1)),  # proximo alias ID
-        sub(b"ALST", struct.pack("<I", ALIAS_ID)),
-        sub(b"ALID", zstr(ALIAS_NAME)),
+    ]
+    # Objetivos: indice i aponta para o alias ID (i + 1).
+    for i in range(n):
+        alias_id = i + 1
+        subs += [
+            sub(b"QOBJ", struct.pack("<H", i)),
+            sub(b"FNAM", struct.pack("<I", 0)),
+            sub(b"NNAM", zstr(OBJ_TEXT)),
+            sub(b"QSTA", struct.pack("<iII", alias_id, 0, 0)),
+        ]
+    subs.append(sub(b"ANAM", struct.pack("<I", n + 1)))
+    # Alias do jogador (ID 0), com o script do OnPlayerLoadGame.
+    subs += [
+        sub(b"ALST", struct.pack("<I", PLAYER_ALIAS_ID)),
+        sub(b"ALID", zstr(PLAYER_ALIAS_NAME)),
         sub(b"FNAM", struct.pack("<I", ALIAS_FLAGS)),
         sub(b"ALFR", struct.pack("<I", PLAYER_REF)),
         sub(b"VTCK", struct.pack("<I", 0)),
         sub(b"ALED"),
     ]
-    return record_subs(b"QUST", record_fid, 0, subs)
+    # Um alias por quest (IDs 1..n), preenchido com o alvo de inicio.
+    for i, (fill_sig, fid) in enumerate(target_aliases):
+        alias_id = i + 1
+        subs += [
+            sub(b"ALST", struct.pack("<I", alias_id)),
+            sub(b"ALID", zstr(f"UQM_Target_{alias_id}")),
+            sub(b"FNAM", struct.pack("<I", ALIAS_FLAGS)),
+            sub(fill_sig.encode(), struct.pack("<I", fid)),
+            sub(b"VTCK", struct.pack("<I", 0)),
+            sub(b"ALED"),
+        ]
+    return record_subs(b"QUST", QUST_FID, 0, subs)
 
 
-# ---------------------------------------------------------------------------
-# Worldspace / celula persistente / marcadores
-# ---------------------------------------------------------------------------
-
-def remap_fid(value: int, remap: dict[int, int]) -> int:
-    idx = value >> 24
-    if idx in remap:
-        return (remap[idx] << 24) | (value & 0x00FFFFFF)
-    return value
-
-
-def build_wrld(ws: dict, master: MasterFile) -> bytes:
-    rec = master.find(b"WRLD", ws["source_ws_fid"])
+def build_holotape(master: MasterFile) -> bytes:
+    rec = master.find(b"NOTE", COMMON_HOLOTAPE_FID)
     if rec is None:
-        raise ValueError(f"WRLD {ws['source_ws_fid']:08X} nao encontrado em {ws['source']}")
+        raise ValueError(f"NOTE CommonHolotape {COMMON_HOLOTAPE_FID:08X} nao encontrado em Fallout4.esm")
+    src = parse_subrecords(decompress_payload(rec))
+    vmad = bytearray()
+    vmad += struct.pack("<hhH", 6, 2, 1)
+    vmad += encode_script(HOLOTAPE_SCRIPT, [("Tracker", PTYPE_OBJECT, QUST_FID)])
+
     subs: list[Subrecord] = []
-    for sr in parse_subrecords(decompress_payload(rec)):
-        if sr.sig in WRLD_DROP_SIGS:
+    for sr in src:
+        if sr.sig == b"EDID":
+            subs.append(sub(b"EDID", zstr(HOLOTAPE_EDID)))
+            subs.append(sub(b"VMAD", bytes(vmad)))
+        elif sr.sig == b"FULL":
+            subs.append(sub(b"FULL", zstr(HOLOTAPE_FULL)))
+        elif sr.sig == b"VMAD":
             continue
-        data = sr.data
-        if sr.sig == b"FULL":
-            data = zstr(ws["full"])
-        elif sr.sig in WRLD_FORM_SIGS and len(data) == 4:
-            value = struct.unpack("<I", data)[0]
-            data = struct.pack("<I", remap_fid(value, ws["remap"]))
-        subs.append(sub(sr.sig, data))
-    return record_subs(b"WRLD", ws["ws_fid"], 0, subs)
-
-
-def build_cell(ws: dict, master: MasterFile) -> bytes:
-    rec = master.find(b"WRLD", ws["source_cell_fid"])  # CELL persistente fica dentro do grupo WRLD
-    if rec is None or rec.sig != b"CELL":
-        raise ValueError(f"CELL {ws['source_cell_fid']:08X} nao encontrado em {ws['source']}")
-    payload = decompress_payload(rec)
-    flags = rec.flags & ~FLAG_COMPRESSED  # mantem 0x400 (persistente), sem compressao
-    return record(b"CELL", ws["cell_fid"], flags, payload)
-
-
-def build_refr(form_id: int, edid: str, x: float, y: float, z: float) -> bytes:
-    subs = [
-        sub(b"EDID", zstr(edid)),
-        sub(b"NAME", struct.pack("<I", MARKER_BASE)),
-        sub(b"XMRK"),
-        sub(b"FNAM", bytes([MAP_FNAM])),
-        sub(b"FULL", zstr(MARKER_FULL)),
-        sub(b"TNAM", struct.pack("<BB", MAP_TNAM, 0)),
-        sub(b"DATA", struct.pack("<6f", x, y, z, 0.0, 0.0, 0.0)),
-    ]
-    return record_subs(b"REFR", form_id, REFR_FLAGS, subs)
+        elif sr.sig in (b"YNAM", b"ZNAM", b"SNAM", b"PTRN"):
+            # FormIDs do jogo base (indice 0): mantem.
+            subs.append(sub(sr.sig, sr.data))
+        else:
+            subs.append(sub(sr.sig, sr.data))
+    return record_subs(b"NOTE", NOTE_FID, 0, subs)
 
 
 # ---------------------------------------------------------------------------
@@ -446,8 +454,8 @@ def build_refr(form_id: int, edid: str, x: float, y: float, z: float) -> bytes:
 def load_entries(repo: Path) -> tuple[list[dict], list[dict]]:
     base = json.loads((repo / "data" / "quests_data.json").read_text(encoding="utf-8"))["quests"]
     dlc = json.loads((repo / "data" / "quests_data_dlc.json").read_text(encoding="utf-8"))["quests"]
-    if len(base) > 128 or len(dlc) > 128:
-        raise ValueError("cada controller suporta no maximo 128 entradas")
+    if len(base) + len(dlc) > 127:
+        raise ValueError("total de quests acima do limite de 127 objetivos/aliases")
     return base, dlc
 
 
@@ -455,11 +463,9 @@ def quest_form_id(entry: dict, plugin_index: dict[str, int]) -> int:
     plugin = entry["plugin"]
     raw = int(entry["form_id"], 16)
     if plugin == "Fallout4.esm":
-        # Jogo base: FormID completo no espaco do Fallout4.esm (indice 0)
         if raw > 0xFFFFFF:
             raise ValueError(f"form_id base fora do esperado: {entry['form_id']}")
         return raw
-    # DLC: form_id e o ID local do plugin (6 digitos hex)
     if raw > 0xFFFFFF:
         raise ValueError(f"form_id de DLC deveria ter 6 digitos: {entry['form_id']}")
     return (plugin_index[plugin] << 24) | raw
@@ -470,15 +476,30 @@ def build(repo: Path, game_data: Path, out_path: Path) -> dict:
     entries = base + dlc
     plugin_index = {"DLCCoast.esm": 1, "DLCNukaWorld.esm": 2}
 
-    marker_edids: set[str] = set()
-    markers_by_ws: dict[str, list[tuple[int, bytes]]] = {name: [] for name in WORLDSPACES}
-    base_quest_fids: list[int] = []
-    dlc_quest_fids: list[int] = []
-    base_marker_fids: list[int] = []
-    dlc_marker_fids: list[int] = []
+    quest_fids: list[int] = []
+    target_aliases: list[tuple[str, int]] = []
+    xs: list[float] = []
+    ys: list[float] = []
+    zs: list[float] = []
+    ws_fids: list[int] = []
+    gates: list[int] = []
 
-    for i, entry in enumerate(entries):
-        is_base = i < len(base)
+    for entry in entries:
+        if entry["plugin"] not in plugin_index and entry["plugin"] != "Fallout4.esm":
+            raise ValueError(f"plugin inesperado em {entry['editor_id']}: {entry['plugin']}")
+        quest_fids.append(quest_form_id(entry, plugin_index))
+
+        target = entry.get("target") or {}
+        ttype = target.get("type")
+        if ttype == "npc":
+            fill_sig = "ALUA"
+        elif ttype == "ref":
+            fill_sig = "ALFR"
+        else:
+            raise ValueError(f"target.type invalido em {entry['editor_id']}: {ttype!r}")
+        tfid = int(target["form_id"], 16)
+        target_aliases.append((fill_sig, tfid))
+
         coords = entry.get("approx_coords") or {}
         ws_name = coords.get("worldspace")
         if ws_name not in WORLDSPACES:
@@ -489,56 +510,30 @@ def build(repo: Path, game_data: Path, out_path: Path) -> dict:
                 f"worldspace_form_id inesperado em {entry['editor_id']}: "
                 f"{coords.get('worldspace_form_id')} (esperado {ws['json_form_id']} para {ws_name})"
             )
-        edid = MARKER_PREFIX + entry["editor_id"]
-        if edid in marker_edids:
-            raise ValueError(f"EDID de marcador duplicado: {edid}")
-        marker_edids.add(edid)
-        marker_fid = FIRST_REFR_FID + i
-        x, y, z = float(coords["x"]), float(coords["y"]), float(coords["z"])
-        markers_by_ws[ws_name].append((marker_fid, build_refr(marker_fid, edid, x, y, z)))
-
-        if is_base:
-            if entry["plugin"] != "Fallout4.esm":
-                raise ValueError(f"quest base com plugin inesperado: {entry['editor_id']} ({entry['plugin']})")
-            base_quest_fids.append(quest_form_id(entry, plugin_index))
-            base_marker_fids.append(marker_fid)
-        else:
-            if entry["plugin"] not in plugin_index:
-                raise ValueError(f"quest DLC com plugin inesperado: {entry['editor_id']} ({entry['plugin']})")
-            dlc_quest_fids.append(quest_form_id(entry, plugin_index))
-            dlc_marker_fids.append(marker_fid)
-
-    # --- Grupos de registros -------------------------------------------------
-    glob_group = group(0, b"GLOB", build_glob())
-
-    qust_group = group(0, b"QUST", b"".join([
-        build_qust(QUST_BASE_FID, "UQM_QuestController", "UQM Quest Controller (Base)",
-                   base_quest_fids, base_marker_fids, QUST_DLC_FID),
-        build_qust(QUST_DLC_FID, "UQM_QuestControllerDLC", "UQM Quest Controller (DLC)",
-                   dlc_quest_fids, dlc_marker_fids, 0),
-    ]))
+        ws_fids.append(ws["ws_fid"])
+        xs.append(float(coords["x"]))
+        ys.append(float(coords["y"]))
+        zs.append(float(coords["z"]))
+        gate = entry.get("gate")
+        if gate not in GATE_CODE:
+            raise ValueError(f"gate invalido em {entry['editor_id']}: {gate!r}")
+        gates.append(GATE_CODE[gate])
 
     masters: dict[str, MasterFile] = {}
-    wrld_children = bytearray()
-    for ws_name, ws in WORLDSPACES.items():
-        src = ws["source"]
-        if src not in masters:
-            masters[src] = MasterFile(game_data / src)
-        master = masters[src]
-        ws_children = bytearray()
-        ws_children += build_cell(ws, master)
-        refr_group = group(8, ws["cell_fid"], b"".join(r for _, r in markers_by_ws[ws_name]))
-        cell_children = group(6, ws["cell_fid"], refr_group)
-        ws_children += cell_children
-        wrld_children += build_wrld(ws, master)
-        wrld_children += group(1, ws["ws_fid"], bytes(ws_children))
-    wrld_group = group(0, b"WRLD", bytes(wrld_children))
 
-    body = glob_group + qust_group + wrld_group
+    def get_master(name: str) -> MasterFile:
+        if name not in masters:
+            masters[name] = MasterFile(game_data / name)
+        return masters[name]
+
+    qust_group = group(0, b"QUST", build_qust(quest_fids, target_aliases, xs, ys, zs, ws_fids, gates))
+    note_group = group(0, b"NOTE", build_holotape(get_master("Fallout4.esm")))
+
+    body = qust_group + note_group
 
     # --- Cabecalho TES4 ------------------------------------------------------
-    num_records = 1 + 2 + len(WORLDSPACES) * 2 + len(entries)
-    next_object_id = FIRST_REFR_FID + len(entries)
+    num_records = 2
+    next_object_id = NOTE_FID + 1
     hedrs = [
         sub(b"HEDR", struct.pack("<fII", 1.0, num_records, next_object_id)),
         sub(b"CNAM", zstr("UQM")),
@@ -554,12 +549,12 @@ def build(repo: Path, game_data: Path, out_path: Path) -> dict:
     return {
         "path": str(out_path),
         "size": len(header + body),
+        "quests": len(entries),
         "base_quests": len(base),
         "dlc_quests": len(dlc),
-        "markers": len(entries),
-        "markers_by_worldspace": {k: len(v) for k, v in markers_by_ws.items()},
-        "first_marker": f"{FIRST_REFR_FID:08X}",
-        "last_marker": f"{FIRST_REFR_FID + len(entries) - 1:08X}",
+        "targets_npc": sum(1 for s, _ in target_aliases if s == "ALUA"),
+        "targets_ref": sum(1 for s, _ in target_aliases if s == "ALFR"),
+        "gates": sum(1 for g in gates if g),
     }
 
 

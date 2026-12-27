@@ -34,7 +34,9 @@ O CSV é aceito pelo validador para exportações intermediárias do FO4Edit/xEd
 | `name` | string | não | Nome da quest (uso interno de desenvolvimento; nunca aparece no jogo). |
 | `start_location` | string | não | Local de início, em texto, para orientar o posicionamento do marcador. |
 | `start_cell` | string ou null | não | EditorID da célula/local onde o marcador fica. Preencher via CK/xEdit. |
-| `approx_coords` | objeto ou null | não | Coordenadas aproximadas do mundo: `{"x": número, "y": número, "z": número}`. `null` = ainda não levantado. |
+| `approx_coords` | objeto ou null | não | Coordenadas aproximadas do mundo: `{"x": número, "y": número, "z": número}` (e `worldspace`, `worldspace_form_id`). Usadas para escolher a quest mais perto do jogador. |
+| `target` | objeto | sim (v2) | Alvo do objetivo: `{"type": "npc"|"ref", "form_id": "00002EFC", "plugin": "Fallout4.esm", "name": "Vadim Bobrov"}`. `npc` vira alias *Unique Actor* (`ALUA`); `ref` vira *Specific Reference* (`ALFR`). `form_id` usa o índice de masters do `UQM.esp` (00=jogo base, 01=`DLCCoast.esm`, 02=`DLCNukaWorld.esm`). |
+| `gate` | string ou null | não | Filtro de facção: `null`, `bos`, `railroad` ou `institute`. Quests com gate só aparecem se o jogador for membro da facção (rank >= 0). |
 | `enabled_by_default` | boolean | não | `true` por padrão. `false` deixa a entrada fora da lista inicial (o validador não exige que o script use esse campo). |
 | `notes` | string | não | Observações de auditoria (ex.: início alternativo, variantes). |
 

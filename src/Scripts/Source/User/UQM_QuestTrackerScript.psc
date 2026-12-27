@@ -1,65 +1,53 @@
 Scriptname UQM_QuestTrackerScript extends Quest
 ; =============================================================================
-; Unstarted Quest Markers - QuestTrackerScript
+; Unstarted Quest Markers - QuestTrackerScript (v2)
 ; -----------------------------------------------------------------------------
-; Script da Quest Controladora (UQM_QuestController).
+; Quest controladora unica (UQM_QuestController, tipo Misc).
 ;
-; Regra de visibilidade de cada marcador neutro:
-;   mostrar  = MarkersEnabled E (nao IsRunning) E (nao IsCompleted)
-;   esconder = quest ativa OU quest concluida OU toggle global desligado
+; Nao usa MapMarkers nem locais descobriveis. Cada quest monitorada tem um
+; objetivo (QOBJ) "Ponto de Interesse" que aponta para um alias preenchido com
+; o NPC/objeto que inicia a quest. O jogo mostra o marcador flutuante de
+; objetivo (inclusive na porta quando o alvo esta dentro de um interior).
 ;
-; Observacao de engine: Papyrus NAO permite ObjectReference/Quest dentro de
-; um struct. Por isso os dados usam DOIS ARRAYS PARALELOS:
-;   TargetQuests[i] <-> MapMarkers[i]
-; Mantenha os dois arrays com o mesmo tamanho e na mesma ordem.
-; Arrays de script suportam no maximo 128 elementos. Para mais de 128 quests,
-; divida a lista em duas ou mais quests controladoras.
+; O holotape (UQM_Holotape) chama RevealNext():
+;   - mostra no maximo MaxActive (5) pontos por vez;
+;   - cada uso revela mais um ponto, o mais perto do jogador;
+;   - quando a quest real comeca ou termina, o ponto some e libera a vaga;
+;   - quests bloqueadas por faccao (gate) ou com o NPC iniciador morto nao
+;     sao reveladas.
 ;
-; Eventos usados:
-;   OnInit             -> disparado quando a quest controladora inicia
-;   OnTimer            -> refresh periodico leve (real time, padrao 20 s)
-;   OnPlayerLoadGame   -> NAO chega aqui; o alias do jogador
-;                         (UQM_PlayerAliasScript) chama HandlePlayerLoadGame()
-;   OnMCMSettingChanged -> chamado pelo MCM 1.11 (acao CallFunction) no botao
-;                         liga/desliga; tambem e possivel chamar via console.
+; Eventos:
+;   OnInit             -> dispara quando a quest controladora inicia
+;   OnTimer            -> refresh periodico leve (20 s)
+;   OnPlayerLoadGame   -> chega no alias do jogador (UQM_PlayerAliasScript),
+;                         que chama HandlePlayerLoadGame()
 ; =============================================================================
 
-; --- Configuracao (painel de propriedades da quest no Creation Kit) --------
-
-; Quests monitoradas. Ordem identica a de MapMarkers.
+; --- Dados das quests (espelhados no UQM.esp) ------------------------------
 Quest[] Property TargetQuests Auto Const
+float[] Property CoordsX Auto Const
+float[] Property CoordsY Auto Const
+float[] Property CoordsZ Auto Const
+Worldspace[] Property QuestWorldspaces Auto Const
+int[] Property FactionGate Auto Const
 
-; Map Markers neutros posicionados no mundo. IMPORTANTE: no CK, cada um deve
-; estar marcado como "Initially Disabled" e usar o mesmo Base Object generico
-; (nome "Ponto de Interesse" e icone neutro). O script liga/desliga cada um.
-ObjectReference[] Property MapMarkers Auto Const
+; --- Faccao de cada gate (1=BoS, 2=Railroad, 3=Institute) -------------------
+Faction Property BoSFaction Auto Const
+Faction Property RailroadFaction Auto Const
+Faction Property InstituteFaction Auto Const
 
-; Intervalo do refresh automatico, em segundos reais. 15-30 s e um equilibrio
-; leve entre CPU e tempo de reacao; nao use valores muito baixos.
+; --- Configuracao ------------------------------------------------------------
+int Property MaxActive = 5 Auto Const
 float Property RefreshIntervalSeconds = 20.0 Auto Const
-
-; Piso de seguranca para o intervalo (evita timer agressivo por engano).
 float Property MinimumIntervalSeconds = 5.0 Auto Const
-
-; Toggle geral (MCM 1.11). True = marcadores podem aparecer.
-; Quando MCMEnabledGlobal estiver preenchido, esse GlobalValue do plugin e a
-; fonte da verdade e sobrescreve MarkersEnabled a cada refresh.
-bool Property MarkersEnabled = true Auto Hidden
-
-; GlobalValue (GLOB) do plugin UQM.esp que guarda o estado do toggle do MCM
-; (0 = desligado, 1 = ligado). Opcional: deixe vazio se nao usar o MCM.
-GlobalVariable Property MCMEnabledGlobal Auto Const
-
-; Liga logs detalhados no Papyrus log (papyrus.0.log). Use apenas em testes.
 bool Property VerboseLog = false Auto Const
-
-; ID interno do timer. Nao precisa mudar.
 int Property TIMER_ID = 1 Auto Const
+Form Property HolotapeForm Auto Const
 
-; Controller irmao (ex.: UQM_QuestControllerDLC no controller base). Quando
-; preenchido, ForceRefresh() e OnMCMSettingChanged() tambem atualizam os
-; marcadores do controller irmao na hora, sem esperar o timer dele.
-UQM_QuestTrackerScript Property PeerController Auto Const
+; --- Estado (persistido no save) --------------------------------------------
+bool[] Revealed
+bool[] Shown
+bool initialized = false
 
 
 Event OnInit()
@@ -67,29 +55,48 @@ Event OnInit()
 EndEvent
 
 
-; Configuracao inicial: aplica o estado atual e liga o timer.
 Function Initialize()
-    Log("Initialize() - entradas=" + TargetQuests.Length + " marcadores=" + MapMarkers.Length)
-    if TargetQuests.Length != MapMarkers.Length
-        Log("ERRO: TargetQuests e MapMarkers tem tamanhos diferentes. O excedente sera ignorado.")
-    endif
+    EnsureInit()
+    GiveHolotape()
     RefreshMarkers()
     RestartTimer()
 EndFunction
 
 
+Function EnsureInit()
+    if initialized && Revealed != None && Shown != None
+        if Revealed.Length == TargetQuests.Length && Shown.Length == TargetQuests.Length
+            return
+        endif
+    endif
+    int count = TargetQuests.Length
+    Revealed = new bool[count]
+    Shown = new bool[count]
+    initialized = true
+EndFunction
+
+
+Function GiveHolotape()
+    if HolotapeForm == None
+        return
+    endif
+    Actor player = Game.GetPlayer()
+    if player != None && player.GetItemCount(HolotapeForm) < 1
+        player.AddItem(HolotapeForm, 1, true)
+    endif
+EndFunction
+
+
 ; Chamado pelo script do alias do jogador quando um save e carregado.
-; Reaplica o estado e reinicia o timer, porque timers nao sobrevivem ao load.
 Function HandlePlayerLoadGame()
-    Log("OnPlayerLoadGame - reaplicando marcadores.")
+    EnsureInit()
+    GiveHolotape()
     CancelTimer(TIMER_ID)
     RefreshMarkers()
     RestartTimer()
 EndFunction
 
 
-; Inicia (ou reinicia) o timer de refresh. O intervalo nunca fica abaixo de
-; MinimumIntervalSeconds.
 Function RestartTimer()
     float interval = GetSafeInterval()
     StartTimer(interval, TIMER_ID)
@@ -100,111 +107,178 @@ EndFunction
 Event OnTimer(int aiTimerID)
     if aiTimerID == TIMER_ID
         RefreshMarkers()
-        ; StartTimer e one-shot: reagenda aqui.
         StartTimer(GetSafeInterval(), TIMER_ID)
     endif
 EndEvent
 
 
 ; -----------------------------------------------------------------------------
-; Nucleo da logica
+; Marcadores (objetivos)
 ; -----------------------------------------------------------------------------
-; Percorre a lista e ajusta cada marcador conforme o estado da quest.
-; So chama Enable()/Disable() quando o estado muda, para evitar trabalho extra.
 Function RefreshMarkers()
-    ; Se o GlobalValue do MCM existir, ele manda no toggle geral.
-    if MCMEnabledGlobal != None
-        MarkersEnabled = (MCMEnabledGlobal.GetValue() >= 0.5)
+    EnsureInit()
+    int count = TargetQuests.Length
+    int visibleCount = 0
+    int i = 0
+    while i < count
+        bool avail = IsAvailable(i)
+        if Revealed[i] && !avail
+            Revealed[i] = false
+        endif
+        if Revealed[i] && avail
+            if !Shown[i]
+                SetObjectiveDisplayed(i, true)
+                Shown[i] = true
+            endif
+            visibleCount += 1
+        else
+            if Shown[i]
+                SetObjectiveDisplayed(i, false)
+                Shown[i] = false
+            endif
+        endif
+        i += 1
+    endwhile
+    Log("Refresh: visiveis=" + visibleCount + " total=" + count)
+EndFunction
+
+
+; Chamado pelo holotape: revela o proximo ponto disponivel (o mais perto do
+; jogador), respeitando o limite de MaxActive pontos ativos.
+Function RevealNext()
+    EnsureInit()
+    RefreshMarkers()
+    int active = CountActive()
+    if active >= MaxActive
+        Debug.Notification("Ponto de Interesse: limite de " + MaxActive + " pontos ativos.")
+        return
+    endif
+
+    Actor p = Game.GetPlayer()
+    Worldspace pws = None
+    float px = 0.0
+    float py = 0.0
+    if p != None
+        pws = p.GetWorldSpace()
+        px = p.GetPositionX()
+        py = p.GetPositionY()
     endif
 
     int count = TargetQuests.Length
-    if MapMarkers.Length < count
-        count = MapMarkers.Length
-    endif
-
-    int shown = 0
-    int hidden = 0
+    int best = -1
+    float bestDist = 0.0
     int i = 0
-
     while i < count
-        Quest q = TargetQuests[i]
-        ObjectReference marker = MapMarkers[i]
-
-        if q != None && marker != None
-            ; Regra unica de visibilidade:
-            ; neutro aparece somente se a missao ainda nao comecou nem terminou.
-            bool shouldShow = MarkersEnabled && (!q.IsRunning()) && (!q.IsCompleted())
-
-            if shouldShow
-                if !marker.IsEnabled()
-                    marker.Enable()
-                endif
-                shown += 1
-            else
-                if marker.IsEnabled()
-                    marker.Disable()
-                endif
-                hidden += 1
+        if !Revealed[i] && IsAvailable(i)
+            float d = 999999999999.0
+            if pws != None && i < QuestWorldspaces.Length && QuestWorldspaces[i] == pws
+                float dx = CoordsX[i] - px
+                float dy = CoordsY[i] - py
+                d = dx * dx + dy * dy
+            endif
+            if best < 0 || d < bestDist
+                best = i
+                bestDist = d
             endif
         endif
-
         i += 1
     endwhile
 
-    Log("Refresh: visiveis=" + shown + " ocultos=" + hidden + " total=" + count)
-EndFunction
-
-
-; Atualiza este controller e, se configurado, o controller irmao (DLC).
-Function RefreshAll()
-    RefreshMarkers()
-    if PeerController != None
-        PeerController.RefreshMarkers()
+    if best < 0
+        Debug.Notification("Ponto de Interesse: nenhuma missao disponivel.")
+        return
     endif
-EndFunction
 
-
-; Atualizacao manual (botao do MCM, holotape ou console: call UQM_QuestController.ForceRefresh).
-Function ForceRefresh()
-    Log("ForceRefresh() solicitado.")
-    RefreshAll()
-EndFunction
-
-
-; Liga/desliga todos os marcadores neutros (toggle geral do MCM).
-Function SetMarkersEnabled(bool enabled)
-    MarkersEnabled = enabled
-    Log("SetMarkersEnabled(" + enabled + ")")
+    Revealed[best] = true
     RefreshMarkers()
+    Debug.Notification("Ponto de Interesse revelado (" + CountActive() + "/" + MaxActive + ").")
+    Log("RevealNext: indice=" + best + " quest=" + TargetQuests[best])
 EndFunction
 
 
-; Inverte o toggle geral.
-Function ToggleMarkers()
-    SetMarkersEnabled(!MarkersEnabled)
+int Function CountActive()
+    int n = 0
+    int i = 0
+    while i < TargetQuests.Length
+        if Revealed[i] && IsAvailable(i)
+            n += 1
+        endif
+        i += 1
+    endwhile
+    return n
 EndFunction
 
 
-; Chamado pelo MCM 1.11 quando o jogador muda o toggle (acao CallFunction).
-; O MCM ja gravou o novo valor no GlobalValue MCMEnabledGlobal.
-Function OnMCMSettingChanged()
-    Log("OnMCMSettingChanged() chamado pelo MCM.")
-    RefreshAll()
-EndFunction
-
-
-; Log condicional com prefixo fixo, para filtrar no papyrus.0.log.
-Function Log(string msg)
-    if VerboseLog
-        Debug.Trace("[UQM] " + msg)
+; Quest pode receber ponto? Precisa: nao rodando, nao concluida, faccao
+; compativel, alias preenchido e NPC iniciador vivo.
+bool Function IsAvailable(int i)
+    if i < 0 || i >= TargetQuests.Length
+        return false
     endif
+    Quest q = TargetQuests[i]
+    if q == None || q.IsRunning() || q.IsCompleted()
+        return false
+    endif
+    if !FactionAllowed(i)
+        return false
+    endif
+    ReferenceAlias a = (GetAlias(i + 1)) as ReferenceAlias
+    if a == None
+        return false
+    endif
+    ObjectReference ref = a.GetReference()
+    if ref == None
+        return false
+    endif
+    Actor act = ref as Actor
+    if act != None && act.IsDead()
+        return false
+    endif
+    return true
 EndFunction
 
 
-; Helper: devolve o intervalo de refresh, respeitando o piso minimo.
+bool Function FactionAllowed(int i)
+    int gate = 0
+    if FactionGate != None && i < FactionGate.Length
+        gate = FactionGate[i]
+    endif
+    if gate == 0
+        return true
+    endif
+    Actor p = Game.GetPlayer()
+    if p == None
+        return false
+    endif
+    if gate == 1
+        return IsMember(p, BoSFaction)
+    elseif gate == 2
+        return IsMember(p, RailroadFaction)
+    elseif gate == 3
+        return IsMember(p, InstituteFaction)
+    endif
+    return true
+EndFunction
+
+
+bool Function IsMember(Actor p, Faction f)
+    if p == None || f == None
+        return false
+    endif
+    return p.IsInFaction(f) && p.GetFactionRank(f) >= 0
+EndFunction
+
+
 float Function GetSafeInterval()
     if RefreshIntervalSeconds < MinimumIntervalSeconds
         return MinimumIntervalSeconds
     endif
     return RefreshIntervalSeconds
+EndFunction
+
+
+Function Log(string msg)
+    if VerboseLog
+        Debug.Trace("[UQM] " + msg)
+    endif
 EndFunction

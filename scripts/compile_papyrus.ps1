@@ -47,7 +47,7 @@ Get-ChildItem $sourceRoot -Directory | Where-Object { $_.Name -like "DLC*" -or $
 }
 $importArg = $imports -join ";"
 
-$scripts = @("UQM_QuestTrackerScript", "UQM_PlayerAliasScript")
+$scripts = @("UQM_QuestTrackerScript", "UQM_PlayerAliasScript", "UQM_HolotapeScript")
 $falhas = 0
 
 Push-Location $srcDir

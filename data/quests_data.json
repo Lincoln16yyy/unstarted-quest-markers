@@ -29,7 +29,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Inicia ao se tornar inimigo do Instituto."
+      "notes": "Inicia ao se tornar inimigo do Instituto.",
+      "target": {
+        "type": "ref",
+        "form_id": "0002B7CC",
+        "plugin": "Fallout4.esm",
+        "name": "O Instituto",
+        "source": "location"
+      },
+      "gate": null
     },
     {
       "editor_id": "DN015",
@@ -52,7 +60,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "ref",
+        "form_id": "00025561",
+        "plugin": "Fallout4.esm",
+        "name": "Laboratório Cambridge Polymer",
+        "source": "location"
+      },
+      "gate": null
     },
     {
       "editor_id": "MS14",
@@ -75,7 +91,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00002EFC",
+        "plugin": "Fallout4.esm",
+        "name": "Vadim Bobrov",
+        "edid": "VadimBobrov",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "MS10b",
@@ -98,7 +123,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "ref",
+        "form_id": "0002112F",
+        "plugin": "Fallout4.esm",
+        "name": "Trinity Tower",
+        "source": "location"
+      },
+      "gate": null
     },
     {
       "editor_id": "V81_03",
@@ -121,7 +154,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "0002A82A",
+        "plugin": "Fallout4.esm",
+        "name": "Tina De Luca",
+        "edid": "V81_TinaDeLuca",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "MS13",
@@ -144,7 +186,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00002F14",
+        "plugin": "Fallout4.esm",
+        "name": "Paul Pembroke",
+        "edid": "PaulPembroke",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "MS09Mission02",
@@ -167,7 +218,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00047EC0",
+        "plugin": "Fallout4.esm",
+        "name": "Edward Deegan",
+        "edid": "EdwardDeegan",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "V81_01",
@@ -190,7 +250,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "0002A830",
+        "plugin": "Fallout4.esm",
+        "name": "Erin Combes",
+        "edid": "V81_ErinCombes",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "MS02",
@@ -213,7 +282,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "000327B5",
+        "plugin": "Fallout4.esm",
+        "name": "Donny Kowalski",
+        "edid": "DonnyKowalsky",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "MS19",
@@ -236,7 +314,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "0002A825",
+        "plugin": "Fallout4.esm",
+        "name": "Dr. Penske",
+        "edid": "V81_PriscillaPenske",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "MS17",
@@ -259,7 +346,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00039FC5",
+        "plugin": "Fallout4.esm",
+        "name": "Honest Dan",
+        "source": "manual"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFDiamondCity10",
@@ -282,7 +377,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "000190BF",
+        "plugin": "Fallout4.esm",
+        "name": "Danny Sullivan",
+        "edid": "DannySullivan",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "MS01",
@@ -305,7 +409,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00028630",
+        "plugin": "Fallout4.esm",
+        "name": "Billy Peabody",
+        "edid": "Billy",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "MS11",
@@ -328,7 +441,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "0009138B",
+        "plugin": "Fallout4.esm",
+        "name": "Lookout",
+        "edid": "MS11Lookout",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DN079",
@@ -351,7 +473,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "0003D834",
+        "plugin": "Fallout4.esm",
+        "name": "Theodore Collins",
+        "edid": "TheodoreCollins",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DialogueDrumlinDiner",
@@ -374,7 +505,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "001069FC",
+        "plugin": "Fallout4.esm",
+        "name": "Trudy",
+        "source": "manual"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFDiamondCity06",
@@ -397,7 +536,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00002CB2",
+        "plugin": "Fallout4.esm",
+        "name": "Moe Cronin",
+        "edid": "MoeCronin",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFDiamondCity01",
@@ -420,7 +568,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00002F28",
+        "plugin": "Fallout4.esm",
+        "name": "Abbot",
+        "source": "manual"
+      },
+      "gate": null
     },
     {
       "editor_id": "DN101",
@@ -443,7 +599,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "ref",
+        "form_id": "0008CB75",
+        "plugin": "Fallout4.esm",
+        "name": "Galeria Pickman",
+        "source": "location"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFGoodneighbor02",
@@ -466,7 +630,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00022952",
+        "plugin": "Fallout4.esm",
+        "name": "Daisy",
+        "edid": "Daisy",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DN138",
@@ -489,7 +662,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "001073FC",
+        "plugin": "Fallout4.esm",
+        "name": "Sully Mathis",
+        "edid": "DN138Sully",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "V81_04",
@@ -512,7 +694,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "0002A827",
+        "plugin": "Fallout4.esm",
+        "name": "Katy Pinn",
+        "edid": "V81_KatherinePinn",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "MS09Mission01",
@@ -535,7 +726,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00047EC0",
+        "plugin": "Fallout4.esm",
+        "name": "Edward Deegan",
+        "edid": "EdwardDeegan",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFDiamondCity07",
@@ -558,7 +758,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00002F1E",
+        "plugin": "Fallout4.esm",
+        "name": "Piper Wright",
+        "edid": "CompanionPiper",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "MS16",
@@ -581,7 +790,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00027684",
+        "plugin": "Fallout4.esm",
+        "name": "Bobbi No-Nose",
+        "edid": "MS16BobbiNoNose",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "MS05B",
@@ -604,7 +822,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "ref",
+        "form_id": "000B3CBA",
+        "plugin": "Fallout4.esm",
+        "name": "Museu de Bruxaria",
+        "source": "location"
+      },
+      "gate": null
     },
     {
       "editor_id": "MS07a",
@@ -627,7 +853,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "ref",
+        "form_id": "0014536B",
+        "plugin": "Fallout4.esm",
+        "name": "Apartamentos Parkview",
+        "source": "location"
+      },
+      "gate": null
     },
     {
       "editor_id": "MS07b",
@@ -650,7 +884,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "ref",
+        "form_id": "0002BBA3",
+        "plugin": "Fallout4.esm",
+        "name": "Faneuil Hall",
+        "source": "location"
+      },
+      "gate": null
     },
     {
       "editor_id": "MS13FindPhoto",
@@ -673,7 +915,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00002F18",
+        "plugin": "Fallout4.esm",
+        "name": "Darcy Pembroke",
+        "edid": "DarcyPembroke",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFGoodneighbor01",
@@ -696,7 +947,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "ref",
+        "form_id": "001A5B66",
+        "plugin": "Fallout4.esm",
+        "name": "Livraria Old Corner",
+        "source": "location"
+      },
+      "gate": null
     },
     {
       "editor_id": "MS09",
@@ -719,7 +978,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00047EB7",
+        "plugin": "Fallout4.esm",
+        "name": "Jack Cabot",
+        "edid": "",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "MS04",
@@ -742,7 +1010,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "000228AA",
+        "plugin": "Fallout4.esm",
+        "name": "Kent Connolly",
+        "edid": "KentConnolly",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DialogueGoodneighborRufus",
@@ -765,7 +1042,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "0001A255",
+        "plugin": "Fallout4.esm",
+        "name": "Rufus Rubins",
+        "edid": "RufusRubins",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DN143",
@@ -788,7 +1074,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "ref",
+        "form_id": "0002C088",
+        "plugin": "Fallout4.esm",
+        "name": "Refúgio 75",
+        "source": "location"
+      },
+      "gate": null
     },
     {
       "editor_id": "V81_00_Intro",
@@ -811,7 +1105,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "ref",
+        "form_id": "00047650",
+        "plugin": "Fallout4.esm",
+        "name": "Refúgio 81",
+        "source": "location"
+      },
+      "gate": null
     },
     {
       "editor_id": "DN121",
@@ -834,7 +1136,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "0003F23D",
+        "plugin": "Fallout4.esm",
+        "name": "Abraham Finch",
+        "edid": "AbrahamFinch",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "MinRecruit03",
@@ -857,7 +1168,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "0006B4D3",
+        "plugin": "Fallout4.esm",
+        "name": "Blake Abernathy",
+        "edid": "BlakeAbernathy",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "Min01",
@@ -880,7 +1200,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00019FDA",
+        "plugin": "Fallout4.esm",
+        "name": "Sturges",
+        "edid": "Sturges",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DN151",
@@ -903,7 +1232,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00020A47",
+        "plugin": "Fallout4.esm",
+        "name": "Supervisor White",
+        "edid": "SupervisorWhite",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "BoSM04",
@@ -926,7 +1264,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "000642B2",
+        "plugin": "Fallout4.esm",
+        "name": "Lancer Captain Kells",
+        "edid": "BoSLancerCaptainKells",
+        "source": "wiki"
+      },
+      "gate": "bos"
     },
     {
       "editor_id": "BoSM02",
@@ -949,7 +1296,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "000642B2",
+        "plugin": "Fallout4.esm",
+        "name": "Lancer Captain Kells",
+        "edid": "BoSLancerCaptainKells",
+        "source": "wiki"
+      },
+      "gate": "bos"
     },
     {
       "editor_id": "BoSM01",
@@ -972,7 +1328,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "000642B2",
+        "plugin": "Fallout4.esm",
+        "name": "Lancer Captain Kells",
+        "edid": "BoSLancerCaptainKells",
+        "source": "wiki"
+      },
+      "gate": "bos"
     },
     {
       "editor_id": "RRM01",
@@ -995,7 +1360,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00045ACD",
+        "plugin": "Fallout4.esm",
+        "name": "Stanley Carrington",
+        "edid": "DoctorCarrington",
+        "source": "wiki"
+      },
+      "gate": "railroad"
     },
     {
       "editor_id": "RRR04",
@@ -1018,7 +1392,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00045AD3",
+        "plugin": "Fallout4.esm",
+        "name": "Predictive Analytic Machine",
+        "edid": "PAM",
+        "source": "wiki"
+      },
+      "gate": "railroad"
     },
     {
       "editor_id": "RRR01a",
@@ -1041,7 +1424,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00045ACD",
+        "plugin": "Fallout4.esm",
+        "name": "Doctor Carrington",
+        "edid": "DoctorCarrington",
+        "source": "wiki"
+      },
+      "gate": "railroad"
     },
     {
       "editor_id": "RRR01b",
@@ -1064,7 +1456,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00045ACD",
+        "plugin": "Fallout4.esm",
+        "name": "Doctor Carrington",
+        "edid": "DoctorCarrington",
+        "source": "wiki"
+      },
+      "gate": "railroad"
     },
     {
       "editor_id": "RRM02",
@@ -1087,7 +1488,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00045AD1",
+        "plugin": "Fallout4.esm",
+        "name": "Desdemona",
+        "edid": "Desdemona",
+        "source": "wiki"
+      },
+      "gate": "railroad"
     },
     {
       "editor_id": "RR301",
@@ -1110,7 +1520,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00045AD1",
+        "plugin": "Fallout4.esm",
+        "name": "Desdemona",
+        "edid": "Desdemona",
+        "source": "wiki"
+      },
+      "gate": "railroad"
     },
     {
       "editor_id": "InstM03",
@@ -1133,7 +1552,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "0005E55B",
+        "plugin": "Fallout4.esm",
+        "name": "Newton Oberly",
+        "edid": "NewtonOberly",
+        "source": "wiki"
+      },
+      "gate": "institute"
     },
     {
       "editor_id": "InstM01",
@@ -1156,7 +1584,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "0005E55D",
+        "plugin": "Fallout4.esm",
+        "name": "Isaac Karlin",
+        "edid": "IsaacKarlin",
+        "source": "wiki"
+      },
+      "gate": "institute"
     },
     {
       "editor_id": "InstM02",
@@ -1179,7 +1616,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "0005E563",
+        "plugin": "Fallout4.esm",
+        "name": "Justin Ayo",
+        "edid": "JustinAyo",
+        "source": "wiki"
+      },
+      "gate": "institute"
     },
     {
       "editor_id": "COMCaitQuest",
@@ -1202,7 +1648,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00079249",
+        "plugin": "Fallout4.esm",
+        "name": "Cait",
+        "edid": "CompanionCait",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "COMCurieQuest",
@@ -1225,7 +1680,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00027686",
+        "plugin": "Fallout4.esm",
+        "name": "Curie",
+        "source": "manual"
+      },
+      "gate": null
     },
     {
       "editor_id": "COMMacCreadyQuest",
@@ -1248,7 +1711,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "0002740E",
+        "plugin": "Fallout4.esm",
+        "name": "MacCready",
+        "edid": "",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "MS07c",
@@ -1271,7 +1743,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00002F24",
+        "plugin": "Fallout4.esm",
+        "name": "Nick Valentine",
+        "edid": "CompanionNickValentine",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFGoodneighbor05",
@@ -1294,7 +1775,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00022613",
+        "plugin": "Fallout4.esm",
+        "name": "John Hancock",
+        "edid": "Hancock",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DN054",
@@ -1317,7 +1807,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "ref",
+        "form_id": "0002C71D",
+        "plugin": "Fallout4.esm",
+        "name": "Garagem dos Gatos do Átomo",
+        "source": "location"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFDiamondCity03",
@@ -1340,7 +1838,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00002CBB",
+        "plugin": "Fallout4.esm",
+        "name": "Solomon",
+        "edid": "Solomon",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "CZ",
@@ -1363,7 +1870,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "ref",
+        "form_id": "0003F035",
+        "plugin": "Fallout4.esm",
+        "name": "Zona de Combate",
+        "source": "location"
+      },
+      "gate": null
     },
     {
       "editor_id": "MS07",
@@ -1386,7 +1901,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "000222A2",
+        "plugin": "Fallout4.esm",
+        "name": "Ellie Perkins",
+        "edid": "ElliePerkins",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFDiamondCityWanted01",
@@ -1409,7 +1933,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Variante de poster fixo; nao e radiant."
+      "notes": "Variante de poster fixo; nao e radiant.",
+      "target": {
+        "type": "ref",
+        "form_id": "0014536B",
+        "plugin": "Fallout4.esm",
+        "name": "Apartamentos Parkview",
+        "source": "location"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFDiamondCityWanted04",
@@ -1432,7 +1964,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Variante de poster fixo; nao e radiant."
+      "notes": "Variante de poster fixo; nao e radiant.",
+      "target": {
+        "type": "ref",
+        "form_id": "0014536B",
+        "plugin": "Fallout4.esm",
+        "name": "Apartamentos Parkview",
+        "source": "location"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFDiamondCityWanted07",
@@ -1455,7 +1995,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Variante de poster fixo; nao e radiant."
+      "notes": "Variante de poster fixo; nao e radiant.",
+      "target": {
+        "type": "ref",
+        "form_id": "0014536B",
+        "plugin": "Fallout4.esm",
+        "name": "Apartamentos Parkview",
+        "source": "location"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFBunkerHill01",
@@ -1478,7 +2026,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00019983",
+        "plugin": "Fallout4.esm",
+        "name": "Joe Savoldi",
+        "edid": "JoeSavoldi",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DN070",
@@ -1501,7 +2058,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "ref",
+        "form_id": "0005E630",
+        "plugin": "Fallout4.esm",
+        "name": "Jamaica Plain",
+        "source": "location"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFDiamondCity05",
@@ -1524,7 +2089,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00002EF8",
+        "plugin": "Fallout4.esm",
+        "name": "Doctor Duff",
+        "edid": "DoctorDuff",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DN049",
@@ -1547,7 +2121,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "000FD4C0",
+        "plugin": "Fallout4.esm",
+        "name": "Greeter",
+        "edid": "DN049_LvlMrHandyGreeter",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DogmeatQuest",
@@ -1570,7 +2153,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "ref",
+        "form_id": "00024FBE",
+        "plugin": "Fallout4.esm",
+        "name": "Parada de caminhoneiros Red Rocket",
+        "source": "location"
+      },
+      "gate": null
     },
     {
       "editor_id": "DN083_Barney",
@@ -1593,7 +2184,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "0004D472",
+        "plugin": "Fallout4.esm",
+        "name": "Barney Rook",
+        "edid": "DN083_BarneyRook",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFGoodneighbor03",
@@ -1616,7 +2216,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "000226D9",
+        "plugin": "Fallout4.esm",
+        "name": "Fred Allen",
+        "edid": "FredAllen",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFDiamondCity02",
@@ -1639,7 +2248,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "ref",
+        "form_id": "0014536B",
+        "plugin": "Fallout4.esm",
+        "name": "Apartamentos Parkview",
+        "source": "location"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFGoodneighbor06",
@@ -1662,7 +2279,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "0002740E",
+        "plugin": "Fallout4.esm",
+        "name": "MacCready",
+        "source": "manual"
+      },
+      "gate": null
     },
     {
       "editor_id": "DN123",
@@ -1685,7 +2310,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "0004B369",
+        "plugin": "Fallout4.esm",
+        "name": "Ness",
+        "edid": "DN123_Ness",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DNMessageInABottleQuest",
@@ -1708,7 +2342,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Quest unica confirmada no Fallout4.esm via FO4Edit (001DA041). Os FormIDs 001DA03B, 001DA045, 001DA050, 001DA058, 001DA060 e 001DA063 citados na wiki sao as notas de garrafa, nao registros QUST. Um marcador global cobre a quest; para cobrir varios locais, crie marcadores extras no CK apontando para esta mesma quest."
+      "notes": "Quest unica confirmada no Fallout4.esm via FO4Edit (001DA041). Os FormIDs 001DA03B, 001DA045, 001DA050, 001DA058, 001DA060 e 001DA063 citados na wiki sao as notas de garrafa, nao registros QUST. Um marcador global cobre a quest; para cobrir varios locais, crie marcadores extras no CK apontando para esta mesma quest.",
+      "target": {
+        "type": "ref",
+        "form_id": "0002BC1A",
+        "plugin": "Fallout4.esm",
+        "name": "Restos do FMS Northern Star",
+        "source": "location"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFDiamondCity08",
@@ -1731,7 +2373,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00002F06",
+        "plugin": "Fallout4.esm",
+        "name": "Sheffield",
+        "edid": "Sheffield",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFDiamondCity04",
@@ -1754,7 +2405,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00002F02",
+        "plugin": "Fallout4.esm",
+        "name": "Sheng Kawolski",
+        "edid": "ShengKawolski",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFBunkerHill03",
@@ -1777,7 +2437,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "0001995C",
+        "plugin": "Fallout4.esm",
+        "name": "Kessler",
+        "edid": "Kessler",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFGoodneighbor07",
@@ -1800,7 +2469,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00022613",
+        "plugin": "Fallout4.esm",
+        "name": "John Hancock",
+        "edid": "Hancock",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFGoodneighbor04",
@@ -1823,7 +2501,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00022687",
+        "plugin": "Fallout4.esm",
+        "name": "Whitechapel Charlie",
+        "edid": "WhitechapelCharlie",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFBunkerHill02",
@@ -1846,7 +2533,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00019978",
+        "plugin": "Fallout4.esm",
+        "name": "Deb",
+        "edid": "Deb",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "Vault81Tour",
@@ -1869,7 +2565,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "000581B5",
+        "plugin": "Fallout4.esm",
+        "name": "Austin",
+        "edid": "V81_AustinEngilll",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DN053",
@@ -1892,7 +2597,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "0006B503",
+        "plugin": "Fallout4.esm",
+        "name": "Brian Virgil",
+        "edid": "Virgil",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "MQ00MamaMurphy",
@@ -1915,7 +2629,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00019FD8",
+        "plugin": "Fallout4.esm",
+        "name": "Mama Murphy",
+        "edid": "MamaMurphy",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "DN050",
@@ -1938,7 +2661,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "ref",
+        "form_id": "000F75E9",
+        "plugin": "Fallout4.esm",
+        "name": "Fábrica da General Atomics",
+        "source": "location"
+      },
+      "gate": null
     },
     {
       "editor_id": "DN019JoinCult",
@@ -1961,7 +2692,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "000BE956",
+        "plugin": "Fallout4.esm",
+        "name": "Brother Thomas",
+        "edid": "Thomas",
+        "source": "wiki"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFDiamondCity12",
@@ -1984,7 +2724,15 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "ref",
+        "form_id": "0014536B",
+        "plugin": "Fallout4.esm",
+        "name": "Apartamentos Parkview",
+        "source": "location"
+      },
+      "gate": null
     },
     {
       "editor_id": "FFDiamondCity09",
@@ -2007,7 +2755,16 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": ""
+      "notes": "",
+      "target": {
+        "type": "npc",
+        "form_id": "00002EF4",
+        "plugin": "Fallout4.esm",
+        "name": "Miss Edna",
+        "edid": "MissEdna",
+        "source": "wiki"
+      },
+      "gate": null
     }
   ]
 }
