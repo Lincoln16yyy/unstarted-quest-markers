@@ -11,7 +11,7 @@ Scriptname UQM_QuestTrackerScript extends Quest
 ;
 ; O menu HAL7032 e o MCM chamam as funcoes de controle dos marcadores.
 ;   - revela o ponto elegivel mais proximo ou preenche ate cinco vagas;
-;   - remove pontos de quests iniciadas/concluidas;
+;   - remove pontos de quests com progresso ou concluidas;
 ;   - quests bloqueadas por faccao (gate) ou com o NPC iniciador morto nao
 ;     sao reveladas.
 ;
@@ -256,7 +256,7 @@ Function DiagnoseAvailability()
     endif
 
     int missingQuest = 0
-    int runningQuest = 0
+    int startedQuest = 0
     int completedQuest = 0
     int factionBlocked = 0
     int emptyAlias = 0
@@ -267,10 +267,10 @@ Function DiagnoseAvailability()
         Quest q = TargetQuests[i]
         if q == None
             missingQuest += 1
-        elseif q.IsRunning()
-            runningQuest += 1
         elseif q.IsCompleted()
             completedQuest += 1
+        elseif q.GetStage() > 0
+            startedQuest += 1
         elseif !FactionAllowed(i)
             factionBlocked += 1
         else
@@ -289,10 +289,10 @@ Function DiagnoseAvailability()
         i += 1
     endwhile
 
-    Debug.Notification("UQM diag: elegiveis " + available + ", ativas " + runningQuest + ", concluidas " + completedQuest + ".")
+    Debug.Notification("UQM diag: elegiveis " + available + ", iniciadas " + startedQuest + ", concluidas " + completedQuest + ".")
     Utility.Wait(2.0)
     Debug.Notification("UQM diag: faccao " + factionBlocked + ", alias vazio " + emptyAlias + ", ator morto " + deadActor + ", quest None " + missingQuest + ".")
-    Debug.Trace("[UQM] Diagnose: total=" + TargetQuests.Length + " available=" + available + " missingQuest=" + missingQuest + " running=" + runningQuest + " completed=" + completedQuest + " factionBlocked=" + factionBlocked + " emptyAlias=" + emptyAlias + " deadActor=" + deadActor)
+    Debug.Trace("[UQM] Diagnose: total=" + TargetQuests.Length + " available=" + available + " missingQuest=" + missingQuest + " started=" + startedQuest + " completed=" + completedQuest + " factionBlocked=" + factionBlocked + " emptyAlias=" + emptyAlias + " deadActor=" + deadActor)
 EndFunction
 
 
@@ -325,14 +325,14 @@ int Function CountActive()
 EndFunction
 
 
-; Quest pode receber ponto? Precisa: nao rodando, nao concluida, faccao
+; Quest pode receber ponto? Precisa: sem progresso, nao concluida, faccao
 ; compativel, alias preenchido e NPC iniciador vivo.
 bool Function IsAvailable(int i)
     if i < 0 || i >= TargetQuests.Length
         return false
     endif
     Quest q = TargetQuests[i]
-    if q == None || q.IsRunning() || q.IsCompleted()
+    if q == None || q.IsCompleted() || q.GetStage() > 0
         return false
     endif
     if !FactionAllowed(i)

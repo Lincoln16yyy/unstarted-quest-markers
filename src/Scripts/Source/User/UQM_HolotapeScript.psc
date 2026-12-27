@@ -24,52 +24,56 @@ Function ShowMenu()
     if Tracker == None
         ClearHome()
         PrintLine("UQM ERROR: controlador nao encontrado.")
-        PrintLine("Digite qualquer tecla e pressione Enter para fechar.")
-        ReadLine(1, "")
+        PrintLine("Pressione qualquer tecla para fechar.")
+        ReadKey()
         End()
         return
     endif
 
-    ClearHome()
-    PrintLine("UNSTARTED QUEST MARKERS")
-    PrintLine("")
-    PrintLine("1 - Mostrar o proximo ponto")
-    PrintLine("5 - Mostrar ate cinco pontos")
-    PrintLine("R - Atualizar pontos ativos")
-    PrintLine("D - Diagnosticar disponibilidade")
-    PrintLine("H - Ocultar todos os pontos")
-    PrintLine("X - Fechar")
-    PrintLine("")
-    PrintLine("Digite a tecla da opcao e pressione Enter.")
-    Print("> ")
+    int selectedIndex = 0
+    bool confirmed = false
+    while !confirmed && !menuShuttingDown
+        int optionStartRow = DrawMenu(selectedIndex)
+        bool previousLocalEcho = LocalEcho
+        bool previousCursorEnabled = CursorEnabled
+        LocalEcho = true
+        CursorEnabled = true
+        ReadCodeResult inputKey = ReadCode()
+        LocalEcho = previousLocalEcho
+        CursorEnabled = previousCursorEnabled
+        if menuShuttingDown
+            return
+        endif
+        if !inputKey.IsValid
+            menuShuttingDown = true
+            End()
+            return
+        endif
 
-    String selectedOption = ReadLine(1, "")
+        int cursorIndex = CursorPositionRow - optionStartRow
+        if cursorIndex >= 0 && cursorIndex <= 5
+            selectedIndex = cursorIndex
+            if inputKey.KeyCode == 13
+                confirmed = true
+            endif
+        endif
+    endwhile
+
     if menuShuttingDown
         return
     endif
-    Debug.Trace("[UQM] Menu input: '" + selectedOption + "'")
-    if selectedOption == ""
-        menuShuttingDown = true
-        End()
-        return
-    endif
 
-    if selectedOption == "1"
+    if selectedIndex == 0
         Tracker.RevealNext()
-    elseif selectedOption == "5"
+    elseif selectedIndex == 1
         Tracker.RevealFive()
-    elseif selectedOption == "r" || selectedOption == "R"
+    elseif selectedIndex == 2
         Tracker.ForceRefresh()
-    elseif selectedOption == "d" || selectedOption == "D"
+    elseif selectedIndex == 3
         Tracker.DiagnoseAvailability()
-    elseif selectedOption == "h" || selectedOption == "H"
+    elseif selectedIndex == 4
         Tracker.HideAll()
-    elseif selectedOption == "x" || selectedOption == "X" || selectedOption == "c" || selectedOption == "C"
-        menuShuttingDown = true
-        End()
-        return
     else
-        Debug.Notification("UQM: opcao invalida.")
         menuShuttingDown = true
         End()
         return
@@ -78,4 +82,23 @@ Function ShowMenu()
     if !menuShuttingDown
         Dispatch("ShowMenu", None, None, None, None, None, None)
     endif
+EndFunction
+
+
+Int Function DrawMenu(Int selectedIndex)
+    ClearHome()
+    PrintLine("UNSTARTED QUEST MARKERS")
+    PrintLine("")
+    int optionStartRow = CursorPositionRow
+    PrintLine("  Mostrar o proximo ponto")
+    PrintLine("  Mostrar ate cinco pontos")
+    PrintLine("  Atualizar pontos ativos")
+    PrintLine("  Diagnosticar disponibilidade")
+    PrintLine("  Ocultar todos os pontos")
+    PrintLine("  Fechar")
+    PrintLine("")
+    PrintLine("Use cima/baixo para mover o cursor.")
+    PrintLine("Enter seleciona; Tab fecha a fita.")
+    CursorMove(optionStartRow + selectedIndex, 1)
+    return optionStartRow
 EndFunction
