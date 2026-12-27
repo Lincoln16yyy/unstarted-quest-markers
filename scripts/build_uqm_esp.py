@@ -3,10 +3,11 @@
 
 O plugin gerado contem:
   * QUST 03000810 UQM_QuestController: quest Misc que roda desde o inicio, com
-    114 objetivos (QOBJ) "Ponto de Interesse" (87 base + 27 DLC). Cada objetivo
-    aponta (QSTA) para um alias proprio, preenchido com o NPC/objeto que inicia
-    a quest (Unique Actor/ALUA ou Reference/ALFR). Nao existem MapMarkers no
-    plugin, entao nada dispara "local descoberto".
+    114 objetivos (QOBJ) neutros (87 base + 27 DLC), com o nome localizado do
+    local de inicio. Cada objetivo aponta (QSTA) para um alias proprio,
+    preenchido com o NPC/objeto que inicia a quest (Unique Actor/ALUA ou
+    Reference/ALFR). Nao existem MapMarkers no plugin, entao nada dispara
+    "local descoberto".
 
 O plugin tambem guarda no VMAD do script da quest os dados de apoio:
   * TargetQuests[]     - quests monitoradas;
@@ -39,7 +40,6 @@ HOLOTAPE_FID = 0x03000811
 
 PLAYER_REF = 0x00000014  # PlayerRef (Fallout4.esm)
 
-OBJ_TEXT = "Ponto de Interesse"
 QUEST_FULL = "Ponto de Interesse"
 QUEST_EDID = "UQM_QuestController"
 SCRIPT_NAME = "UQM_QuestTrackerScript"
@@ -219,10 +219,11 @@ def build_note_vmad() -> bytes:
 # ---------------------------------------------------------------------------
 
 def build_qust(quest_fids: list[int], target_aliases: list[tuple[str, int]],
+               objective_labels: list[str],
                xs: list[float], ys: list[float], zs: list[float],
                ws_fids: list[int], gates: list[int]) -> bytes:
     n = len(quest_fids)
-    assert len(target_aliases) == n == len(xs) == len(ys) == len(zs) == len(ws_fids) == len(gates)
+    assert len(target_aliases) == n == len(objective_labels) == len(xs) == len(ys) == len(zs) == len(ws_fids) == len(gates)
     if n > 127:
         raise ValueError("a quest suporta no maximo 127 alvos (limite de 128 elementos por array)")
 
@@ -261,7 +262,7 @@ def build_qust(quest_fids: list[int], target_aliases: list[tuple[str, int]],
         subs += [
             sub(b"QOBJ", struct.pack("<H", i)),
             sub(b"FNAM", struct.pack("<I", 0)),
-            sub(b"NNAM", zstr(OBJ_TEXT)),
+            sub(b"NNAM", zstr(objective_labels[i])),
             sub(b"QSTA", struct.pack("<iII", alias_id, 0, 0)),
         ]
     subs.append(sub(b"ANAM", struct.pack("<I", n + 1)))
@@ -343,6 +344,7 @@ def build(repo: Path, out_path: Path) -> dict:
 
     quest_fids: list[int] = []
     target_aliases: list[tuple[str, int]] = []
+    objective_labels: list[str] = []
     xs: list[float] = []
     ys: list[float] = []
     zs: list[float] = []
@@ -366,6 +368,8 @@ def build(repo: Path, out_path: Path) -> dict:
         target_aliases.append((fill_sig, tfid))
 
         coords = entry.get("approx_coords") or {}
+        marker_name = coords.get("vanilla_marker_name") or entry.get("start_location") or "local"
+        objective_labels.append("Inicio: " + marker_name)
         ws_name = coords.get("worldspace")
         if ws_name not in WORLDSPACES:
             raise ValueError(f"worldspace desconhecido em {entry['editor_id']}: {ws_name!r}")
@@ -384,7 +388,9 @@ def build(repo: Path, out_path: Path) -> dict:
             raise ValueError(f"gate invalido em {entry['editor_id']}: {gate!r}")
         gates.append(GATE_CODE[gate])
 
-    qust_group = group(0, b"QUST", build_qust(quest_fids, target_aliases, xs, ys, zs, ws_fids, gates))
+    qust_group = group(0, b"QUST", build_qust(
+        quest_fids, target_aliases, objective_labels, xs, ys, zs, ws_fids, gates
+    ))
     note_group = group(0, b"NOTE", build_holotape())
     body = note_group + qust_group
 

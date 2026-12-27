@@ -46,8 +46,10 @@ int Property TIMER_ID = 1 Auto Const
 ; --- Estado (persistido no save) --------------------------------------------
 bool[] Revealed
 bool[] Shown
+bool[] Eligible
 bool initialized = false
 bool markerStateReconciled = false
+bool lastSelectionUsedFallback = false
 
 
 Event OnInit()
@@ -64,14 +66,15 @@ EndFunction
 
 
 Function EnsureInit()
-    if initialized && Revealed != None && Shown != None
-        if Revealed.Length == TargetQuests.Length && Shown.Length == TargetQuests.Length
+    if initialized && Revealed != None && Shown != None && Eligible != None
+        if Revealed.Length == TargetQuests.Length && Shown.Length == TargetQuests.Length && Eligible.Length == TargetQuests.Length
             return
         endif
     endif
     int count = TargetQuests.Length
     Revealed = new bool[count]
     Shown = new bool[count]
+    Eligible = new bool[count]
     initialized = true
 EndFunction
 
@@ -124,7 +127,8 @@ Function RefreshMarkers()
     int visibleCount = 0
     int i = 0
     while i < count
-        bool avail = IsAvailable(i)
+        Eligible[i] = IsAvailable(i)
+        bool avail = Eligible[i]
         if Revealed[i] && !avail
             Revealed[i] = false
         endif
@@ -154,6 +158,7 @@ EndFunction
 Function RevealNext()
     EnsureInit()
     EnsureHolotape()
+    Debug.Notification("UQM: verificando " + TargetQuests.Length + " missoes; aguarde.")
     RefreshMarkers()
     int active = CountActive()
     if active >= MaxActive
@@ -162,7 +167,12 @@ Function RevealNext()
     endif
 
     if RevealNearest()
-        Debug.Notification("Ponto revelado (" + CountActive() + "/" + MaxActive + ").")
+        active = CountActive()
+        if lastSelectionUsedFallback
+            Debug.Notification("Ponto em outra regiao (" + active + "/" + MaxActive + "). O objetivo mostra o local.")
+            return
+        endif
+        Debug.Notification("Ponto de inicio revelado (" + active + "/" + MaxActive + ").")
     else
         Debug.Notification("UQM: nenhuma missao elegivel disponivel.")
     endif
@@ -173,6 +183,7 @@ EndFunction
 Function RevealFive()
     EnsureInit()
     EnsureHolotape()
+    Debug.Notification("UQM: verificando " + TargetQuests.Length + " missoes para achar ate cinco pontos; aguarde.")
     RefreshMarkers()
     int initial = CountActive()
     if initial >= MaxActive
@@ -181,24 +192,34 @@ Function RevealFive()
     endif
 
     int revealedCount = 0
+    int active = initial
+    bool usedFallback = false
     bool canReveal = true
-    while CountActive() < MaxActive && canReveal
+    while active < MaxActive && canReveal
         if RevealNearest()
             revealedCount += 1
+            active += 1
+            if lastSelectionUsedFallback
+                usedFallback = true
+            endif
         else
             canReveal = false
         endif
     endwhile
 
+    active = CountActive()
     if revealedCount == 0
         Debug.Notification("UQM: nenhuma missao elegivel disponivel.")
+    elseif usedFallback
+        Debug.Notification("UQM: " + revealedCount + " ponto(s); ha local(is) em outra regiao. Confira o objetivo.")
     else
-        Debug.Notification("UQM: " + revealedCount + " ponto(s) revelado(s), " + CountActive() + "/" + MaxActive + " ativos.")
+        Debug.Notification("UQM: " + revealedCount + " ponto(s) revelado(s), " + active + "/" + MaxActive + " ativos.")
     endif
 EndFunction
 
 
 bool Function RevealNearest()
+    lastSelectionUsedFallback = false
     Actor p = Game.GetPlayer()
     Worldspace pws = None
     float px = 0.0
@@ -211,30 +232,40 @@ bool Function RevealNearest()
 
     int count = TargetQuests.Length
     int best = -1
+    int fallback = -1
     float bestDist = 0.0
     int i = 0
     while i < count
-        if !Revealed[i] && IsAvailable(i)
-            float d = 999999999999.0
-            if pws != None && i < QuestWorldspaces.Length && QuestWorldspaces[i] == pws
+        if !Revealed[i] && Eligible[i]
+            if fallback < 0
+                fallback = i
+            endif
+            if pws != None && i < QuestWorldspaces.Length && i < CoordsX.Length && i < CoordsY.Length && QuestWorldspaces[i] == pws
                 float dx = CoordsX[i] - px
                 float dy = CoordsY[i] - py
-                d = dx * dx + dy * dy
-            endif
-            if best < 0 || d < bestDist
-                best = i
-                bestDist = d
+                float d = dx * dx + dy * dy
+                if best < 0 || d < bestDist
+                    best = i
+                    bestDist = d
+                endif
             endif
         endif
         i += 1
     endwhile
 
     if best < 0
+        best = fallback
+        lastSelectionUsedFallback = best >= 0
+    else
+        lastSelectionUsedFallback = false
+    endif
+    if best < 0
         return false
     endif
 
     Revealed[best] = true
-    RefreshMarkers()
+    SetObjectiveDisplayed(best, true)
+    Shown[best] = true
     Log("RevealNext: indice=" + best + " quest=" + TargetQuests[best])
     return true
 EndFunction
@@ -242,6 +273,7 @@ EndFunction
 
 Function ForceRefresh()
     EnsureHolotape()
+    Debug.Notification("UQM: atualizando os pontos ativos; aguarde.")
     RefreshMarkers()
     Debug.Notification("UQM: marcadores atualizados.")
 EndFunction
@@ -249,6 +281,7 @@ EndFunction
 
 Function DiagnoseAvailability()
     EnsureHolotape()
+    Debug.Notification("UQM: conferindo a disponibilidade das missoes; aguarde.")
     if TargetQuests == None
         Debug.Notification("UQM: lista de quests nao carregou.")
         Debug.Trace("[UQM] Diagnose: TargetQuests is None")
@@ -262,6 +295,7 @@ Function DiagnoseAvailability()
     int emptyAlias = 0
     int deadActor = 0
     int available = 0
+    string emptyAliasIndices = ""
     int i = 0
     while i < TargetQuests.Length
         Quest q = TargetQuests[i]
@@ -277,6 +311,11 @@ Function DiagnoseAvailability()
             ReferenceAlias a = (GetAlias(i + 1)) as ReferenceAlias
             if a == None || a.GetReference() == None
                 emptyAlias += 1
+                if emptyAliasIndices == ""
+                    emptyAliasIndices = "" + i
+                else
+                    emptyAliasIndices += "," + i
+                endif
             else
                 Actor act = a.GetReference() as Actor
                 if act != None && act.IsDead()
@@ -289,16 +328,16 @@ Function DiagnoseAvailability()
         i += 1
     endwhile
 
-    Debug.Notification("UQM diag: elegiveis " + available + ", iniciadas " + startedQuest + ", concluidas " + completedQuest + ".")
-    Utility.Wait(2.0)
-    Debug.Notification("UQM diag: faccao " + factionBlocked + ", alias vazio " + emptyAlias + ", ator morto " + deadActor + ", quest None " + missingQuest + ".")
+    Debug.Notification("UQM diag: eleg " + available + ", ini " + startedQuest + ", concl " + completedQuest + ", fac " + factionBlocked + ", alias " + emptyAlias + ", morto " + deadActor + ", None " + missingQuest + ".")
     Debug.Trace("[UQM] Diagnose: total=" + TargetQuests.Length + " available=" + available + " missingQuest=" + missingQuest + " started=" + startedQuest + " completed=" + completedQuest + " factionBlocked=" + factionBlocked + " emptyAlias=" + emptyAlias + " deadActor=" + deadActor)
+    Debug.Trace("[UQM] Empty alias indices: " + emptyAliasIndices)
 EndFunction
 
 
 Function HideAll()
     EnsureInit()
     EnsureHolotape()
+    Debug.Notification("UQM: removendo os marcadores ativos; aguarde.")
     int i = 0
     while i < TargetQuests.Length
         if Shown[i]
@@ -316,7 +355,7 @@ int Function CountActive()
     int n = 0
     int i = 0
     while i < TargetQuests.Length
-        if Revealed[i] && IsAvailable(i)
+        if Revealed[i] && Eligible[i]
             n += 1
         endif
         i += 1

@@ -12,44 +12,21 @@ import tempfile
 from pathlib import Path
 
 
-PATCH_SENTINEL = "SetUQMMenuSelection"
+PATCH_SENTINEL = "procMouseClick"
 
 PATCH_VARIABLES = """      // UQM menu highlight support
+      private const UQM_MENU_FIRST_ROW:int = 3;
+      private const UQM_MENU_OPTION_COUNT:int = 6;
       private var iMenuOptionStartRow:int = -1;
       private var iMenuOptionCount:int = 0;
       private var iMenuOptionIndex:int = 0;
       private var iMenuHighlightedRow:int = -1;
       private var aMenuOriginalStyles:Array = [];
-"""
-
-PATCH_CURSOR_MOVE = """      public function CursorMovePapyrus(param1:Object, ... rest) : void
-      {
-         var _loc3_:int = 0;
-         var _loc4_:int = 0;
-         if(param1 != null && rest != null && rest[0] != null)
-         {
-            _loc3_ = int(param1);
-            _loc4_ = int(rest[0]);
-            trace("Cursor moving to:" + _loc3_ + ", " + _loc4_);
-            if(_loc3_ == 0 && _loc4_ == 0)
-            {
-               this.ClearUQMMenuSelection();
-               return;
-            }
-            if(_loc4_ < 0)
-            {
-               this.SetUQMMenuSelection(_loc3_,-_loc4_);
-               return;
-            }
-            if(this.iMenuOptionCount > 0 && _loc3_ >= this.iMenuOptionStartRow && _loc3_ < this.iMenuOptionStartRow + this.iMenuOptionCount)
-            {
-               this.iMenuOptionIndex = _loc3_ - this.iMenuOptionStartRow;
-               this.ApplyMenuSelectionHighlight(_loc3_);
-            }
-            this.CursorMove(_loc3_,_loc4_);
-         }
-      }
-
+      private var cUQMMenuHighlight:Shape;
+      private var bUQMMenuStateSaved:Boolean = false;
+      private var bUQMSavedScreenEcho:Boolean = true;
+      private var bUQMSavedCursorEnabled:Boolean = true;
+      private var bUQMSavedMousePointerEnabled:Boolean = false;
 """
 
 PATCH_HELPERS = """      private function SetUQMMenuSelection(param1:int, param2:int) : void
@@ -74,6 +51,43 @@ PATCH_HELPERS = """      private function SetUQMMenuSelection(param1:int, param2
          this.iMenuOptionStartRow = -1;
          this.iMenuOptionCount = 0;
          this.iMenuOptionIndex = 0;
+         if(this.bUQMMenuStateSaved)
+         {
+            this.bScreenEchoEnable = this.bUQMSavedScreenEcho;
+            this.bCursorEnabled = this.bUQMSavedCursorEnabled;
+            this.bMousePointerEnable = this.bUQMSavedMousePointerEnabled;
+            if(this.bMousePointerEnable)
+            {
+               Mouse.show();
+            }
+            else
+            {
+               Mouse.hide();
+            }
+            this.bUQMMenuStateSaved = false;
+         }
+      }
+
+      private function BeginUQMMenuSelection() : void
+      {
+         if(!this.bUQMMenuStateSaved)
+         {
+            this.bUQMSavedScreenEcho = this.bScreenEchoEnable;
+            this.bUQMSavedCursorEnabled = this.bCursorEnabled;
+            this.bUQMSavedMousePointerEnabled = this.bMousePointerEnable;
+            this.bUQMMenuStateSaved = true;
+         }
+         this.bScreenEchoEnable = false;
+         this.bCursorEnabled = false;
+         this.bMousePointerEnable = true;
+         var _loc1_:int = this.iCursorPositionLine;
+         if(_loc1_ < this.UQM_MENU_FIRST_ROW || _loc1_ >= this.UQM_MENU_FIRST_ROW + this.UQM_MENU_OPTION_COUNT)
+         {
+            _loc1_ = this.UQM_MENU_FIRST_ROW;
+         }
+         this.SetUQMMenuSelection(this.UQM_MENU_FIRST_ROW,this.UQM_MENU_OPTION_COUNT);
+         this.SelectMenuOption(_loc1_);
+         Mouse.show();
       }
 
       private function MoveMenuSelection(param1:int) : void
@@ -82,17 +96,88 @@ PATCH_HELPERS = """      private function SetUQMMenuSelection(param1:int, param2
          {
             return;
          }
-         this.iMenuOptionIndex += param1;
-         if(this.iMenuOptionIndex < 0)
+         var _loc1_:int = this.iMenuOptionIndex + param1;
+         if(_loc1_ < 0)
          {
-            this.iMenuOptionIndex = this.iMenuOptionCount - 1;
+            _loc1_ = this.iMenuOptionCount - 1;
          }
-         if(this.iMenuOptionIndex >= this.iMenuOptionCount)
+         if(_loc1_ >= this.iMenuOptionCount)
          {
-            this.iMenuOptionIndex = 0;
+            _loc1_ = 0;
          }
-         this.ApplyMenuSelectionHighlight(this.iMenuOptionStartRow + this.iMenuOptionIndex);
-         this.CursorMove(this.iMenuOptionStartRow + this.iMenuOptionIndex,1);
+         this.SelectMenuOption(this.iMenuOptionStartRow + _loc1_);
+      }
+
+      private function SelectMenuOption(param1:int) : void
+      {
+         if(this.iMenuOptionCount < 1 || param1 < this.iMenuOptionStartRow || param1 >= this.iMenuOptionStartRow + this.iMenuOptionCount)
+         {
+            return;
+         }
+         var _loc1_:int = param1 - this.iMenuOptionStartRow;
+         if(_loc1_ == this.iMenuOptionIndex && this.iMenuHighlightedRow == param1)
+         {
+            return;
+         }
+         this.iMenuOptionIndex = _loc1_;
+         this.ApplyMenuSelectionHighlight(param1);
+         this.CursorMove(param1,1);
+      }
+
+      private function GetUQMMenuRowFromMouse() : int
+      {
+         if(this.cfgTerminalLines < 1 || this.cfgTerminalResolutionY <= 0)
+         {
+            return -1;
+         }
+         return int(Math.floor((this.mouseY - this.cfgDisplayTopMargin) / (this.cfgTerminalResolutionY / this.cfgTerminalLines))) + 1;
+      }
+
+      private function procMouseMove(param1:MouseEvent) : void
+      {
+         if(this.iReadAsyncMode == this.READASYNCMODE_CODE && this.iMenuOptionCount > 0)
+         {
+            this.SelectMenuOption(this.GetUQMMenuRowFromMouse());
+         }
+      }
+
+      private function procMouseClick(param1:MouseEvent) : void
+      {
+         if(this.iReadAsyncMode == this.READASYNCMODE_CODE && this.iMenuOptionCount > 0)
+         {
+            var _loc1_:int = this.GetUQMMenuRowFromMouse();
+            if(_loc1_ >= this.iMenuOptionStartRow && _loc1_ < this.iMenuOptionStartRow + this.iMenuOptionCount)
+            {
+               this.SelectMenuOption(_loc1_);
+               this.CompleteUQMMenuSelection();
+            }
+         }
+      }
+
+      private function GetUQMMenuSelectionBuffer() : String
+      {
+         var _loc1_:int = 49 + this.iMenuOptionIndex;
+         return Keyboard.ENTER + ":" + _loc1_ + ":" + String.fromCharCode(_loc1_);
+      }
+
+      private function CompleteUQMMenuSelection() : void
+      {
+         if(this.iReadAsyncMode != this.READASYNCMODE_CODE)
+         {
+            return;
+         }
+         this.sReadAsyncBuffer = this.GetUQMMenuSelectionBuffer();
+         this.ClearUQMMenuSelection();
+         this.iReadAsyncMode = this.READASYNCMODE_NONE;
+         this.iReadStartIndex = -1;
+         if(F4SE)
+         {
+            F4SE.SendExternalEvent(this.ReadAsyncResultEvent,this.sReadAsyncBuffer);
+         }
+         else
+         {
+            trace("PapyrusTerminal: ERROR - Failed to send menu click to Papyrus; F4SE API object is unavailable.");
+         }
       }
 
       private function ApplyMenuSelectionHighlight(param1:int) : void
@@ -103,31 +188,46 @@ PATCH_HELPERS = """      private function SetUQMMenuSelection(param1:int, param2
          }
          this.ClearMenuSelectionHighlight();
          var _loc2_:int = this.GetCharIndexFromLineAndColumn(param1,1);
-         var _loc3_:int = 0;
-         while(_loc3_ < this.cfgTerminalColumns)
+         var _loc3_:TextField = this.aScreenMemory[_loc2_] as TextField;
+         var _loc4_:TextField = this.aScreenMemory[_loc2_ + this.cfgTerminalColumns - 1] as TextField;
+         if(_loc3_ == null || _loc4_ == null)
          {
-            var _loc4_:TextField = this.aScreenMemory[_loc2_ + _loc3_] as TextField;
-            if(_loc4_ != null)
+            return;
+         }
+         if(this.cUQMMenuHighlight == null)
+         {
+            this.cUQMMenuHighlight = new Shape();
+            this.addChildAt(this.cUQMMenuHighlight,this.getChildIndex(_loc3_));
+         }
+         this.cUQMMenuHighlight.graphics.clear();
+         this.cUQMMenuHighlight.graphics.beginFill(this.COLOR_WHITE,1);
+         this.cUQMMenuHighlight.graphics.drawRect(_loc3_.x,_loc3_.y,_loc4_.x + _loc4_.width - _loc3_.x,_loc3_.height);
+         this.cUQMMenuHighlight.graphics.endFill();
+         var _loc5_:int = 0;
+         while(_loc5_ < this.cfgTerminalColumns)
+         {
+            var _loc6_:TextField = this.aScreenMemory[_loc2_ + _loc5_] as TextField;
+            if(_loc6_ != null && _loc6_.text != "")
             {
                this.aMenuOriginalStyles.push({
-                  field:_loc4_,
-                  format:_loc4_.getTextFormat(),
-                  background:_loc4_.background,
-                  backgroundColor:_loc4_.backgroundColor
+                  field:_loc6_,
+                  format:_loc6_.getTextFormat()
                });
-               var _loc5_:TextFormat = _loc4_.getTextFormat();
-               _loc5_.color = this.COLOR_BLACK;
-               _loc4_.setTextFormat(_loc5_);
-               _loc4_.backgroundColor = this.COLOR_WHITE;
-               _loc4_.background = true;
+               var _loc7_:TextFormat = _loc6_.getTextFormat();
+               _loc7_.color = this.COLOR_BLACK;
+               _loc6_.setTextFormat(_loc7_);
             }
-            _loc3_++;
+            _loc5_++;
          }
          this.iMenuHighlightedRow = param1;
       }
 
       private function ClearMenuSelectionHighlight() : void
       {
+         if(this.cUQMMenuHighlight != null)
+         {
+            this.cUQMMenuHighlight.graphics.clear();
+         }
          var _loc1_:int = 0;
          while(_loc1_ < this.aMenuOriginalStyles.length)
          {
@@ -136,8 +236,6 @@ PATCH_HELPERS = """      private function SetUQMMenuSelection(param1:int, param2
             if(_loc3_ != null)
             {
                _loc3_.setTextFormat(_loc2_.format as TextFormat);
-               _loc3_.background = Boolean(_loc2_.background);
-               _loc3_.backgroundColor = uint(_loc2_.backgroundColor);
             }
             _loc1_++;
          }
@@ -147,6 +245,23 @@ PATCH_HELPERS = """      private function SetUQMMenuSelection(param1:int, param2
 
 """
 
+PATCH_READ_CODE_BEGIN = """      public function ReadCodeAsyncBegin() : Boolean
+      {
+         if(this.iReadAsyncMode == this.READASYNCMODE_NONE)
+         {
+            trace("PapyrusTerminal: DEBUG - ReadCodeAsyncBegin() called.");
+            this.sReadAsyncBuffer = "";
+            this.iReadStartIndex = -1;
+            this.iReadMaxLength = 0;
+            this.iReadAsyncMode = this.READASYNCMODE_CODE;
+            this.BeginUQMMenuSelection();
+            return true;
+         }
+         trace("PapyrusTerminal: ReadCodeAsyncBegin() failed. Read operation already in progress.");
+         return false;
+      }
+
+"""
 
 def replace_once(source: str, old: str, new: str, label: str) -> str:
     count = source.count(old)
@@ -156,34 +271,118 @@ def replace_once(source: str, old: str, new: str, label: str) -> str:
 
 
 def patch_source(source: str) -> str:
-    if PATCH_SENTINEL in source or "SetMenuSelectionRangePapyrus" in source:
+    if any(marker in source for marker in (PATCH_SENTINEL, "SetUQMMenuSelection", "SetMenuSelectionRangePapyrus")):
         raise ValueError("This HAL7032.swf already contains the UQM selection patch.")
 
+    source = replace_once(
+        source,
+        "   import flash.events.Event;\n",
+        "   import flash.events.Event;\n   import flash.events.MouseEvent;\n   import flash.display.Shape;\n",
+        "MouseEvent import",
+    )
     source = replace_once(
         source,
         "      private var bCursorEnabled:Boolean = true;\n",
         "      private var bCursorEnabled:Boolean = true;\n\n" + PATCH_VARIABLES,
         "selection fields",
     )
-    cursor_pattern = re.compile(
-        r"      public function CursorMovePapyrus\(param1:Object, \.\.\. rest\) : void\n"
+    source = replace_once(
+        source,
+        "         this.cKeyboardInput.addEventListener(InputEvent.TEXT_INPUT,this.procTextInput);\n",
+        "         this.cKeyboardInput.addEventListener(InputEvent.TEXT_INPUT,this.procTextInput);\n"
+        "         this.addEventListener(MouseEvent.MOUSE_MOVE,this.procMouseMove);\n"
+        "         this.addEventListener(MouseEvent.CLICK,this.procMouseClick);\n",
+        "mouse event registration",
+    )
+    source = replace_once(
+        source,
+        "         removeEventListener(InputEvent.TEXT_INPUT,this.procTextInput);\n",
+        "         removeEventListener(InputEvent.TEXT_INPUT,this.procTextInput);\n"
+        "         removeEventListener(MouseEvent.MOUSE_MOVE,this.procMouseMove);\n"
+        "         removeEventListener(MouseEvent.CLICK,this.procMouseClick);\n"
+        "         Mouse.hide();\n",
+        "mouse event cleanup",
+    )
+    mouse_setter_pattern = re.compile(
+        r"      public function set MousePointerEnable\(param1:Boolean\) : \*\n"
         r".*?\n"
-        r"      public function ReadLineAsyncBeginPapyrus\(param1:Object, \.\.\. rest\) : Boolean\n",
+        r"      public function get MousePointerEnable\(\) : Boolean\n",
         re.DOTALL,
     )
-    source, replacements = cursor_pattern.subn(
-        PATCH_CURSOR_MOVE
-        + "      public function ReadLineAsyncBeginPapyrus(param1:Object, ... rest) : Boolean\n",
+    source, replacements = mouse_setter_pattern.subn(
+        "      public function set MousePointerEnable(param1:Boolean) : *\n"
+        "      {\n"
+        "         this.bMousePointerEnable = param1;\n"
+        "         if(param1)\n"
+        "         {\n"
+        "            Mouse.show();\n"
+        "         }\n"
+        "         else\n"
+        "         {\n"
+        "            Mouse.hide();\n"
+        "         }\n"
+        "      }\n"
+        "\n"
+        "      public function get MousePointerEnable() : Boolean\n",
         source,
         count=1,
     )
     if replacements != 1:
-        raise ValueError(f"Expected one cursor API wrapper anchor in HAL7032.as; found {replacements}.")
+        raise ValueError(f"Expected one MousePointerEnable anchor in HAL7032.as; found {replacements}.")
     source = replace_once(
         source,
         "      public function set CursorEnabled(param1:Boolean) : *\n",
         PATCH_HELPERS + "      public function set CursorEnabled(param1:Boolean) : *\n",
         "selection helpers",
+    )
+    source = replace_once(
+        source,
+        "      public function ReadAsyncCancel() : *\n      {\n",
+        "      public function ReadAsyncCancel() : *\n      {\n"
+        "         this.ClearUQMMenuSelection();\n",
+        "selection cancel cleanup",
+    )
+    read_code_pattern = re.compile(
+        r"      public function ReadCodeAsyncBegin\(\) : Boolean\n"
+        r".*?\n"
+        r"      public function ReadAsyncCancel\(\) : \*\n",
+        re.DOTALL,
+    )
+    source, replacements = read_code_pattern.subn(
+        PATCH_READ_CODE_BEGIN + "      public function ReadAsyncCancel() : *\n",
+        source,
+        count=1,
+    )
+    if replacements != 1:
+        raise ValueError(f"Expected one ReadCodeAsyncBegin anchor in HAL7032.as; found {replacements}.")
+    enter_case_pattern = re.compile(
+        r"(case Keyboard\.ENTER:\s*.*?if\(this\.iReadAsyncMode == this\.READASYNCMODE_CODE\)\s*\{\s*)",
+        re.DOTALL,
+    )
+    source, replacements = enter_case_pattern.subn(
+        lambda match: match.group(1)
+        + "                  if(this.iMenuOptionCount > 0)\n"
+        + "                  {\n"
+        + "                     this.CompleteUQMMenuSelection();\n"
+        + "                     break;\n"
+        + "                  }\n",
+        source,
+        count=1,
+    )
+    if replacements != 1:
+        raise ValueError(f"Expected one Enter key handler in HAL7032.as; found {replacements}.")
+    source = replace_once(
+        source,
+        "               this.sReadAsyncBuffer = param1.keyCode + \":\" + param1.charCode + \":\" + String.fromCharCode(param1.charCode);\n"
+        "               trace(\"PapyrusTerminal: DEBUG - [ReadCode] Sending OnReadAsyncResult(\" + this.sReadAsyncBuffer + \")...\");\n",
+        "               this.sReadAsyncBuffer = param1.keyCode + \":\" + param1.charCode + \":\" + String.fromCharCode(param1.charCode);\n"
+        "               if(this.iMenuOptionCount > 0 && param1.keyCode == Keyboard.ENTER)\n"
+        "               {\n"
+        "                  this.sReadAsyncBuffer = this.GetUQMMenuSelectionBuffer();\n"
+        "               }\n"
+        "               this.ClearUQMMenuSelection();\n"
+        "               trace(\"PapyrusTerminal: DEBUG - [ReadCode] Sending OnReadAsyncResult(\" + this.sReadAsyncBuffer + \")...\");\n",
+        "ReadCode result buffer",
     )
     source = replace_once(
         source,

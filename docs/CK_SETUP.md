@@ -22,7 +22,7 @@ python scripts/build_uqm_esp.py --out build/UQM.esp
 
 O `UQM.esp` contém:
 
-- `QUST 03000810 UQM_QuestController`: quest Misc, Start Game Enabled, com 114 objetivos `Ponto de Interesse` (índices 0..113), 114 aliases de alvo opcionais e reutilizáveis (IDs 1..114) e o alias do jogador (ID 0). Isso permite iniciar mesmo com alvos ausentes e reutilizar referências repetidas. O VMAD do script guarda `TargetQuests`, `CoordsX/Y/Z`, `QuestWorldspaces`, `FactionGate` e as três facções.
+- `QUST 03000810 UQM_QuestController`: quest Misc, Start Game Enabled, com 114 objetivos neutros com o nome localizado do local de início (índices 0..113), 114 aliases de alvo opcionais e reutilizáveis (IDs 1..114) e o alias do jogador (ID 0). Isso permite iniciar mesmo com alvos ausentes e reutilizar referências repetidas. O VMAD do script guarda `TargetQuests`, `CoordsX/Y/Z`, `QuestWorldspaces`, `FactionGate` e as três facções.
 - `NOTE 03000811 UQM_Holotape`: fita de programa (`DNAM=2`, `PNAM=HAL7032.swf`) com menu Pip-Boy; não tem subregistro `SNAM` de áudio.
 - `MCM\Config\UQM\config.json`: ações alternativas para revelar o próximo ponto, revelar até cinco, atualizar, diagnosticar e ocultar marcadores.
 

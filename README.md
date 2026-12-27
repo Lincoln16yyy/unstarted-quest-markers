@@ -7,10 +7,10 @@ Quando a missão real começa ou termina, o ponto neutro some sozinho e o marcad
 ## Como funciona
 
 - O motor do Fallout 4 não lista quests não iniciadas em tempo de execução. Por isso o mod usa uma **lista curada** (`data/quests_data.json` e `data/quests_data_dlc.json`) com as quests finitas que podem receber um ponto.
-- O plugin `UQM.esp` tem **uma quest Misc controladora** (`UQM_QuestController`), que roda desde o início, com 114 objetivos `Ponto de Interesse`. Cada objetivo aponta para um alias preenchido com o **NPC/objeto que inicia a quest** (92 NPCs por *Unique Actor* e 22 locais por referência específica).
+- O plugin `UQM.esp` tem **uma quest Misc controladora** (`UQM_QuestController`), que roda desde o início, com 114 objetivos neutros. Cada objetivo aponta para um alias preenchido com o **NPC/objeto que inicia a quest** (90 NPCs por *Unique Actor* e 24 locais por referência específica) e mostra o nome localizado do local de início.
 - Não existem mais MapMarkers no plugin. Por isso não aparece a mensagem "Local descoberto" e o marcador é o diamante flutuante de objetivo de quest.
-- Se o alvo estiver dentro de um interior, o jogo mostra o ícone de porta até o jogador entrar; depois o marcador passa para o alvo (comportamento nativo de objetivos).
-- Uma fita silenciosa **Unstarted Quest Markers** é adicionada ao inventário e abre um menu interativo no Pip-Boy via HAL7032. Use cima/baixo para mover a faixa branca de seleção e Enter para escolher; selecione Fechar ou pressione Tab para sair. O menu permite revelar um ponto, preencher até cinco, atualizar, diagnosticar a disponibilidade e ocultar todos.
+- Se o alvo estiver dentro de um interior, o jogo pode mostrar o ícone na entrada até o jogador entrar; depois o marcador passa para o alvo (comportamento nativo de objetivos).
+- Uma fita silenciosa **Unstarted Quest Markers** é adicionada ao inventário e abre um menu interativo no Pip-Boy via HAL7032. Passe o mouse ou use cima/baixo para destacar uma opção; clique ou pressione Enter para escolher. Pressione Tab para sair. O menu permite revelar um ponto, preencher até cinco, atualizar, diagnosticar a disponibilidade e ocultar todos. As ações de busca avisam quando estão verificando as quests; aguarde a notificação de conclusão.
 - O MCM continua oferecendo as mesmas ações como alternativa.
 - Quando a quest real começa ou termina, o ponto some e libera uma vaga. Use a fita no Pip-Boy ou o MCM para revelar outros pontos.
 - A cada atualização (início, carregamento de save e timer de 20 s), o script verifica:
@@ -101,8 +101,8 @@ unstarted-quest-markers/
 6. Carregue um save (de preferência um save sem a versão anterior do UQM) e teste:
    - [ ] A fita silenciosa Unstarted Quest Markers aparece no inventário do Pip-Boy.
    - [ ] Abrir a fita mostra o menu HAL7032 sem reproduzir áudio narrativo.
-   - [ ] Cima/baixo move a faixa branca entre as opções; Enter executa a opção destacada.
-   - [ ] `Mostrar o proximo ponto` revela um `Ponto de Interesse`.
+   - [ ] O mouse ou cima/baixo move a faixa branca; clique ou Enter executa a opção destacada.
+   - [ ] `Mostrar o proximo ponto` revela um objetivo com o nome localizado do local de início.
    - [ ] `Mostrar ate cinco pontos` preenche as vagas disponiveis, ate 5 ativos; sem novos pontos, a fita informa que nao ha missoes elegiveis.
    - [ ] `Ocultar todos os pontos` remove os marcadores do mapa.
    - [ ] O ponto aparece no NPC/objeto que inicia a quest (ou na porta, se o alvo estiver em interior).

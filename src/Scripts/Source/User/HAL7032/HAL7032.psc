@@ -13,10 +13,6 @@ EndEvent
 Event OnHAL7032Shutdown()
 EndEvent
 
-Bool Property LocalEcho Auto
-Bool Property CursorEnabled Auto
-Int Property CursorPositionRow Auto
-
 Function ClearHome()
 EndFunction
 

@@ -34,7 +34,7 @@ O CSV é aceito pelo validador para exportações intermediárias do FO4Edit/xEd
 | `name` | string | não | Nome da quest (uso interno de desenvolvimento; nunca aparece no jogo). |
 | `start_location` | string | não | Local de início, em texto, para orientar o posicionamento do marcador. |
 | `start_cell` | string ou null | não | EditorID da célula/local onde o marcador fica. Preencher via CK/xEdit. |
-| `approx_coords` | objeto ou null | não | Coordenadas aproximadas do mundo: `{"x": número, "y": número, "z": número}` (e `worldspace`, `worldspace_form_id`). Usadas para escolher a quest mais perto do jogador. |
+| `approx_coords` | objeto ou null | não | Coordenadas aproximadas do mundo (`x`, `y`, `z`, `worldspace`, `worldspace_form_id`) usadas para escolher a quest mais perto do jogador. `vanilla_marker_name` fornece o nome localizado do local exibido no texto do objetivo, sem revelar o nome da quest. |
 | `target` | objeto | sim (v2) | Alvo do objetivo: `{"type": "npc"|"ref", "form_id": "00002EFC", "plugin": "Fallout4.esm", "name": "Vadim Bobrov"}`. `npc` vira alias *Unique Actor* (`ALUA`); `ref` vira *Specific Reference* (`ALFR`). `form_id` usa o índice de masters do `UQM.esp` (00=jogo base, 01=`DLCCoast.esm`, 02=`DLCNukaWorld.esm`). |
 | `gate` | string ou null | não | Filtro de facção: `null`, `bos`, `railroad` ou `institute`. Quests com gate só aparecem se o jogador for membro da facção (rank >= 0). |
 | `enabled_by_default` | boolean | não | `true` por padrão. `false` deixa a entrada fora da lista inicial (o validador não exige que o script use esse campo). |
@@ -52,7 +52,7 @@ O CSV é aceito pelo validador para exportações intermediárias do FO4Edit/xEd
 3. Não use hubs de diálogo (`Dialogue*` sem objetivo real), quests de ponteiro (`*QuestPointers`, ex.: `Acadian Ideals`, `What Atom Requires`) nem quests que compartilham FormID com outros usos.
 4. Confirme sempre o par FormID + EditorID no FO4Edit: a wiki às vezes lista FormIDs de objetos relacionados em vez do registro `QUST`. Foi o caso de `Message in a Bottle` (6 notas de garrafa na wiki; a quest real é `DNMessageInABottleQuest`, FormID `001DA041`). Use `scripts/xedit/DumpQuests.pas` + `scripts/xedit/verify_against_dump.py` para reconferir.
 4. Cada entrada recebe exatamente um Map Marker neutro; duas entradas podem compartilhar o mesmo local físico, mas não a mesma referência.
-5. `name` e `start_location` existem só no repositório. No jogo, todo marcador se chama `Ponto de Interesse`.
+5. `name` e `start_location` existem só no repositório. O objetivo permanece neutro e mostra `Inicio: <vanilla_marker_name>` para orientar o jogador sem revelar o nome da quest.
 
 ## CSV
 

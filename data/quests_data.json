@@ -664,12 +664,11 @@
       "enabled_by_default": true,
       "notes": "",
       "target": {
-        "type": "npc",
-        "form_id": "001073FC",
+        "type": "ref",
+        "form_id": "001073F1",
         "plugin": "Fallout4.esm",
         "name": "Sully Mathis",
-        "edid": "DN138Sully",
-        "source": "wiki"
+        "source": "location"
       },
       "gate": null
     },
@@ -2186,12 +2185,11 @@
       "enabled_by_default": true,
       "notes": "",
       "target": {
-        "type": "npc",
-        "form_id": "0004D472",
+        "type": "ref",
+        "form_id": "0002C1B7",
         "plugin": "Fallout4.esm",
-        "name": "Barney Rook",
-        "edid": "DN083_BarneyRook",
-        "source": "wiki"
+        "name": "Casa da Família Rook",
+        "source": "location"
       },
       "gate": null
     },
