@@ -10,7 +10,7 @@ Quando a missão real começa ou termina, o ponto neutro some sozinho e o marcad
 - O plugin `UQM.esp` tem **uma quest Misc controladora** (`UQM_QuestController`), que roda desde o início, com 114 objetivos `Ponto de Interesse`. Cada objetivo aponta para um alias preenchido com o **NPC/objeto que inicia a quest** (92 NPCs por *Unique Actor* e 22 locais por referência específica).
 - Não existem mais MapMarkers no plugin. Por isso não aparece a mensagem "Local descoberto" e o marcador é o diamante flutuante de objetivo de quest.
 - Se o alvo estiver dentro de um interior, o jogo mostra o ícone de porta até o jogador entrar; depois o marcador passa para o alvo (comportamento nativo de objetivos).
-- Uma fita silenciosa **Unstarted Quest Markers** é adicionada ao inventário e abre um menu interativo no Pip-Boy via HAL7032. Use cima/baixo para mover o cursor e Enter para escolher; selecione Fechar ou pressione Tab para sair. O menu permite revelar um ponto, preencher até cinco, atualizar, diagnosticar a disponibilidade e ocultar todos.
+- Uma fita silenciosa **Unstarted Quest Markers** é adicionada ao inventário e abre um menu interativo no Pip-Boy via HAL7032. Use cima/baixo para mover a faixa branca de seleção e Enter para escolher; selecione Fechar ou pressione Tab para sair. O menu permite revelar um ponto, preencher até cinco, atualizar, diagnosticar a disponibilidade e ocultar todos.
 - O MCM continua oferecendo as mesmas ações como alternativa.
 - Quando a quest real começa ou termina, o ponto some e libera uma vaga. Use a fita no Pip-Boy ou o MCM para revelar outros pontos.
 - A cada atualização (início, carregamento de save e timer de 20 s), o script verifica:
@@ -43,9 +43,10 @@ Excluído estritamente:
 | --- | --- |
 | Fallout 4 | Next-Gen, runtime **1.11.240** |
 | Creation Kit para Fallout 4 | Para compilar Papyrus |
-| HAL7032 (Papyrus Terminal) | Necessário para o menu interativo no Pip-Boy |
+| HAL7032 (Papyrus Terminal) | Necessário para o menu interativo no Pip-Boy; aplicar o patch UQM para mostrar a faixa de seleção |
 | Mod Configuration Menu (MCM) | Opcional; oferece os mesmos controles |
 | Python 3.10+ | Para gerar o `UQM.esp` e validar os dados |
+| JPEXS FFDec CLI | Necessário apenas para aplicar o patch visual ao HAL7032 |
 
 ## Estrutura do repositório
 
@@ -60,6 +61,7 @@ unstarted-quest-markers/
 ├─ scripts/
 │  ├─ build_uqm_esp.py              # gera UQM.esp (quest controladora)
 │  ├─ compile_papyrus.ps1           # compila os .psc com o PapyrusCompiler do CK
+│  ├─ patch_hal7032.py              # cria uma cópia do HAL com seleção destacada
 │  ├─ validate_quests.py            # validador do arquivo de dados
 │  └─ xedit/                        # dump e conferência de QUST/FO4Edit
 ├─ src/Scripts/Source/User/
@@ -80,18 +82,26 @@ unstarted-quest-markers/
    ```
 
    Saída: `build\Scripts\UQM_QuestTrackerScript.pex`, `UQM_PlayerAliasScript.pex` e `UQM_HolotapeScript.pex`.
-2. Gere o plugin:
+2. Gere uma cópia modificada do HAL7032 a partir do arquivo do mod. Preserve o original como backup:
+
+   ```powershell
+   python scripts\patch_hal7032.py --input "C:\caminho\para\HAL7032.swf" --output build\HAL7032-UQM.swf
+   ```
+
+   Copie `build\HAL7032-UQM.swf` para `Data\Programs\HAL7032.swf` e para a pasta staged do HAL7032 usada pelo mod manager.
+3. Gere o plugin:
 
    ```bash
    python scripts/build_uqm_esp.py --out build/UQM.esp
    ```
 
    Saída esperada: 114 quests, 92 alvos NPC, 22 alvos de local, 12 gates de facção.
-3. Copie `UQM.esp` para `Data\`, os três `.pex` para `Data\Scripts\` e `MCM\Config\UQM\config.json` para `Data\MCM\Config\UQM\`.
-4. Ative `*UQM.esp` no `Plugins.txt` (depois de `DLCCoast.esm` e `DLCNukaWorld.esm`).
-5. Carregue um save (de preferência um save sem a versão anterior do UQM) e teste:
+4. Copie `UQM.esp` para `Data\`, os três `.pex` para `Data\Scripts\` e `MCM\Config\UQM\config.json` para `Data\MCM\Config\UQM\`.
+5. Ative `*UQM.esp` no `Plugins.txt` (depois de `DLCCoast.esm` e `DLCNukaWorld.esm`).
+6. Carregue um save (de preferência um save sem a versão anterior do UQM) e teste:
    - [ ] A fita silenciosa Unstarted Quest Markers aparece no inventário do Pip-Boy.
    - [ ] Abrir a fita mostra o menu HAL7032 sem reproduzir áudio narrativo.
+   - [ ] Cima/baixo move a faixa branca entre as opções; Enter executa a opção destacada.
    - [ ] `Mostrar o proximo ponto` revela um `Ponto de Interesse`.
    - [ ] `Mostrar ate cinco pontos` preenche as vagas disponiveis, ate 5 ativos; sem novos pontos, a fita informa que nao ha missoes elegiveis.
    - [ ] `Ocultar todos os pontos` remove os marcadores do mapa.

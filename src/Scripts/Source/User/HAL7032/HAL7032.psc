@@ -23,6 +23,9 @@ EndFunction
 Function CursorMove(Int row, Int column)
 EndFunction
 
+Function SetMenuSelectionRange(Int startRow, Int optionCount, Int selectedIndex)
+EndFunction
+
 Function PrintLine(String lineText = "")
 EndFunction
 

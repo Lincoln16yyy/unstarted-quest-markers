@@ -36,9 +36,14 @@ Function ShowMenu()
         int optionStartRow = DrawMenu(selectedIndex)
         bool previousLocalEcho = LocalEcho
         bool previousCursorEnabled = CursorEnabled
-        LocalEcho = true
-        CursorEnabled = true
+        SetMenuSelectionRange(optionStartRow, 6, selectedIndex)
+        LocalEcho = false
+        CursorEnabled = false
         ReadCodeResult inputKey = ReadCode()
+        int cursorIndex = CursorPositionRow - optionStartRow
+        if !menuShuttingDown
+            SetMenuSelectionRange(0, 0, 0)
+        endif
         LocalEcho = previousLocalEcho
         CursorEnabled = previousCursorEnabled
         if menuShuttingDown
@@ -50,7 +55,6 @@ Function ShowMenu()
             return
         endif
 
-        int cursorIndex = CursorPositionRow - optionStartRow
         if cursorIndex >= 0 && cursorIndex <= 5
             selectedIndex = cursorIndex
             if inputKey.KeyCode == 13
@@ -86,6 +90,7 @@ EndFunction
 
 
 Int Function DrawMenu(Int selectedIndex)
+    SetMenuSelectionRange(0, 0, 0)
     ClearHome()
     PrintLine("UNSTARTED QUEST MARKERS")
     PrintLine("")
@@ -97,7 +102,7 @@ Int Function DrawMenu(Int selectedIndex)
     PrintLine("  Ocultar todos os pontos")
     PrintLine("  Fechar")
     PrintLine("")
-    PrintLine("Use cima/baixo para mover o cursor.")
+    PrintLine("Use cima/baixo para mover a faixa.")
     PrintLine("Enter seleciona; Tab fecha a fita.")
     CursorMove(optionStartRow + selectedIndex, 1)
     return optionStartRow
