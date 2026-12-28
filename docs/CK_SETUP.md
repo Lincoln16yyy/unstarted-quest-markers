@@ -14,7 +14,15 @@ Gera em `build\Scripts`:
 - `UQM_PlayerAliasScript.pex` (alias do jogador);
 - `UQM_HolotapeScript.pex` (menu HAL7032 da fita).
 
-## 2. Gerar o plugin
+## 2. Gerar o SWF e o plugin
+
+Gere uma cópia do HAL7032 exclusiva para esta fita. A fonte embutida no original HAL7032 cobre apenas o glifo `M`; o patch troca a fonte desta cópia para Consolas e deixa o SWF compartilhado intacto.
+
+```powershell
+python scripts\patch_hal7032_font.py --input "C:\caminho\para\HAL7032.swf" --output build\UQM_HAL7032.swf
+```
+
+Em seguida, gere o plugin:
 
 ```bash
 python scripts/build_uqm_esp.py --out build/UQM.esp
@@ -23,7 +31,7 @@ python scripts/build_uqm_esp.py --out build/UQM.esp
 O `UQM.esp` contém:
 
 - `QUST 03000810 UQM_QuestController`: quest Misc, Start Game Enabled, com 114 objetivos neutros com o nome localizado do local de início (índices 0..113), 114 aliases de alvo opcionais e reutilizáveis (IDs 1..114) e o alias do jogador (ID 0). Isso permite iniciar mesmo com alvos ausentes e reutilizar referências repetidas. O VMAD do script guarda `TargetQuests`, `CoordsX/Y/Z`, `QuestWorldspaces`, `FactionGate` e as três facções.
-- `NOTE 03000811 UQM_Holotape`: fita de programa (`DNAM=2`, `PNAM=HAL7032.swf`) com menu Pip-Boy; não tem subregistro `SNAM` de áudio.
+- `NOTE 03000811 UQM_Holotape`: fita de programa (`DNAM=2`, `PNAM=UQM_HAL7032.swf`) com menu Pip-Boy; não tem subregistro `SNAM` de áudio.
 - `MCM\Config\UQM\config.json`: ações alternativas para revelar o próximo ponto, revelar até cinco, atualizar, diagnosticar e ocultar marcadores.
 
 Masters: `Fallout4.esm`, `DLCCoast.esm`, `DLCNukaWorld.esm`.
@@ -31,10 +39,11 @@ Masters: `Fallout4.esm`, `DLCCoast.esm`, `DLCNukaWorld.esm`.
 ## 3. Instalar
 
 1. Copie `build\UQM.esp` para `<Fallout 4>\Data\UQM.esp`.
-2. Copie os três `.pex` de `build\Scripts` para `<Fallout 4>\Data\Scripts\`.
-3. Copie `MCM\Config\UQM\config.json` para `<Fallout 4>\Data\MCM\Config\UQM\config.json`.
-4. Em `Plugins.txt`, deixe `*UQM.esp` depois de `DLCCoast.esm` e `DLCNukaWorld.esm`.
-5. Instale HAL7032; o menu da fita depende do framework e funciona no Pip-Boy.
+2. Copie `build\UQM_HAL7032.swf` para `<Fallout 4>\Data\Programs\UQM_HAL7032.swf`.
+3. Copie os três `.pex` de `build\Scripts` para `<Fallout 4>\Data\Scripts\`.
+4. Copie `MCM\Config\UQM\config.json` para `<Fallout 4>\Data\MCM\Config\UQM\config.json`.
+5. Em `Plugins.txt`, deixe `*UQM.esp` depois de `DLCCoast.esm` e `DLCNukaWorld.esm`.
+6. Instale HAL7032; o menu da fita depende do framework e funciona no Pip-Boy.
 
 ## 4. Ajustar alvos ou gates
 

@@ -45,6 +45,7 @@ QUEST_EDID = "UQM_QuestController"
 SCRIPT_NAME = "UQM_QuestTrackerScript"
 ALIAS_SCRIPT_NAME = "UQM_PlayerAliasScript"
 HOLOTAPE_SCRIPT_NAME = "UQM_HolotapeScript"
+HOLOTAPE_PROGRAM = "UQM_HAL7032.swf"
 PLAYER_ALIAS_ID = 0
 PLAYER_ALIAS_NAME = "UQM_Player"
 PLAYER_ALIAS_FLAGS = 0x290  # Allow Dead (0x10) + Allow Disabled (0x80) + Allow Reserved (0x200)
@@ -308,7 +309,7 @@ def build_holotape() -> bytes:
         sub(b"ZNAM", struct.pack("<I", 0x000BBFA9)),
         sub(b"DNAM", b"\x02"),
         sub(b"DATA", b"\x00" * 8),
-        sub(b"PNAM", zstr("HAL7032.swf")),
+        sub(b"PNAM", zstr(HOLOTAPE_PROGRAM)),
     ]
     return record_subs(b"NOTE", HOLOTAPE_FID, 0, subs)
 
