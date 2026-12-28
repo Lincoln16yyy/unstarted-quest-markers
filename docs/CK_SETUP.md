@@ -10,6 +10,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build_release.ps1
 
 O script valida os dois arquivos de dados, gera o plugin, compila os scripts com o Papyrus Compiler do Creation Kit e cria `dist\UQM-1.0.0.zip`. Se uma validação, compilação ou verificação de arquivos falhar, ele encerra com erro e não substitui o ZIP anterior. A compilação sempre ocorre em uma pasta de trabalho nova; nenhum `.pex` antigo é reaproveitado.
 
+Depois de compilar, `scripts\sanitize_pex.py` limpa o cabeçalho de cada `.pex`: o caminho do código-fonte fica só com o nome do arquivo `.psc`, e o usuário do Windows, o nome do computador e a pasta temporária são removidos. Antes de mover o ZIP para `dist`, o script verifica que esses dados não aparecem no pacote final.
+
 O ZIP contém exatamente estes arquivos, sem arquivos de terceiros ou do jogo:
 
 - `UQM.esp`

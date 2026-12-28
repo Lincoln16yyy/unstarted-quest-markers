@@ -1,6 +1,6 @@
 # Unstarted Quest Markers 1.0.0 — notas de versão
 
-Publicado em 28 de dezembro de 2026.
+Publicado em 28 de dezembro de 2026. O arquivo `UQM-1.0.0.zip` da release foi substituído em 28/12/2026 pela build com os cabeçalhos `.pex` sanitizados.
 
 ## Destaques
 
@@ -28,11 +28,13 @@ O pacote já contém o plugin, os scripts Papyrus compilados, a configuração d
 
 - `UQM.esp` agora é marcado como ESPFE/ESL (`TES4` flag `0x200`); os FormIDs locais `0x810`–`0x812` estão na faixa permitida para plugins leves.
 - O registro `TERM 03000812 UQM_TerminalMain` grava `ISIZ` com valor 5 antes do primeiro `ITXT` e não contém o subregistro `OBND` nos bytes do plugin.
+- Os cabeçalhos dos scripts `.pex` são sanitizados no build: o caminho do código-fonte fica apenas com o nome do arquivo `.psc`, e o usuário do Windows, o nome do computador e a pasta temporária não são gravados no pacote.
 - O pacote `UQM-1.0.0.zip` contém exatamente sete arquivos: `UQM.esp`, `Scripts/UQM_QuestTrackerScript.pex`, `Scripts/UQM_PlayerAliasScript.pex`, `Scripts/UQM_HolotapeTerminalScript.pex`, `MCM/Config/UQM/config.json`, `LICENSE` e `LICENSE-DATA`.
 
 ## Verificação
 
-- A build 1.0.0 com a flag ESPFE/ESL e o `ISIZ` foi testada em jogo no runtime 1.11.240; o checklist confirmado está em `docs/TEST_CHECKLIST.md`.
+- A build final com PEX sanitizado passou nas validações automatizadas de dados, estrutura do plugin, conteúdo do ZIP e ausência de dados do PC nos `.pex`.
+- Os testes em jogo da build 1.0.0 com ESPFE/ESL e `ISIZ` ainda não foram confirmados nesta versão; todos os itens de `docs/TEST_CHECKLIST.md` estão desmarcados e devem ser confirmados individualmente após o reteste.
 
 ## Licenças
 

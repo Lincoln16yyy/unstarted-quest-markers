@@ -18,6 +18,7 @@ $python = Get-Command python -ErrorAction Stop
 $compilerScript = Join-Path $PSScriptRoot "compile_papyrus.ps1"
 $buildScript = Join-Path $PSScriptRoot "build_uqm_esp.py"
 $validator = Join-Path $PSScriptRoot "validate_quests.py"
+$pexHelper = Join-Path $PSScriptRoot "sanitize_pex.py"
 $expectedPex = @(
     "UQM_QuestTrackerScript.pex",
     "UQM_PlayerAliasScript.pex",
@@ -27,6 +28,7 @@ $requiredSources = @(
     $compilerScript,
     $buildScript,
     $validator,
+    $pexHelper,
     (Join-Path $repo "data\quests_data.json"),
     (Join-Path $repo "data\quests_data_dlc.json"),
     (Join-Path $repo "MCM\Config\UQM\config.json"),
@@ -83,6 +85,11 @@ try {
         if (-not (Test-Path -LiteralPath $compiledPex -PathType Leaf) -or (Get-Item -LiteralPath $compiledPex).Length -eq 0) {
             throw "Fresh Papyrus output is missing or empty: $compiledPex"
         }
+    }
+
+    & $python.Source $pexHelper sanitize $compiledDir
+    if ($LASTEXITCODE -ne 0) {
+        throw "PEX header sanitization failed (exit $LASTEXITCODE)."
     }
 
     $packageScripts = Join-Path $packageRoot "Scripts"
@@ -143,6 +150,18 @@ try {
         }
     } finally {
         $archive.Dispose()
+    }
+
+    $privacyTokens = @(
+        $env:USERNAME,
+        $env:COMPUTERNAME,
+        $env:TEMP,
+        $env:USERPROFILE,
+        "uqm-build-"
+    ) | Where-Object { $_ -and $_.Trim().Length -ge 3 } | Select-Object -Unique
+    & $python.Source $pexHelper verify-zip $temporaryZip @privacyTokens
+    if ($LASTEXITCODE -ne 0) {
+        throw "Final ZIP privacy verification failed (exit $LASTEXITCODE)."
     }
 
     Move-Item -LiteralPath $temporaryZip -Destination $zipPath -Force

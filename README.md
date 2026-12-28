@@ -1,5 +1,7 @@
 # Unstarted Quest Markers
 
+**Download:** [UQM-1.0.0.zip](https://github.com/Lincoln16yyy/unstarted-quest-markers/releases/download/v1.0.0/UQM-1.0.0.zip) · [página da release 1.0.0](https://github.com/Lincoln16yyy/unstarted-quest-markers/releases/tag/v1.0.0)
+
 **Versão 1.0.0** · Mod para Fallout 4 Next-Gen que mostra objetivos neutros para uma seleção curada de missões ainda não iniciadas. Os pontos não revelam o nome nem os detalhes das missões.
 
 ## O que faz
@@ -18,7 +20,7 @@ O arquivo `UQM.esp` é ESPFE/ESL; os FormIDs locais `0x810`–`0x812` estão na 
 
 ## Instalação
 
-Baixe `UQM-1.0.0.zip` e instale-o como mod pelo Vortex ou MO2. O ZIP já contém o plugin, scripts Papyrus compilados, configuração do MCM e licenças; não é necessário instalar Python ou Creation Kit. Ative `UQM.esp` e os dois DLCs no gerenciador de mods.
+Baixe [`UQM-1.0.0.zip`](https://github.com/Lincoln16yyy/unstarted-quest-markers/releases/download/v1.0.0/UQM-1.0.0.zip) e instale-o como mod pelo Vortex ou MO2. O ZIP já contém o plugin, scripts Papyrus compilados, configuração do MCM e licenças; não é necessário instalar Python ou Creation Kit. Ative `UQM.esp` e os dois DLCs no gerenciador de mods.
 
 ## Uso
 
