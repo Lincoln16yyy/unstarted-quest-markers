@@ -16,7 +16,7 @@ Gera em `build\Scripts`:
 
 ## 2. Gerar o SWF e o plugin
 
-Gere uma cópia do HAL7032 exclusiva para esta fita. A fonte embutida no original HAL7032 cobre apenas o glifo `M`; o patch troca a fonte desta cópia para Consolas e deixa o SWF compartilhado intacto.
+Gere uma cópia do HAL7032 exclusiva para esta fita. A fonte embutida no original HAL7032 cobre apenas o glifo `M`; o patch usa Consolas e ativa o cursor nativo e a seleção por mouse nesta cópia, sem alterar o SWF compartilhado.
 
 ```powershell
 python scripts\patch_hal7032_font.py --input "C:\caminho\para\HAL7032.swf" --output build\UQM_HAL7032.swf

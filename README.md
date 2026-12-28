@@ -10,7 +10,7 @@ Quando a missão real começa ou termina, o ponto neutro some sozinho e o marcad
 - O plugin `UQM.esp` tem **uma quest Misc controladora** (`UQM_QuestController`), que roda desde o início, com 114 objetivos neutros. Cada objetivo aponta para um alias preenchido com o **NPC/objeto que inicia a quest** (90 NPCs por *Unique Actor* e 24 locais por referência específica) e mostra o nome localizado do local de início.
 - Não existem mais MapMarkers no plugin. Por isso não aparece a mensagem "Local descoberto" e o marcador é o diamante flutuante de objetivo de quest.
 - Se o alvo estiver dentro de um interior, o jogo pode mostrar o ícone na entrada até o jogador entrar; depois o marcador passa para o alvo (comportamento nativo de objetivos).
-- Uma fita silenciosa **Unstarted Quest Markers** é adicionada ao inventário e abre um menu no Pip-Boy. O SWF dedicado da fita usa Consolas porque a fonte embutida no HAL7032 original contém apenas o glifo `M`; o `HAL7032.swf` compartilhado não é alterado. O prefixo `>` indica a opção ativa; use cima/baixo e Enter para navegar e selecionar, ou pressione `1` a `6` para escolher diretamente. Pressione Tab para sair. O menu permite revelar um ponto, preencher até cinco, atualizar, diagnosticar a disponibilidade e ocultar todos. As ações de busca avisam quando estão verificando as quests; aguarde a notificação de conclusão.
+- Uma fita silenciosa **Unstarted Quest Markers** é adicionada ao inventário e abre um menu no Pip-Boy. O SWF dedicado da fita usa Consolas porque a fonte embutida no HAL7032 original contém apenas o glifo `M`; o `HAL7032.swf` compartilhado não é alterado. A seleção usa o cursor nativo do terminal: passe o mouse ou use qualquer seta para movê-lo; clique ou Enter seleciona. As teclas `1` a `6` são atalhos. Pressione Tab para sair. O menu permite revelar um ponto, preencher até cinco, atualizar, diagnosticar a disponibilidade e ocultar todos. As ações de busca avisam quando estão verificando as quests; aguarde a notificação de conclusão.
 - O texto do objetivo mostra `Inicio: <nome do local>` para orientar o jogador sem revelar o nome da missão. Se não houver um alvo elegível no worldspace atual, a busca pode selecionar um em outra região; a notificação avisa e o texto do objetivo informa onde fica.
 - As buscas verificam até 114 quests. Aguarde a notificação de resultado antes de selecionar outra ação; o script reutiliza o resultado da verificação ao preencher até cinco pontos para evitar varreduras repetidas.
 - O MCM continua oferecendo as mesmas ações como alternativa.
@@ -105,7 +105,7 @@ unstarted-quest-markers/
 6. Carregue um save (de preferência um save sem a versão anterior do UQM) e teste:
    - [ ] A fita silenciosa Unstarted Quest Markers aparece no inventário do Pip-Boy.
    - [ ] Abrir a fita mostra o menu HAL7032 sem reproduzir áudio narrativo.
-   - [ ] O menu mostra texto legível; o prefixo `>` acompanha a opção ativa, cima/baixo e Enter navegam e selecionam, e as teclas `1` a `6` escolhem diretamente.
+   - [ ] O menu mostra texto legível; o cursor do terminal responde ao mouse e às quatro setas, clique e Enter selecionam, e as teclas `1` a `6` são atalhos.
    - [ ] Outras fitas HAL7032 mantêm o SWF compartilhado original.
    - [ ] `Mostrar o proximo ponto` revela um objetivo com o nome localizado do local de início.
    - [ ] `Mostrar ate cinco pontos` preenche as vagas disponiveis, ate 5 ativos; sem novos pontos, a fita informa que nao ha missoes elegiveis.

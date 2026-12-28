@@ -48,12 +48,12 @@ Function ShowMenu()
             endif
 
             bool selectionConfirmed = false
-            if inputKey.KeyCode == 38
+            if inputKey.KeyCode == 38 || inputKey.KeyCode == 37
                 cursorIndex -= 1
                 if cursorIndex < 0
                     cursorIndex = 5
                 endif
-            elseif inputKey.KeyCode == 40
+            elseif inputKey.KeyCode == 40 || inputKey.KeyCode == 39
                 cursorIndex += 1
                 if cursorIndex > 5
                     cursorIndex = 0
@@ -103,27 +103,18 @@ Function DrawMenu(Int selectedIndex)
     PrintLine("UNSTARTED QUEST MARKERS")
     PrintLine("")
     int optionStartRow = 3
-    PrintMenuOption(selectedIndex, 0, "1. Mostrar o proximo ponto")
-    PrintMenuOption(selectedIndex, 1, "2. Mostrar ate cinco pontos")
-    PrintMenuOption(selectedIndex, 2, "3. Atualizar pontos ativos")
-    PrintMenuOption(selectedIndex, 3, "4. Diagnosticar disponibilidade")
-    PrintMenuOption(selectedIndex, 4, "5. Ocultar todos os pontos")
-    PrintMenuOption(selectedIndex, 5, "6. Fechar")
+    PrintLine("1. Mostrar o proximo ponto")
+    PrintLine("2. Mostrar ate cinco pontos")
+    PrintLine("3. Atualizar pontos ativos")
+    PrintLine("4. Diagnosticar disponibilidade")
+    PrintLine("5. Ocultar todos os pontos")
+    PrintLine("6. Fechar")
     PrintLine("")
-    PrintLine("Use cima/baixo e Enter para selecionar.")
-    PrintLine("Teclas 1-6 selecionam diretamente.")
+    PrintLine("Mouse ou qualquer seta move o cursor.")
+    PrintLine("Clique ou Enter seleciona; 1-6 sao atalhos.")
     PrintLine("Tab fecha a fita.")
     PrintLine("O objetivo indica a regiao de inicio.")
     PrintLine("Em interiores, pode marcar a entrada.")
     PrintLine("A busca confere 114 missoes; aguarde o aviso.")
     CursorMove(optionStartRow + selectedIndex, 1)
-EndFunction
-
-
-Function PrintMenuOption(Int selectedIndex, Int optionIndex, String label)
-    if selectedIndex == optionIndex
-        PrintLine("> " + label)
-    else
-        PrintLine("  " + label)
-    endif
 EndFunction
