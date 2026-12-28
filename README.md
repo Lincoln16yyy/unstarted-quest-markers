@@ -10,7 +10,7 @@ Quando a missão real começa ou termina, o ponto neutro some sozinho e o marcad
 - O plugin `UQM.esp` tem **uma quest Misc controladora** (`UQM_QuestController`), que roda desde o início, com 114 objetivos neutros. Cada objetivo aponta para um alias preenchido com o **NPC/objeto que inicia a quest** (90 NPCs por *Unique Actor* e 24 locais por referência específica) e mostra o nome localizado do local de início.
 - Não existem mais MapMarkers no plugin. Por isso não aparece a mensagem "Local descoberto" e o marcador é o diamante flutuante de objetivo de quest.
 - Se o alvo estiver dentro de um interior, o jogo pode mostrar o ícone na entrada até o jogador entrar; depois o marcador passa para o alvo (comportamento nativo de objetivos).
-- Uma fita silenciosa **Unstarted Quest Markers** é adicionada ao inventário e abre um menu interativo no Pip-Boy via HAL7032. Passe o mouse ou use cima/baixo para destacar uma opção; clique ou pressione Enter para escolher. As teclas `1` a `6` também selecionam uma opção; use-as se uma versão do HAL não retornar o destaque ao pressionar Enter. Pressione Tab para sair. O menu permite revelar um ponto, preencher até cinco, atualizar, diagnosticar a disponibilidade e ocultar todos. As ações de busca avisam quando estão verificando as quests; aguarde a notificação de conclusão.
+- Uma fita silenciosa **Unstarted Quest Markers** é adicionada ao inventário e abre um menu no Pip-Boy usando o HAL7032 original, sem modificar seu SWF. Use cima/baixo e Enter para navegar e selecionar, ou pressione `1` a `6` para escolher diretamente. Pressione Tab para sair. O menu permite revelar um ponto, preencher até cinco, atualizar, diagnosticar a disponibilidade e ocultar todos. As ações de busca avisam quando estão verificando as quests; aguarde a notificação de conclusão.
 - O texto do objetivo mostra `Inicio: <nome do local>` para orientar o jogador sem revelar o nome da missão. Se não houver um alvo elegível no worldspace atual, a busca pode selecionar um em outra região; a notificação avisa e o texto do objetivo informa onde fica.
 - As buscas verificam até 114 quests. Aguarde a notificação de resultado antes de selecionar outra ação; o script reutiliza o resultado da verificação ao preencher até cinco pontos para evitar varreduras repetidas.
 - O MCM continua oferecendo as mesmas ações como alternativa.
@@ -46,10 +46,9 @@ Excluído estritamente:
 | Fallout 4 | Next-Gen, runtime **1.11.240** |
 | Far Harbor e Nuka-World | **Obrigatórios**; o `UQM.esp` usa ambos como masters |
 | Creation Kit para Fallout 4 | Para compilar Papyrus |
-| HAL7032 (Papyrus Terminal) | Necessário para o menu interativo no Pip-Boy; aplicar o patch UQM para mostrar a faixa de seleção, isolada ao menu UQM |
+| HAL7032 (Papyrus Terminal) | Necessário para o menu interativo no Pip-Boy; mantenha o `HAL7032.swf` original, sem recompilá-lo |
 | Mod Configuration Menu (MCM) | Opcional; oferece os mesmos controles |
 | Python 3.10+ | Para gerar o `UQM.esp` e validar os dados |
-| JPEXS FFDec CLI | Necessário apenas para aplicar o patch visual ao HAL7032 |
 
 ## Estrutura do repositório
 
@@ -66,7 +65,6 @@ unstarted-quest-markers/
 ├─ scripts/
 │  ├─ build_uqm_esp.py              # gera UQM.esp (quest controladora)
 │  ├─ compile_papyrus.ps1           # compila os .psc com o PapyrusCompiler do CK
-│  ├─ patch_hal7032.py              # cria uma cópia do HAL com seleção destacada
 │  ├─ validate_quests.py            # validador do arquivo de dados
 │  └─ xedit/                        # dump e conferência de QUST/FO4Edit
 ├─ src/Scripts/Source/User/
@@ -87,27 +85,20 @@ unstarted-quest-markers/
    ```
 
    Saída: `build\Scripts\UQM_QuestTrackerScript.pex`, `UQM_PlayerAliasScript.pex` e `UQM_HolotapeScript.pex`.
-2. Gere uma cópia modificada do HAL7032 a partir do arquivo do mod. Preserve o original como backup:
-
-   ```powershell
-   python scripts\patch_hal7032.py --input "C:\caminho\para\HAL7032.swf" --output build\HAL7032-UQM.swf
-   ```
-
-   Copie `build\HAL7032-UQM.swf` para `Data\Programs\HAL7032.swf` e para a pasta staged do HAL7032 usada pelo mod manager.
-3. Gere o plugin:
+2. Gere o plugin:
 
    ```bash
    python scripts/build_uqm_esp.py --out build/UQM.esp
    ```
 
    Saída esperada: 114 quests, 90 alvos NPC, 24 alvos de referência/local, 12 gates de facção.
-4. Com o Fallout 4 fechado, faça backup da instalação anterior e instale `build\UQM.esp` em `Data\`, os três `.pex` em `Data\Scripts\` e `MCM\Config\UQM\config.json` em `Data\MCM\Config\UQM\`. Se usar Vortex, atualize a pasta do mod e faça o Deploy; não instale os arquivos `.psc` de shim em `Data\Scripts\Source`.
-5. Ative `*UQM.esp` no `Plugins.txt` (depois de `DLCCoast.esm` e `DLCNukaWorld.esm`).
-6. Carregue um save (de preferência um save sem a versão anterior do UQM) e teste:
+3. Com o Fallout 4 fechado, faça backup da instalação anterior e instale `build\UQM.esp` em `Data\`, os três `.pex` em `Data\Scripts\` e `MCM\Config\UQM\config.json` em `Data\MCM\Config\UQM\`. Mantenha o `HAL7032.swf` original; se usar Vortex, atualize a pasta do mod e faça o Deploy. Não instale os arquivos `.psc` de shim em `Data\Scripts\Source`.
+4. Ative `*UQM.esp` no `Plugins.txt` (depois de `DLCCoast.esm` e `DLCNukaWorld.esm`).
+5. Carregue um save (de preferência um save sem a versão anterior do UQM) e teste:
    - [ ] A fita silenciosa Unstarted Quest Markers aparece no inventário do Pip-Boy.
    - [ ] Abrir a fita mostra o menu HAL7032 sem reproduzir áudio narrativo.
-   - [ ] O mouse ou cima/baixo move a faixa branca; clique ou Enter executa a opção destacada.
-   - [ ] Outras fitas HAL7032 mantêm o comportamento original; a seleção visual do patch só ativa na tela `UNSTARTED QUEST MARKERS`.
+   - [ ] O menu mostra texto legível; cima/baixo e Enter navegam e selecionam, e as teclas `1` a `6` escolhem diretamente.
+   - [ ] Outras fitas HAL7032 mantêm o comportamento original.
    - [ ] `Mostrar o proximo ponto` revela um objetivo com o nome localizado do local de início.
    - [ ] `Mostrar ate cinco pontos` preenche as vagas disponiveis, ate 5 ativos; sem novos pontos, a fita informa que nao ha missoes elegiveis.
    - [ ] As opções de busca mostram uma notificação enquanto verificam as quests e outra com o resultado; aguardar o resultado evita repetir a busca.

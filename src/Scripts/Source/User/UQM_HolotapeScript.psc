@@ -61,10 +61,8 @@ Function ShowMenu()
             elseif inputKey.KeyCode == 13
                 if inputKey.CharCode >= 49 && inputKey.CharCode <= 54
                     cursorIndex = inputKey.CharCode - 49
-                    selectionConfirmed = true
-                else
-                    Debug.Notification("UQM: HAL nao informou a opcao. Use as teclas 1-6.")
                 endif
+                selectionConfirmed = true
             elseif inputKey.KeyCode >= 49 && inputKey.KeyCode <= 54
                 cursorIndex = inputKey.KeyCode - 49
                 selectionConfirmed = true
@@ -112,8 +110,8 @@ Function DrawMenu(Int selectedIndex)
     PrintLine("5. Ocultar todos os pontos")
     PrintLine("6. Fechar")
     PrintLine("")
-    PrintLine("Use cima/baixo para mover a faixa.")
-    PrintLine("Enter ou teclas 1-6 selecionam.")
+    PrintLine("Use cima/baixo e Enter para selecionar.")
+    PrintLine("Teclas 1-6 selecionam diretamente.")
     PrintLine("Tab fecha a fita.")
     PrintLine("O objetivo indica a regiao de inicio.")
     PrintLine("Em interiores, pode marcar a entrada.")
