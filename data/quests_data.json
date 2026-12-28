@@ -5,7 +5,7 @@
     "runtime": "1.11.240",
     "f4se": "0.7.9"
   },
-  "description": "Lote inicial de quests finitas do jogo base para o controller de Unstarted Quest Markers. Cada entrada aponta para exatamente um Map Marker neutro que sera ligado/desligado conforme o estado da quest. NAO incluir quests radiant/repetiveis: is_radiant deve ser sempre false.",
+  "description": "Lista curada de quests finitas do jogo base, combinada com quests dos DLCs na unica quest controladora do Unstarted Quest Markers. Cada entrada define um alvo NPC ou referencia e coordenadas aproximadas do local de inicio. NAO incluir quests radiant/repetiveis: is_radiant deve ser sempre false.",
   "source": "Nomes, FormIDs e EditorIDs conferidos contra https://fallout.wiki/wiki/Fallout_4_Quests (CC BY-SA 4.0). approx_coords: posicao (x, y, z) do Map Marker vanilla correspondente ao local de inicio, extraida do jogo com FO4Edit (fallback quando o CK/xEdit ainda nao definiu o marcador).",
   "quests": [
     {

@@ -5,7 +5,7 @@
     "runtime": "1.11.240",
     "f4se": "0.7.9"
   },
-  "description": "Quests finitas de side quest dos DLCs (Far Harbor e Nuka-World) para o controller UQM_QuestControllerDLC. FormIDs sao locais ao plugin de origem (6 digitos hex; o Creation Kit/xEdit prefixa o indice de load). Automatron nao tem side quests finitas (so main quests e radiant/Rogue Robot), por isso nao aparece aqui. is_radiant deve ser sempre false.",
+  "description": "Lista curada de quests finitas de Far Harbor e Nuka-World, combinada com o jogo base na quest controladora UQM_QuestController. FormIDs sao locais ao plugin de origem (6 digitos hex; o Creation Kit/xEdit prefixa o indice de load). Automatron nao tem side quests finitas (so main quests e radiant/Rogue Robot), por isso nao aparece aqui. is_radiant deve ser sempre false.",
   "source": "Nomes, FormIDs e EditorIDs conferidos contra https://fallout.wiki/wiki/Fallout_4_Quests (CC BY-SA 4.0). approx_coords: posicao (x, y, z) do Map Marker vanilla correspondente ao local de inicio, extraida do jogo com FO4Edit (fallback quando o CK/xEdit ainda nao definiu o marcador).",
   "quests": [
     {

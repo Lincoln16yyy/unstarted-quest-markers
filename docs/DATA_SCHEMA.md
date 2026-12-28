@@ -1,9 +1,9 @@
 # Esquema dos dados — `quests_data.json` / `quests_data.csv`
 
-Cada arquivo de dados é a fonte da verdade para **uma** quest controladora (limite de 128 elementos por array no Papyrus):
+Os dois arquivos são combinados pelo gerador em **uma** quest controladora (`UQM_QuestController`). Juntos, podem conter até 127 quests, respeitando o limite do Papyrus:
 
-- `data/quests_data.json` → `UQM_QuestController` (jogo base, `Fallout4.esm`).
-- `data/quests_data_dlc.json` → `UQM_QuestControllerDLC` (Far Harbor `DLCCoast.esm`, Nuka-World `DLCNukaWorld.esm`).
+- `data/quests_data.json` → quests do jogo base (`Fallout4.esm`).
+- `data/quests_data_dlc.json` → quests de Far Harbor (`DLCCoast.esm`) e Nuka-World (`DLCNukaWorld.esm`).
 
 O CSV é aceito pelo validador para exportações intermediárias do FO4Edit/xEdit.
 
@@ -34,7 +34,7 @@ O CSV é aceito pelo validador para exportações intermediárias do FO4Edit/xEd
 | `name` | string | não | Nome da quest (uso interno de desenvolvimento; nunca aparece no jogo). |
 | `start_location` | string | não | Local de início, em texto, para orientar o posicionamento do marcador. |
 | `start_cell` | string ou null | não | EditorID da célula/local onde o marcador fica. Preencher via CK/xEdit. |
-| `approx_coords` | objeto ou null | não | Coordenadas aproximadas do mundo (`x`, `y`, `z`, `worldspace`, `worldspace_form_id`) usadas para escolher a quest mais perto do jogador. `vanilla_marker_name` fornece o nome localizado do local exibido no texto do objetivo, sem revelar o nome da quest. |
+| `approx_coords` | objeto ou null | não | Coordenadas aproximadas do mundo (`x`, `y`, `z`, `worldspace`, `worldspace_form_id`) usadas para escolher a quest mais perto do jogador. `vanilla_marker_form_id` e `vanilla_marker_name` identificam a referência vanilla do local e o nome localizado exibido no objetivo, sem revelar o nome da quest. |
 | `target` | objeto | sim (v2) | Alvo do objetivo: `{"type": "npc"|"ref", "form_id": "00002EFC", "plugin": "Fallout4.esm", "name": "Vadim Bobrov"}`. `npc` vira alias *Unique Actor* (`ALUA`); `ref` vira *Specific Reference* (`ALFR`). `form_id` usa o índice de masters do `UQM.esp` (00=jogo base, 01=`DLCCoast.esm`, 02=`DLCNukaWorld.esm`). |
 | `gate` | string ou null | não | Filtro de facção: `null`, `bos`, `railroad` ou `institute`. Quests com gate só aparecem se o jogador for membro da facção (rank >= 0). |
 | `enabled_by_default` | boolean | não | `true` por padrão. `false` deixa a entrada fora da lista inicial (o validador não exige que o script use esse campo). |
@@ -51,7 +51,7 @@ O CSV é aceito pelo validador para exportações intermediárias do FO4Edit/xEd
 2. A quest precisa ser iniciável de forma independente; caminhos alternativos de falha (ex.: `Burning Cover`) ficam fora.
 3. Não use hubs de diálogo (`Dialogue*` sem objetivo real), quests de ponteiro (`*QuestPointers`, ex.: `Acadian Ideals`, `What Atom Requires`) nem quests que compartilham FormID com outros usos.
 4. Confirme sempre o par FormID + EditorID no FO4Edit: a wiki às vezes lista FormIDs de objetos relacionados em vez do registro `QUST`. Foi o caso de `Message in a Bottle` (6 notas de garrafa na wiki; a quest real é `DNMessageInABottleQuest`, FormID `001DA041`). Use `scripts/xedit/DumpQuests.pas` + `scripts/xedit/verify_against_dump.py` para reconferir.
-5. Cada entrada recebe um objetivo neutro ligado ao seu alias de alvo. O alvo pode ser um NPC/referência colocada ou um Map Marker vanilla quando a quest começa por evento ou local; não são criados Map Markers novos pelo mod.
+5. Cada entrada recebe um objetivo neutro ligado ao alias indicado por `target`: um NPC (`ALUA`) ou uma referência específica (`ALFR`), frequentemente um Map Marker vanilla quando a quest começa por evento ou local. `approx_coords` orienta a busca pelo alvo mais próximo e fornece o nome do local; o mod não cria registros MapMarker.
 6. `name` e `start_location` existem só no repositório. O objetivo permanece neutro e mostra `Inicio: <vanilla_marker_name>` para orientar o jogador sem revelar o nome da quest.
 
 ## CSV
@@ -85,6 +85,6 @@ DN015,000284BC,Fallout4.esm,side,secondary,Cambridge Polymer Labs,Cambridge Poly
 
 - `quests_data.json`: 87 entradas, todas `Fallout4.esm`, todas `is_radiant: false`.
 - `quests_data_dlc.json`: 27 entradas (23 `DLCCoast.esm`, 4 `DLCNukaWorld.esm`), todas `is_radiant: false`. Automatron não tem side quests finitas e ficou fora.
-- `start_cell` e `approx_coords` ainda `null` em todas as entradas.
+- `start_cell` ainda é `null` em todas as entradas; `approx_coords` está preenchido nas 114 entradas e descreve o local de início.
 - FormIDs e EditorIDs vieram do Fallout Wiki (CC BY-SA 4.0) e de gamerguides.com.
 - **Conferido com FO4Edit 4.1.5f em 26/12/2026:** 87/87 e 27/27 entradas conferem com o dump de `QUST` (`scripts/xedit/DumpQuests.pas` + `scripts/xedit/verify_against_dump.py`). O dump foi feito com o load order ativo do usuário, que inclui o Unofficial Fallout 4 Patch; os dados continuam apontando para os plugins de origem.

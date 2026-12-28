@@ -37,6 +37,7 @@ SELF_INDEX = len(MASTERS)  # 0x03 no UQM.esp
 
 QUST_FID = 0x03000810
 HOLOTAPE_FID = 0x03000811
+TERMINAL_FID = 0x03000812
 
 PLAYER_REF = 0x00000014  # PlayerRef (Fallout4.esm)
 
@@ -44,8 +45,14 @@ QUEST_FULL = "Ponto de Interesse"
 QUEST_EDID = "UQM_QuestController"
 SCRIPT_NAME = "UQM_QuestTrackerScript"
 ALIAS_SCRIPT_NAME = "UQM_PlayerAliasScript"
-HOLOTAPE_SCRIPT_NAME = "UQM_HolotapeScript"
-HOLOTAPE_PROGRAM = "UQM_HAL7032.swf"
+TERMINAL_SCRIPT_NAME = "UQM_HolotapeTerminalScript"
+TERMINAL_OPTIONS = (
+    "Mostrar o proximo ponto",
+    "Mostrar ate cinco pontos",
+    "Atualizar pontos ativos",
+    "Diagnosticar disponibilidade",
+    "Ocultar todos os pontos",
+)
 PLAYER_ALIAS_ID = 0
 PLAYER_ALIAS_NAME = "UQM_Player"
 PLAYER_ALIAS_FLAGS = 0x290  # Allow Dead (0x10) + Allow Disabled (0x80) + Allow Reserved (0x200)
@@ -210,9 +217,37 @@ def build_qust_vmad(quest_fid: int, scripts: list[tuple], alias_scripts: list[tu
     return bytes(out)
 
 
-def build_note_vmad() -> bytes:
+def build_terminal_vmad() -> bytes:
     props = [("Tracker", PTYPE_OBJECT, QUST_FID)]
-    return struct.pack("<hhH", 6, 2, 1) + encode_script(HOLOTAPE_SCRIPT_NAME, props)
+    out = bytearray(struct.pack("<hhH", 6, 2, 0))
+    out.append(3)
+    out += encode_script(TERMINAL_SCRIPT_NAME, props)
+    out += struct.pack("<H", len(TERMINAL_OPTIONS))
+    for fragment_id in range(1, len(TERMINAL_OPTIONS) + 1):
+        out += struct.pack("<HhB", fragment_id, 0, 1)
+        out += _ls(TERMINAL_SCRIPT_NAME)
+        out += _ls(f"Fragment_Terminal_{fragment_id:02d}")
+    return bytes(out)
+
+
+def build_terminal() -> bytes:
+    subs = [
+        sub(b"EDID", zstr("UQM_TerminalMain")),
+        sub(b"VMAD", build_terminal_vmad()),
+        sub(b"FULL", zstr("Unstarted Quest Markers")),
+        sub(b"PNAM", bytes.fromhex("CC4C3300")),
+        sub(b"FNAM", b"\x00\x00"),
+        sub(b"SNAM", bytes(20) + b"\xFF" * 4),
+    ]
+    for fragment_id, label in enumerate(TERMINAL_OPTIONS, start=1):
+        subs.extend(
+            [
+                sub(b"ITXT", zstr(label)),
+                sub(b"ANAM", b"\x06"),
+                sub(b"ITID", struct.pack("<H", fragment_id)),
+            ]
+        )
+    return record_subs(b"TERM", TERMINAL_FID, 0, subs)
 
 
 # ---------------------------------------------------------------------------
@@ -293,7 +328,6 @@ def build_qust(quest_fids: list[int], target_aliases: list[tuple[str, int]],
 def build_holotape() -> bytes:
     subs = [
         sub(b"EDID", zstr("UQM_Holotape")),
-        sub(b"VMAD", build_note_vmad()),
         sub(b"OBND", struct.pack("<hhhhhh", -3, -3, 0, 3, 3, 1)),
         sub(b"PTRN", struct.pack("<I", 0x000995A5)),
         sub(b"FULL", zstr("Unstarted Quest Markers")),
@@ -307,9 +341,9 @@ def build_holotape() -> bytes:
         ),
         sub(b"YNAM", struct.pack("<I", 0x000BBFA8)),
         sub(b"ZNAM", struct.pack("<I", 0x000BBFA9)),
-        sub(b"DNAM", b"\x02"),
+        sub(b"DNAM", b"\x03"),
         sub(b"DATA", b"\x00" * 8),
-        sub(b"PNAM", zstr(HOLOTAPE_PROGRAM)),
+        sub(b"SNAM", struct.pack("<I", TERMINAL_FID)),
     ]
     return record_subs(b"NOTE", HOLOTAPE_FID, 0, subs)
 
@@ -393,11 +427,12 @@ def build(repo: Path, out_path: Path) -> dict:
         quest_fids, target_aliases, objective_labels, xs, ys, zs, ws_fids, gates
     ))
     note_group = group(0, b"NOTE", build_holotape())
-    body = note_group + qust_group
+    terminal_group = group(0, b"TERM", build_terminal())
+    body = note_group + qust_group + terminal_group
 
     # --- Cabecalho TES4 ------------------------------------------------------
-    num_records = 2
-    next_object_id = 0x00000812
+    num_records = 3
+    next_object_id = 0x00000813
     hedrs = [
         sub(b"HEDR", struct.pack("<fII", 1.0, num_records, next_object_id)),
         sub(b"CNAM", zstr("UQM")),

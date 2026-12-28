@@ -9,7 +9,7 @@ Scriptname UQM_QuestTrackerScript extends Quest
 ; o NPC/objeto que inicia a quest. O jogo mostra o marcador flutuante de
 ; objetivo (inclusive na porta quando o alvo esta dentro de um interior).
 ;
-; O menu HAL7032 e o MCM chamam as funcoes de controle dos marcadores.
+; O menu do terminal nativo e o MCM chamam as funcoes de controle dos marcadores.
 ;   - revela o ponto elegivel mais proximo ou preenche ate cinco vagas;
 ;   - remove pontos de quests com progresso ou concluidas;
 ;   - quests bloqueadas por faccao (gate) ou com o NPC iniciador morto nao
