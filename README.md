@@ -1,131 +1,60 @@
 # Unstarted Quest Markers
 
-Mod para **Fallout 4 Next-Gen (runtime 1.11.240)** que coloca marcadores de objetivo neutros (**"Ponto de Interesse"**) para missões ainda não iniciadas. O marcador não revela nome, tipo nem detalhes da missão (**zero spoiler**).
+**Versão 1.0.0** · Mod para Fallout 4 Next-Gen que mostra objetivos neutros para uma seleção curada de missões ainda não iniciadas. Os pontos não revelam o nome nem os detalhes das missões.
 
-Quando a missão real começa ou termina, o ponto neutro some sozinho e o marcador nativo do jogo assume.
+## O que faz
 
-## Como funciona
+O mod adiciona a fita **Unstarted Quest Markers** ao Pip-Boy. Com ela, você pode revelar pontos de início de missões ainda não iniciadas (até cinco ativos), atualizar os pontos existentes, diagnosticar por que nenhum alvo está disponível ou ocultar todos os pontos. O objetivo aparece como **Ponto de Interesse** e some quando a missão real começa ou termina.
 
-- O motor do Fallout 4 não lista quests não iniciadas em tempo de execução. Por isso o mod usa uma **lista curada** (`data/quests_data.json` e `data/quests_data_dlc.json`) com as quests finitas que podem receber um ponto.
-- O plugin `UQM.esp` tem **uma quest Misc controladora** (`UQM_QuestController`), que roda desde o início, com 114 objetivos neutros. Cada objetivo aponta para um alias preenchido com o **NPC/objeto que inicia a quest** (90 NPCs por *Unique Actor* e 24 locais por referência específica) e mostra o nome localizado do local de início.
-- O plugin não cria registros MapMarker. Os objetivos apontam para NPCs ou referências vanilla, então não aparece a mensagem "Local descoberto" e o marcador é o diamante flutuante de objetivo de quest.
-- Se o alvo estiver dentro de um interior, o jogo pode mostrar o ícone na entrada até o jogador entrar; depois o marcador passa para o alvo (comportamento nativo de objetivos).
-- Uma fita silenciosa **Unstarted Quest Markers** abre o menu nativo de terminal do Pip-Boy, usando o mesmo mecanismo de holotape do True Storms: o registro da fita aponta para um registro `TERM`. O jogo desenha o cursor e a faixa de seleção e trata mouse, setas, Enter e voltar; não há SWF customizado nem dependência do HAL7032. O menu permite revelar um ponto, preencher até cinco, atualizar, diagnosticar a disponibilidade e ocultar todos. As ações de busca avisam quando estão verificando as quests; aguarde a notificação de conclusão.
-- O texto do objetivo mostra `Inicio: <nome do local>` para orientar o jogador sem revelar o nome da missão. Se não houver um alvo elegível no worldspace atual, a busca pode selecionar um em outra região; a notificação avisa e o texto do objetivo informa onde fica.
-- As buscas verificam até 114 quests. Aguarde a notificação de resultado antes de selecionar outra ação; o script reutiliza o resultado da verificação ao preencher até cinco pontos para evitar varreduras repetidas.
-- O MCM continua oferecendo as mesmas ações como alternativa.
-- Quando a quest real começa ou termina, o ponto some e libera uma vaga. Use a fita no Pip-Boy ou o MCM para revelar outros pontos.
-- A cada atualização (início, carregamento de save e timer de 20 s), o script verifica:
-  - a quest não tem estágio de progresso nem está concluída (quests inicializadas em segundo plano no estágio 0 ainda podem ser elegíveis);
-  - o alias do alvo foi preenchido;
-  - o NPC iniciador está vivo (quando o alvo é um Ator);
-  - a facção é compatível: quests da Irmandade exigem ser membro da Irmandade; da Ferrovia, membro da Ferrovia; do Instituto, membro do Instituto.
-
-## Escopo das missões
-
-Incluído:
-
-- Side Quests (secundárias, de facção, de companheiro).
-- Miscellaneous Quests únicas.
-- Missões curtas, desde que tenham fim.
-- Quests escondidas/não marcadas que sejam quests de verdade (ex.: `Quality Assurance`, `A Pillar of the Community`).
-
-Excluído estritamente:
-
-- Quests radiant/infinitas/repetíveis: Minutemen radiant (`MinRadiant*`, `MinRecruit*` radiant), `Quartermastery`, `Cleansing the Commonwealth`, `Feeding the Troops`, `Leading by Example`, `Learning Curve`, `Randolph Safehouse`, `To the Mattresses`, `Jackpot`, `A Clean Equation`, `High Ground`, `InstR01` a `InstR04`, `RETreasureHuntSC*`, `Rogue Robot`, `DLC04_RQ_*`, `DLC04Raid*` e equivalentes dos DLCs.
-- Quests de ponteiro dos DLCs (`Acadian Ideals`, `What Atom Requires`).
-- Main quests do jogo base e dos DLCs.
-- Hubs de diálogo `Dialogue*` sem objetivo próprio e caminhos alternativos de falha (`Burning Cover`).
-
-> **Importante:** `is_radiant` deve ser sempre `false` na build final. O validador transforma qualquer `true` em erro.
+O texto dentro do mod está em português.
 
 ## Requisitos
 
-| Requisito | Versão / observação |
-| --- | --- |
-| Fallout 4 | Next-Gen, runtime **1.11.240** |
-| Far Harbor e Nuka-World | **Obrigatórios**; o `UQM.esp` usa ambos como masters |
-| Creation Kit para Fallout 4 | Para compilar Papyrus |
-| Mod Configuration Menu (MCM) | Opcional; oferece os mesmos controles |
-| Python 3.10+ | Para gerar o `UQM.esp` e validar os dados |
+- Fallout 4 runtime **1.11.240**.
+- DLCs **Far Harbor** e **Nuka-World** ativos.
+- Mod Configuration Menu (MCM) é opcional.
 
-## Estrutura do repositório
+O arquivo `UQM.esp` é ESPFE/ESL; os FormIDs locais `0x810`–`0x812` estão na faixa de plugin leve.
 
-```
-unstarted-quest-markers/
-├─ data/
-│  ├─ quests_data.json              # jogo base (87 quests)
-│  └─ quests_data_dlc.json          # Far Harbor + Nuka-World (27 quests)
-├─ docs/
-│  ├─ CK_SETUP.md                   # gerar/instalar o plugin e os scripts
-│  └─ DATA_SCHEMA.md                # campos do JSON e fluxo de expansão
-├─ LICENSE                          # código e documentação: MIT
-├─ LICENSE-DATA                     # datasets de quests: CC BY-SA 4.0
-├─ scripts/
-│  ├─ build_uqm_esp.py              # gera UQM.esp (quest controladora)
-│  ├─ compile_papyrus.ps1           # compila os .psc com o PapyrusCompiler do CK
-│  ├─ validate_quests.py            # validador do arquivo de dados
-│  └─ xedit/                        # dump e conferência de QUST/FO4Edit
-├─ src/Scripts/Source/User/
-│  ├─ UQM_QuestTrackerScript.psc    # quest controladora (objetivos, limite, filtros)
-│  ├─ UQM_HolotapeTerminalScript.psc # ações dos itens do terminal nativo
-│  └─ UQM_PlayerAliasScript.psc     # alias do jogador (OnPlayerLoadGame)
-├─ MCM/Config/UQM/config.json       # ações do menu MCM
-└─ README.md
-```
+## Instalação
 
-## Compilar e testar
+Baixe `UQM-1.0.0.zip` e instale-o como mod pelo Vortex ou MO2. O ZIP já contém o plugin, scripts Papyrus compilados, configuração do MCM e licenças; não é necessário instalar Python ou Creation Kit. Ative `UQM.esp` e os dois DLCs no gerenciador de mods.
 
-1. Compile os scripts com o compilador do Creation Kit:
+## Uso
 
-   ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\compile_papyrus.ps1
-   ```
+Abra a fita **Unstarted Quest Markers** no Pip-Boy. Use mouse ou setas para escolher uma opção, clique ou Enter para ativá-la e o comando nativo de voltar para fechar.
 
-   Saída: `build\Scripts\UQM_QuestTrackerScript.pex`, `UQM_PlayerAliasScript.pex` e `UQM_HolotapeTerminalScript.pex`.
-2. Gere o plugin:
+- **Mostrar o próximo ponto**: revela uma missão elegível.
+- **Mostrar até cinco pontos**: preenche as vagas disponíveis, até o limite de cinco.
+- **Atualizar pontos ativos**: reavalia os pontos atuais.
+- **Diagnosticar disponibilidade**: informa por que não há alvos elegíveis.
+- **Ocultar todos os pontos**: remove os objetivos do mapa.
 
-   ```bash
-   python scripts/build_uqm_esp.py --out build/UQM.esp
-   ```
+As buscas mostram avisos enquanto processam e quando terminam; aguarde o resultado antes de iniciar outra ação. O MCM opcional oferece os mesmos controles.
 
-   Saída esperada: 114 quests, 90 alvos NPC, 24 alvos de referência/local, 12 gates de facção.
-3. Com o Fallout 4 fechado, faça backup da instalação anterior e instale `build\UQM.esp` em `Data\`, os três `.pex` em `Data\Scripts\` e `MCM\Config\UQM\config.json` em `Data\MCM\Config\UQM\`. Se usar Vortex, atualize a pasta do mod e faça o Deploy.
-4. Ative `*UQM.esp` no `Plugins.txt` (depois de `DLCCoast.esm` e `DLCNukaWorld.esm`).
-5. Carregue um save (de preferência um save sem a versão anterior do UQM) e teste:
-   - [ ] A fita silenciosa Unstarted Quest Markers aparece no inventário do Pip-Boy.
-   - [ ] Abrir a fita mostra imediatamente o menu nativo do terminal, sem áudio narrativo.
-   - [x] A faixa de seleção acompanha o mouse e as setas; clique e Enter ativam a opção, e o comando nativo de voltar fecha a fita.
-   - [ ] `Mostrar o proximo ponto` revela um objetivo com o nome localizado do local de início.
-   - [ ] `Mostrar ate cinco pontos` preenche as vagas disponiveis, ate 5 ativos; sem novos pontos, a fita informa que nao ha missoes elegiveis.
-   - [ ] As opções de busca mostram uma notificação enquanto verificam as quests e outra com o resultado; aguardar o resultado evita repetir a busca.
-   - [ ] `Ocultar todos os pontos` remove os marcadores do mapa.
-   - [ ] O texto do objetivo informa o local de início; o marcador aponta para o NPC/objeto, referência de local ou entrada de interior correspondente.
-   - [ ] Não aparece mensagem de "local descoberto".
-   - [ ] Ao iniciar a quest real, o `Ponto de Interesse` some e fica só o marcador nativo.
-   - [ ] Quests de facção incompatível (Irmandade/Ferrovia/Instituto) e NPC iniciador morto não aparecem.
-   - [ ] Depois de salvar e carregar o save, os pontos revelados continuam corretos.
-   - [ ] Com `VerboseLog = true`, o `Papyrus.0.log` mostra linhas `[UQM]` sem erros.
+## Atualização
 
-## Dados das quests
+Feche o jogo, atualize o mesmo mod no Vortex/MO2 e confirme que há apenas uma cópia ativa de `UQM.esp`. Faça backup dos saves antes de atualizar.
 
-- `data/quests_data.json`: 87 quests de `Fallout4.esm`.
-- `data/quests_data_dlc.json`: 27 quests (23 de `DLCCoast.esm` e 4 de `DLCNukaWorld.esm`).
-- Cada entrada tem `target` (`type`: `npc` ou `ref`, `form_id` no espaço de índices do `UQM.esp`, `plugin`, `name`) e `gate` (`null`, `bos`, `railroad` ou `institute`).
-- FormIDs e nomes dos iniciadores foram levantados nas páginas de cada quest do [Fallout Wiki](https://fallout.wiki) (CC BY-SA 4.0) e conferidos contra os registros `NPC_`/`QUST` do jogo.
-- Onde a quest começa por evento, local ou item sem NPC iniciador, `target` aponta para uma referência vanilla do local (frequentemente o Map Marker). `approx_coords` guarda as coordenadas e o nome desse local; o plugin não cria registros MapMarker.
+## Desinstalação
 
-## Validar os dados
+Desative e remova o mod pelo Vortex/MO2. Para evitar dados de quest restantes no save, carregue um save criado antes da instalação do mod.
 
-```bash
-python scripts/validate_quests.py data/quests_data.json
-python scripts/validate_quests.py data/quests_data_dlc.json
-```
+## Limitações conhecidas
 
-Veja `docs/DATA_SCHEMA.md` para todos os campos e para o fluxo de expansão.
+- A lista é curada e contém 114 missões finitas; não inclui missões radiant, repetíveis, principais ou certas quests de ponteiro.
+- O alvo pode ser um NPC ou uma referência vanilla. Em interiores, o jogo pode mostrar o marcador na entrada até você entrar.
+- As coordenadas e o nome do local são aproximados; o mod não garante que todo alvo esteja exatamente no ponto onde a missão começa.
+- Far Harbor e Nuka-World são obrigatórios porque são masters do plugin.
 
-## Créditos e licença
+## Reportar erros
 
-- O código original e a documentação, exceto `data/`, estão sob a licença [MIT](LICENSE).
-- Os arquivos em `data/` estão sob [CC BY-SA 4.0](LICENSE-DATA). Atribuição: contribuidores da [Fallout Wiki](https://fallout.wiki/wiki/Fallout_4_Quests) e artigos de quests vinculados; os dados foram selecionados e adaptados com referências-alvo e coordenadas.
-- Fallout 4 é marca da Bethesda Softworks. Este projeto não é afiliado à Bethesda.
+Abra uma issue em [Lincoln16yyy/unstarted-quest-markers](https://github.com/Lincoln16yyy/unstarted-quest-markers/issues) e inclua o runtime do jogo, o load order, os passos para reproduzir e, se disponível, o arquivo `Papyrus.0.log` de `Documentos\My Games\Fallout4\Logs\Script\`. Remova informações pessoais antes de anexar logs.
+
+## Licenças
+
+O código e a documentação estão sob MIT (`LICENSE`). A MIT **não cobre `data/`**; os dados são licenciados separadamente sob CC BY-SA 4.0 (`LICENSE-DATA`), com atribuição aos autores e artigos da Fallout Wiki indicados nesse arquivo.
+
+## Para contribuidores
+
+Instruções de compilação e geração do pacote estão em [`docs/CK_SETUP.md`](docs/CK_SETUP.md). O esquema e a curadoria dos dados estão em [`docs/DATA_SCHEMA.md`](docs/DATA_SCHEMA.md). O checklist de testes e as notas da versão estão em [`docs/TEST_CHECKLIST.md`](docs/TEST_CHECKLIST.md) e [`docs/RELEASE_NOTES_1.0.0.md`](docs/RELEASE_NOTES_1.0.0.md).

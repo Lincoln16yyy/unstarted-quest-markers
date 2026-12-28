@@ -38,6 +38,7 @@ SELF_INDEX = len(MASTERS)  # 0x03 no UQM.esp
 QUST_FID = 0x03000810
 HOLOTAPE_FID = 0x03000811
 TERMINAL_FID = 0x03000812
+TES4_FLAG_ESL = 0x00000200
 
 PLAYER_REF = 0x00000014  # PlayerRef (Fallout4.esm)
 
@@ -238,6 +239,7 @@ def build_terminal() -> bytes:
         sub(b"PNAM", bytes.fromhex("CC4C3300")),
         sub(b"FNAM", b"\x00\x00"),
         sub(b"SNAM", bytes(20) + b"\xFF" * 4),
+        sub(b"ISIZ", struct.pack("<I", len(TERMINAL_OPTIONS))),
     ]
     for fragment_id, label in enumerate(TERMINAL_OPTIONS, start=1):
         subs.extend(
@@ -440,7 +442,7 @@ def build(repo: Path, out_path: Path) -> dict:
     for name in MASTERS:
         hedrs.append(sub(b"MAST", zstr(name)))
         hedrs.append(sub(b"DATA", b"\x00" * 8))
-    header = record_subs(b"TES4", 0, 0, hedrs)
+    header = record_subs(b"TES4", 0, TES4_FLAG_ESL, hedrs)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_bytes(header + body)

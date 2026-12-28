@@ -1,15 +1,17 @@
-name: Validar dados das quests
+name: Validar dados e gerar plugin
 
 on:
   push:
     paths:
       - "data/**"
       - "scripts/validate_quests.py"
+      - "scripts/build_uqm_esp.py"
       - ".github/workflows/validate-data.yml"
   pull_request:
     paths:
       - "data/**"
       - "scripts/validate_quests.py"
+      - "scripts/build_uqm_esp.py"
 
 jobs:
   validar:
@@ -23,3 +25,5 @@ jobs:
         run: python scripts/validate_quests.py data/quests_data.json
       - name: Validar data/quests_data_dlc.json (Far Harbor e Nuka-World)
         run: python scripts/validate_quests.py data/quests_data_dlc.json
+      - name: Gerar plugin UQM.esp
+        run: python scripts/build_uqm_esp.py --out build/UQM.esp
