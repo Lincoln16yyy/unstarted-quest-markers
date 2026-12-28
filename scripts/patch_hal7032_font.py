@@ -17,7 +17,6 @@ FONT_PATCHED = 'private const cfgConsoleFontName:String = "Consolas";'
 PATCH_SENTINEL = "BeginUQMMenuSelection"
 
 PATCH_VARIABLES = """      // UQM native terminal selection
-      private const UQM_MENU_TITLE:String = "UNSTARTED QUEST MARKERS";
       private const UQM_MENU_FIRST_ROW:int = 3;
       private const UQM_MENU_OPTION_COUNT:int = 6;
       private var iMenuOptionStartRow:int = -1;
@@ -28,43 +27,8 @@ PATCH_VARIABLES = """      // UQM native terminal selection
       private var bUQMSavedMousePointerEnabled:Boolean = false;
 """
 
-PATCH_HELPERS = """      private function IsUQMMenuScreen() : Boolean
+PATCH_HELPERS = """      private function BeginUQMMenuSelection() : void
       {
-         if(this.aScreenMemory == null || this.aScreenMemory.length < this.UQM_MENU_TITLE.length)
-         {
-            return false;
-         }
-         var _loc1_:int = 0;
-         while(_loc1_ < this.UQM_MENU_TITLE.length)
-         {
-            var _loc2_:TextField = this.aScreenMemory[_loc1_] as TextField;
-            if(_loc2_ == null)
-            {
-               return false;
-            }
-            var _loc3_:String = this.UQM_MENU_TITLE.charAt(_loc1_);
-            if(_loc3_ == " ")
-            {
-               if(_loc2_.text != "" && _loc2_.text != " ")
-               {
-                  return false;
-               }
-            }
-            else if(_loc2_.text != _loc3_)
-            {
-               return false;
-            }
-            _loc1_++;
-         }
-         return true;
-      }
-
-      private function BeginUQMMenuSelection() : void
-      {
-         if(!this.IsUQMMenuScreen())
-         {
-            return;
-         }
          if(!this.bUQMMenuStateSaved)
          {
             this.bUQMSavedCursorEnabled = this.CursorEnabled;
