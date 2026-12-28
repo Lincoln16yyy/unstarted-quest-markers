@@ -72,20 +72,50 @@ PATCH_HELPERS = """      private function BeginUQMMenuSelection() : void
 
       private function GetUQMMenuRowFromMouse() : int
       {
-         if(this.cfgTerminalLines < 1 || this.cfgTerminalResolutionX <= 0 || this.cfgTerminalResolutionY <= 0)
+         if(this.aScreenMemory == null || this.cfgTerminalColumns < 1 || this.iMenuOptionCount < 1)
          {
             return -1;
          }
-         if(this.mouseX < this.cfgDisplayLeftMargin || this.mouseX >= this.cfgDisplayLeftMargin + this.cfgTerminalResolutionX)
+         var _loc1_:int = this.GetCharIndexFromLineAndColumn(this.iMenuOptionStartRow,1);
+         var _loc2_:int = this.GetCharIndexFromLineAndColumn(this.iMenuOptionStartRow + this.iMenuOptionCount - 1,this.cfgTerminalColumns);
+         var _loc3_:TextField = this.aScreenMemory[_loc1_] as TextField;
+         var _loc4_:TextField = this.aScreenMemory[_loc2_] as TextField;
+         if(_loc3_ == null || _loc4_ == null || this.mouseX < _loc3_.x || this.mouseX >= _loc4_.x + _loc4_.width)
          {
             return -1;
          }
-         var _loc1_:int = int(Math.floor((this.mouseY - this.cfgDisplayTopMargin) / (this.cfgTerminalResolutionY / this.cfgTerminalLines))) + 1;
-         if(_loc1_ < this.iMenuOptionStartRow || _loc1_ >= this.iMenuOptionStartRow + this.iMenuOptionCount)
+         var _loc5_:int = this.iMenuOptionStartRow;
+         while(_loc5_ < this.iMenuOptionStartRow + this.iMenuOptionCount)
          {
-            return -1;
+            var _loc6_:TextField = this.aScreenMemory[this.GetCharIndexFromLineAndColumn(_loc5_,1)] as TextField;
+            if(_loc6_ == null)
+            {
+               return -1;
+            }
+            var _loc7_:Number = _loc6_.y + _loc6_.height;
+            if(_loc5_ + 1 < this.iMenuOptionStartRow + this.iMenuOptionCount)
+            {
+               var _loc8_:TextField = this.aScreenMemory[this.GetCharIndexFromLineAndColumn(_loc5_ + 1,1)] as TextField;
+               if(_loc8_ != null)
+               {
+                  _loc7_ = _loc8_.y;
+               }
+            }
+            else if(_loc5_ > this.iMenuOptionStartRow)
+            {
+               var _loc9_:TextField = this.aScreenMemory[this.GetCharIndexFromLineAndColumn(_loc5_ - 1,1)] as TextField;
+               if(_loc9_ != null)
+               {
+                  _loc7_ = _loc6_.y + (_loc6_.y - _loc9_.y);
+               }
+            }
+            if(this.mouseY >= _loc6_.y && this.mouseY < _loc7_)
+            {
+               return _loc5_;
+            }
+            _loc5_++;
          }
-         return _loc1_;
+         return -1;
       }
 
       private function SelectUQMMenuRow(param1:int) : void
@@ -127,7 +157,7 @@ PATCH_HELPERS = """      private function BeginUQMMenuSelection() : void
             return;
          }
          var _loc1_:int = 49 + this.iMenuOptionIndex;
-         this.sReadAsyncBuffer = Keyboard.ENTER + ":" + _loc1_ + ":" + String.fromCharCode(_loc1_);
+         this.sReadAsyncBuffer = _loc1_ + ":" + _loc1_ + ":" + String.fromCharCode(_loc1_);
          this.ClearUQMMenuSelection();
          this.iReadAsyncMode = this.READASYNCMODE_NONE;
          this.iReadStartIndex = -1;
@@ -377,9 +407,12 @@ def main() -> int:
             "this.BeginUQMMenuSelection();",
             "this.addEventListener(MouseEvent.MOUSE_MOVE,this.procUQMMouseMove);",
             "this.addEventListener(MouseEvent.CLICK,this.procUQMMouseClick);",
+            "this.mouseX < _loc3_.x",
+            "this.mouseY >= _loc6_.y",
             "this.MoveUQMMenuSelection(-1);",
             "param1.keyCode == Keyboard.LEFT",
             "param1.keyCode == Keyboard.RIGHT",
+            'this.sReadAsyncBuffer = _loc1_ + ":" + _loc1_ + ":" + String.fromCharCode(_loc1_);',
             "CompleteUQMMenuSelection",
         )
         if FONT_ORIGINAL in patched_source or any(marker not in patched_source for marker in required_markers):

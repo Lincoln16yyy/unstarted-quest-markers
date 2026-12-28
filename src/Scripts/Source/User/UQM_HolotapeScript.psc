@@ -31,8 +31,8 @@ Function ShowMenu()
         return
     endif
 
+    int selectedIndex = 0
     while !menuShuttingDown
-        int selectedIndex = 0
         bool confirmed = false
         while !confirmed && !menuShuttingDown
             DrawMenu(selectedIndex)
