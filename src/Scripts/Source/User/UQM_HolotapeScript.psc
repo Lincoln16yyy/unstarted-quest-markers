@@ -103,12 +103,12 @@ Function DrawMenu(Int selectedIndex)
     PrintLine("UNSTARTED QUEST MARKERS")
     PrintLine("")
     int optionStartRow = 3
-    PrintLine("1. Mostrar o proximo ponto")
-    PrintLine("2. Mostrar ate cinco pontos")
-    PrintLine("3. Atualizar pontos ativos")
-    PrintLine("4. Diagnosticar disponibilidade")
-    PrintLine("5. Ocultar todos os pontos")
-    PrintLine("6. Fechar")
+    PrintMenuOption(selectedIndex, 0, "1. Mostrar o proximo ponto")
+    PrintMenuOption(selectedIndex, 1, "2. Mostrar ate cinco pontos")
+    PrintMenuOption(selectedIndex, 2, "3. Atualizar pontos ativos")
+    PrintMenuOption(selectedIndex, 3, "4. Diagnosticar disponibilidade")
+    PrintMenuOption(selectedIndex, 4, "5. Ocultar todos os pontos")
+    PrintMenuOption(selectedIndex, 5, "6. Fechar")
     PrintLine("")
     PrintLine("Use cima/baixo e Enter para selecionar.")
     PrintLine("Teclas 1-6 selecionam diretamente.")
@@ -117,4 +117,13 @@ Function DrawMenu(Int selectedIndex)
     PrintLine("Em interiores, pode marcar a entrada.")
     PrintLine("A busca confere 114 missoes; aguarde o aviso.")
     CursorMove(optionStartRow + selectedIndex, 1)
+EndFunction
+
+
+Function PrintMenuOption(Int selectedIndex, Int optionIndex, String label)
+    if selectedIndex == optionIndex
+        PrintLine("> " + label)
+    else
+        PrintLine("  " + label)
+    endif
 EndFunction
