@@ -700,12 +700,12 @@
       "enabled_by_default": true,
       "notes": "Dada por Lancer Captain Kells.",
       "target": {
-        "type": "npc",
-        "form_id": "000642B2",
+        "type": "ref",
+        "form_id": "0001CC15",
         "plugin": "Fallout4.esm",
         "name": "Lancer Captain Kells",
-        "edid": "BoSLancerCaptainKells",
-        "source": "wiki"
+        "edid": "BoSKellsRef",
+        "source": "placed ref"
       },
       "gate": null
     },

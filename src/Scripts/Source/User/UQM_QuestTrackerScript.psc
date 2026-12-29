@@ -56,7 +56,7 @@ int Property TIMER_ID = 1 Auto Const
 ; Mude DataRevision no script e no plugin sempre que os alvos (aliases) mudarem
 ; de lugar. Saves antigos guardam os alvos da versao anterior do plugin; a
 ; quest e reiniciada uma vez para o jogo preencher os aliases de novo.
-int Property DataRevision = 3 Auto Const
+int Property DataRevision = 4 Auto Const
 GlobalVariable Property DataRevisionGlobal Auto Const
 
 ; --- Estado (persistido no save) --------------------------------------------

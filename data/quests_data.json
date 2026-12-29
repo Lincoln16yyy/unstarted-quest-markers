@@ -1112,12 +1112,12 @@
       "enabled_by_default": true,
       "notes": "",
       "target": {
-        "type": "npc",
-        "form_id": "000642B2",
+        "type": "ref",
+        "form_id": "0001CC15",
         "plugin": "Fallout4.esm",
         "name": "Lancer Captain Kells",
-        "edid": "BoSLancerCaptainKells",
-        "source": "wiki"
+        "edid": "BoSKellsRef",
+        "source": "placed ref"
       },
       "gate": "bos"
     },
@@ -1144,12 +1144,12 @@
       "enabled_by_default": true,
       "notes": "",
       "target": {
-        "type": "npc",
-        "form_id": "000642B2",
+        "type": "ref",
+        "form_id": "0001CC15",
         "plugin": "Fallout4.esm",
         "name": "Lancer Captain Kells",
-        "edid": "BoSLancerCaptainKells",
-        "source": "wiki"
+        "edid": "BoSKellsRef",
+        "source": "placed ref"
       },
       "gate": "bos"
     },
@@ -1176,12 +1176,12 @@
       "enabled_by_default": true,
       "notes": "Alvo Lancer Captain Kells, na Prydwen; a missao tambem pode ser iniciada por Paladin Danse em Cambridge.",
       "target": {
-        "type": "npc",
-        "form_id": "000642B2",
+        "type": "ref",
+        "form_id": "0001CC15",
         "plugin": "Fallout4.esm",
         "name": "Lancer Captain Kells",
-        "edid": "BoSLancerCaptainKells",
-        "source": "wiki"
+        "edid": "BoSKellsRef",
+        "source": "placed ref"
       },
       "gate": "bos"
     },
