@@ -2,7 +2,7 @@
 """Gera o plugin UQM.esp do mod Unstarted Quest Markers.
 
 O plugin gerado contem:
-  * QUST 03000810 UQM_QuestController: quest Misc que roda desde o inicio, com
+  * QUST 03000820 UQM_QuestController: quest Misc que roda desde o inicio, com
     101 objetivos (QOBJ) neutros (75 base + 26 DLC), com o nome localizado do
     local de inicio. Cada objetivo aponta (QSTA) para um alias proprio,
     preenchido com o NPC/objeto que inicia a quest (Unique Actor/ALUA ou
@@ -36,7 +36,7 @@ from pathlib import Path
 MASTERS = ["Fallout4.esm", "DLCCoast.esm", "DLCNukaWorld.esm"]
 SELF_INDEX = len(MASTERS)  # 0x03 no UQM.esp
 
-QUST_FID = 0x03000810
+QUST_FID = 0x03000820
 HOLOTAPE_FID = 0x03000811
 TERMINAL_FID = 0x03000812
 DATAREV_FID = 0x03000813
@@ -451,7 +451,7 @@ def build(repo: Path, out_path: Path) -> dict:
 
     # --- Cabecalho TES4 ------------------------------------------------------
     num_records = 4
-    next_object_id = 0x00000813
+    next_object_id = 0x00000821
     hedrs = [
         sub(b"HEDR", struct.pack("<fII", 1.0, num_records, next_object_id)),
         sub(b"CNAM", zstr("UQM")),
