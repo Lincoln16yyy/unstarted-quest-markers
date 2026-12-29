@@ -1985,37 +1985,6 @@
       "gate": null
     },
     {
-      "editor_id": "DNMessageInABottleQuest",
-      "form_id": "001DA041",
-      "plugin": "Fallout4.esm",
-      "type": "misc",
-      "category": "miscellaneous",
-      "name": "Message in a Bottle",
-      "start_location": "One of six bottle message notes (Crater House, The Castle, Wreck of the FMS Northern Star, Boston Airport, Mahkra Fishpacking, Nahant Oceanological Society)",
-      "start_cell": null,
-      "approx_coords": {
-        "x": 60962.55,
-        "y": -84373.24,
-        "z": 742.81,
-        "worldspace": "Commonwealth",
-        "worldspace_form_id": "0000003C",
-        "vanilla_marker_form_id": "0002BC1A",
-        "vanilla_marker_plugin": "Fallout4.esm",
-        "vanilla_marker_name": "Restos do FMS Northern Star"
-      },
-      "is_radiant": false,
-      "enabled_by_default": true,
-      "notes": "Quest unica confirmada no Fallout4.esm via FO4Edit (001DA041). Os FormIDs 001DA03B, 001DA045, 001DA050, 001DA058, 001DA060 e 001DA063 citados na wiki sao as notas de garrafa, nao registros QUST. Um marcador global cobre a quest; para cobrir varios locais, crie marcadores extras no CK apontando para esta mesma quest.",
-      "target": {
-        "type": "ref",
-        "form_id": "0002BC1A",
-        "plugin": "Fallout4.esm",
-        "name": "Restos do FMS Northern Star",
-        "source": "location"
-      },
-      "gate": null
-    },
-    {
       "editor_id": "FFDiamondCity08",
       "form_id": "000502AC",
       "plugin": "Fallout4.esm",

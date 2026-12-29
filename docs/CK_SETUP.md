@@ -50,7 +50,7 @@ python scripts/build_uqm_esp.py --out build/UQM.esp
 
 O `UQM.esp` contém:
 
-- `QUST 03000820 UQM_QuestController`: quest Misc, Start Game Enabled, com 114 objetivos neutros com o nome localizado do local de início (índices 0..113), 114 aliases de alvo opcionais e reutilizáveis (IDs 1..114) e o alias do jogador (ID 0). Isso permite iniciar mesmo com alvos ausentes e reutilizar referências repetidas. O VMAD do script guarda `TargetQuests`, `TargetRefs` (alvo de cada quest; tipo `Form`, pois pode ser referência ou ator base), `CoordsX/Y/Z`, `QuestWorldspaces`, `FactionGate`, as três facções, `DataRevision` e o global `DataRevisionGlobal` (`GLOB 03000813 UQM_DataRevision`, valor inicial `0`).
+- `QUST 03000820 UQM_QuestController`: quest Misc, Start Game Enabled, com 113 objetivos neutros com o nome localizado do local de início (índices 0..112), 113 aliases de alvo opcionais e reutilizáveis (IDs 1..113) e o alias do jogador (ID 0). Isso permite iniciar mesmo com alvos ausentes e reutilizar referências repetidas. O VMAD do script guarda `TargetQuests`, `TargetRefs` (alvo de cada quest; tipo `Form`, pois pode ser referência ou ator base), `CoordsX/Y/Z`, `QuestWorldspaces`, `FactionGate`, as três facções, `DataRevision` e o global `DataRevisionGlobal` (`GLOB 03000813 UQM_DataRevision`, valor inicial `0`).
 - `NOTE 03000811 UQM_Holotape`: holotape silencioso (`DNAM=3`) ligado pelo subregistro `SNAM` ao terminal `TERM 03000812 UQM_TerminalMain`. As opções nativas usam fragmentos Papyrus e a seleção padrão do jogo.
 
 O arquivo `MCM\Config\UQM\config.json` (fora do plugin, dentro do ZIP) oferece ações alternativas para revelar o próximo ponto, revelar até cinco, atualizar, diagnosticar e ocultar marcadores.
