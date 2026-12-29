@@ -14,8 +14,9 @@
 - `UQM_QuestTrackerScript` agora reconhece os worldspaces `DiamondCity` e `Goodneighbor` além de `Commonwealth`, `FarHarbor` e `NukaWorld`.
 - O script controlador agora limpa objetivos antigos ao carregar um save quando o tamanho da lista de missões muda.
 - Corrigida a limpeza de saves antigos: o save guarda os alvos (aliases) da versão do plugin que estava instalada. Quando a lista mudou de ordem, o rótulo novo aparecia em cima do alvo antigo (por exemplo, "Início: Refúgio 81" na Daisy em Goodneighbor e "Início: Restos do FMS Northern Star" nos Apartamentos Parkview). Agora o script compara uma revisão de dados guardada no global `UQM_DataRevision` (`03000813`, valor inicial `0`) com `DataRevision = 3` e, se forem diferentes, corrige cada alias na hora (`Clear()` + `ForceRefTo`) usando a lista `TargetRefs` gravada no VMAD do plugin. Os pontos ativos continuam mostrados e passam a apontar para o alvo certo; não é preciso mostrar de novo.
+- Corrigido o alvo de `MS14` (`Confidence Man`): era o NPC base de Vadim Bobrov (`NPC_ 00002EFC`), que não é uma referência e não pode ser apontado pelo marcador. Agora usa a referência de Vadim no Dugout Inn (`ACHR 00002EFD`). A lista `TargetRefs` do script passou a usar o tipo `Form` para aceitar qualquer alvo.
 - Lista final com 114 missões (87 do jogo base + 27 DLCs: 23 de Far Harbor e 4 de Nuka-World), sem mudar o formato do plugin nem os FormIDs da quest, da fita e do terminal.
-- `dist/UQM-1.0.1.zip` gerado e validado localmente (15.842 bytes; SHA-256 `014e486aead3b70de8ebcb7e49921adfb7c76ec23f3240bafcd202762a21d786`); a release pública `1.0.0` permanece inalterada até a confirmação em jogo.
+- `dist/UQM-1.0.1.zip` gerado e validado localmente (15.846 bytes; SHA-256 `6794db3df14cd881fc858cf1d6a7587553b004c1e63517fc1d0694f47971038c`); a release pública `1.0.0` permanece inalterada até a confirmação em jogo.
 
 ## 1.0.0
 

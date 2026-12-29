@@ -25,7 +25,8 @@ Scriptname UQM_QuestTrackerScript extends Quest
 ; --- Dados das quests (espelhados no UQM.esp) ------------------------------
 Quest[] Property TargetQuests Auto Const
 ; Alvo (NPC/ref) de cada quest, na mesma ordem de TargetQuests.
-ObjectReference[] Property TargetRefs Auto Const
+; Usa Form porque o alvo pode ser um ator base (NPC_) e nao uma referencia.
+Form[] Property TargetRefs Auto Const
 float[] Property CoordsX Auto Const
 float[] Property CoordsY Auto Const
 float[] Property CoordsZ Auto Const
@@ -110,7 +111,7 @@ int Function RepairAliases()
     int i = 0
     while i < count
         ReferenceAlias a = (GetAlias(i + 1)) as ReferenceAlias
-        ObjectReference want = TargetRefs[i]
+        ObjectReference want = TargetRefs[i] as ObjectReference
         if a != None && want != None && a.GetReference() != want
             a.Clear()
             a.ForceRefTo(want)

@@ -60,13 +60,13 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "",
+      "notes": "Alvo trocado do NPC base (NPC_ 00002EFC) para a referencia de Vadim Bobrov no Dugout Inn (ACHR 00002EFD): o NPC base nao e uma referencia e nao pode ser apontado pelo marcador.",
       "target": {
-        "type": "npc",
-        "form_id": "00002EFC",
+        "type": "ref",
+        "form_id": "00002EFD",
         "plugin": "Fallout4.esm",
         "name": "Vadim Bobrov",
-        "edid": "VadimBobrov",
+        "edid": "VadimBobrovRef",
         "source": "wiki"
       },
       "gate": null
