@@ -190,6 +190,9 @@ EndEvent
 ; -----------------------------------------------------------------------------
 Function RefreshMarkers()
     EnsureInit()
+    if TargetQuests == None || Revealed == None || Shown == None || Eligible == None
+        return
+    endif
     bool resetDisplayedObjectives = !markerStateReconciled
     int count = TargetQuests.Length
     int visibleCount = 0
