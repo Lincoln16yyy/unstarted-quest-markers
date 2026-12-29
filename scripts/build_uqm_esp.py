@@ -80,6 +80,7 @@ PREREQ_QUESTS = {
     "Inst303": 0x0002B4E9,  # Humanidade Redefinida
     "MQ104": 0x0001F25E,    # Nao e bem Sao Valentim
     "MQ202": 0x000229E9,    # Mentes Perigosas
+    "MS13PaulDies": 0x0008806F,  # Morte de Paul Pembroke (Diamond City Blues)
 }
 
 # Mapeamento worldspace (JSON) -> FormIDs no espaco de indices do UQM.esp.

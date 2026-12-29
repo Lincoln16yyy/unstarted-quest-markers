@@ -798,7 +798,10 @@
         "edid": "DarcyPembroke",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "requires": "MS13PaulDies",
+      "requires_stage": 50,
+      "requires_not_stage": 0
     },
     {
       "editor_id": "MS09",
