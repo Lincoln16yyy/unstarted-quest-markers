@@ -11,6 +11,7 @@ O plugin gerado contem:
 
 O plugin tambem guarda no VMAD do script da quest os dados de apoio:
   * TargetQuests[]     - quests monitoradas;
+  * TargetRefs[]       - alvo (NPC/ref) de cada quest, na mesma ordem;
   * CoordsX/Y/Z[]      - coordenadas aproximadas (para escolher a mais perto);
   * QuestWorldspaces[] - worldspace de cada quest;
   * FactionGate[]      - 0=nada, 1=BoS, 2=Railroad, 3=Institute;
@@ -39,7 +40,7 @@ QUST_FID = 0x03000810
 HOLOTAPE_FID = 0x03000811
 TERMINAL_FID = 0x03000812
 DATAREV_FID = 0x03000813
-DATA_REVISION = 2
+DATA_REVISION = 3
 TES4_FLAG_ESL = 0x00000200
 
 PLAYER_REF = 0x00000014  # PlayerRef (Fallout4.esm)
@@ -271,6 +272,7 @@ def build_qust(quest_fids: list[int], target_aliases: list[tuple[str, int]],
 
     props = [
         ("TargetQuests", PTYPE_ARRAY_OBJECT, quest_fids),
+        ("TargetRefs", PTYPE_ARRAY_OBJECT, [fid for _, fid in target_aliases]),
         ("CoordsX", PTYPE_ARRAY_FLOAT, xs),
         ("CoordsY", PTYPE_ARRAY_FLOAT, ys),
         ("CoordsZ", PTYPE_ARRAY_FLOAT, zs),

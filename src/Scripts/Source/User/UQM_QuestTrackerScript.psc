@@ -24,6 +24,8 @@ Scriptname UQM_QuestTrackerScript extends Quest
 
 ; --- Dados das quests (espelhados no UQM.esp) ------------------------------
 Quest[] Property TargetQuests Auto Const
+; Alvo (NPC/ref) de cada quest, na mesma ordem de TargetQuests.
+ObjectReference[] Property TargetRefs Auto Const
 float[] Property CoordsX Auto Const
 float[] Property CoordsY Auto Const
 float[] Property CoordsZ Auto Const
@@ -47,7 +49,7 @@ int Property TIMER_ID = 1 Auto Const
 ; Mude DataRevision no script e no plugin sempre que os alvos (aliases) mudarem
 ; de lugar. Saves antigos guardam os alvos da versao anterior do plugin; a
 ; quest e reiniciada uma vez para o jogo preencher os aliases de novo.
-int Property DataRevision = 2 Auto Const
+int Property DataRevision = 3 Auto Const
 GlobalVariable Property DataRevisionGlobal Auto Const
 
 ; --- Estado (persistido no save) --------------------------------------------
@@ -65,9 +67,7 @@ EndEvent
 
 
 Function Initialize()
-    if MigrateLegacySave()
-        return
-    endif
+    MigrateLegacySave()
     EnsureInit()
     EnsureHolotape()
     RefreshMarkers()
@@ -78,7 +78,7 @@ EndFunction
 ; Saves antigos guardam o alvo (alias) da versao do plugin que estava
 ; instalada. Quando a lista de quests muda de posicao, o rotulo novo pode
 ; aparecer em cima do alvo antigo (ex.: "Refugio 81" em cima da Daisy). Nesse
-; caso a quest e reiniciada uma vez para o jogo preencher os aliases de novo.
+; caso cada alias e forcado de volta para o alvo correto do plugin atual.
 bool Function MigrateLegacySave()
     if DataRevisionGlobal == None
         return false
@@ -86,17 +86,39 @@ bool Function MigrateLegacySave()
     if DataRevisionGlobal.GetValueInt() >= DataRevision
         return false
     endif
+    DataRevisionGlobal.SetValueInt(DataRevision)
     if !initialized
-        ; Jogo novo (ou primeira instalacao): os aliases acabaram de ser
-        ; preenchidos com os dados atuais; so registra a revisao.
-        DataRevisionGlobal.SetValueInt(DataRevision)
+        ; Jogo novo (ou primeira instalacao): os aliases foram preenchidos
+        ; agora com os dados atuais; so registra a revisao.
         return false
     endif
-    DataRevisionGlobal.SetValueInt(DataRevision)
-    Debug.Trace("[UQM] Dados de save antigo: reiniciando a quest para limpar aliases antigos.")
-    Reset()
-    Start()
+    int fixed = RepairAliases()
+    Debug.Trace("[UQM] Save antigo: aliases corrigidos=" + fixed)
     return true
+EndFunction
+
+
+int Function RepairAliases()
+    if TargetRefs == None
+        return 0
+    endif
+    int count = TargetQuests.Length
+    if TargetRefs.Length < count
+        count = TargetRefs.Length
+    endif
+    int fixed = 0
+    int i = 0
+    while i < count
+        ReferenceAlias a = (GetAlias(i + 1)) as ReferenceAlias
+        ObjectReference want = TargetRefs[i]
+        if a != None && want != None && a.GetReference() != want
+            a.Clear()
+            a.ForceRefTo(want)
+            fixed += 1
+        endif
+        i += 1
+    endwhile
+    return fixed
 EndFunction
 
 
@@ -119,9 +141,7 @@ EndFunction
 
 ; Chamado pelo script do alias do jogador quando um save e carregado.
 Function HandlePlayerLoadGame()
-    if MigrateLegacySave()
-        return
-    endif
+    MigrateLegacySave()
     EnsureInit()
     EnsureHolotape()
     CancelTimer(TIMER_ID)
@@ -197,9 +217,7 @@ EndFunction
 
 ; Chamado pelo menu Pip-Boy ou pelo MCM: revela o ponto elegivel mais proximo.
 Function RevealNext()
-    if MigrateLegacySave()
-        return
-    endif
+    MigrateLegacySave()
     EnsureInit()
     EnsureHolotape()
     Debug.Notification("UQM: verificando " + TargetQuests.Length + " missoes; aguarde.")
@@ -225,9 +243,7 @@ EndFunction
 
 ; Chamado pelo menu Pip-Boy ou pelo MCM: preenche vagas, ate o limite de cinco.
 Function RevealFive()
-    if MigrateLegacySave()
-        return
-    endif
+    MigrateLegacySave()
     EnsureInit()
     EnsureHolotape()
     Debug.Notification("UQM: verificando " + TargetQuests.Length + " missoes para achar ate cinco pontos; aguarde.")
@@ -319,9 +335,7 @@ EndFunction
 
 
 Function ForceRefresh()
-    if MigrateLegacySave()
-        return
-    endif
+    MigrateLegacySave()
     EnsureHolotape()
     Debug.Notification("UQM: atualizando os pontos ativos; aguarde.")
     RefreshMarkers()
@@ -330,9 +344,7 @@ EndFunction
 
 
 Function DiagnoseAvailability()
-    if MigrateLegacySave()
-        return
-    endif
+    MigrateLegacySave()
     EnsureHolotape()
     Debug.Notification("UQM: conferindo a disponibilidade das missoes; aguarde.")
     if TargetQuests == None
@@ -388,9 +400,7 @@ EndFunction
 
 
 Function HideAll()
-    if MigrateLegacySave()
-        return
-    endif
+    MigrateLegacySave()
     EnsureInit()
     EnsureHolotape()
     Debug.Notification("UQM: removendo os marcadores ativos; aguarde.")
