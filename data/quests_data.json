@@ -1499,7 +1499,10 @@
         "edid": "CompanionNickValentine",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "requires": "MQ202",
+      "requires_stage": -1,
+      "requires_not_stage": 0
     },
     {
       "editor_id": "FFGoodneighbor05",
@@ -1657,7 +1660,10 @@
         "edid": "ElliePerkins",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "requires": "MQ104",
+      "requires_stage": -1,
+      "requires_not_stage": 0
     },
     {
       "editor_id": "FFBunkerHill01",
@@ -2481,7 +2487,10 @@
         "name": "Diamond City",
         "source": "location"
       },
-      "gate": null
+      "gate": null,
+      "requires": "MQ104",
+      "requires_stage": -1,
+      "requires_not_stage": 0
     },
     {
       "editor_id": "MS07b",
@@ -2544,7 +2553,10 @@
         "edid": "Irma",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "requires": "MQ104",
+      "requires_stage": 0,
+      "requires_not_stage": 50
     },
     {
       "editor_id": "InstM03",
@@ -2576,7 +2588,10 @@
         "edid": "NewtonOberly",
         "source": "wiki"
       },
-      "gate": "institute"
+      "gate": "institute",
+      "requires": "Inst303",
+      "requires_stage": -1,
+      "requires_not_stage": 0
     },
     {
       "editor_id": "InstM01",
@@ -2608,7 +2623,10 @@
         "edid": "IsaacKarlin",
         "source": "wiki"
       },
-      "gate": "institute"
+      "gate": "institute",
+      "requires": "Inst301",
+      "requires_stage": -1,
+      "requires_not_stage": 0
     },
     {
       "editor_id": "InstM02",
@@ -2640,7 +2658,10 @@
         "edid": "JustinAyo",
         "source": "wiki"
       },
-      "gate": "institute"
+      "gate": "institute",
+      "requires": "Inst303",
+      "requires_stage": -1,
+      "requires_not_stage": 0
     },
     {
       "editor_id": "FFDiamondCityWanted01",

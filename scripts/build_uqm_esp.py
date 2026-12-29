@@ -73,6 +73,15 @@ FACTIONS = {
 }
 GATE_CODE = {None: 0, "bos": 1, "railroad": 2, "institute": 3}
 
+# Quests do jogo usadas como gatilho (pre-requisito) para quests monitoradas.
+# Mapeia editor_id -> FormID (Fallout4.esm).
+PREREQ_QUESTS = {
+    "Inst301": 0x000E2058,  # Retencao de Sinteticos
+    "Inst303": 0x0002B4E9,  # Humanidade Redefinida
+    "MQ104": 0x0001F25E,    # Nao e bem Sao Valentim
+    "MQ202": 0x000229E9,    # Mentes Perigosas
+}
+
 # Mapeamento worldspace (JSON) -> FormIDs no espaco de indices do UQM.esp.
 WORLDSPACES = {
     "Commonwealth": {"json_form_id": "0000003C", "ws_fid": 0x0000003C},
@@ -264,9 +273,11 @@ def build_terminal() -> bytes:
 def build_qust(quest_fids: list[int], target_aliases: list[tuple[str, int]],
                objective_labels: list[str],
                xs: list[float], ys: list[float], zs: list[float],
-               ws_fids: list[int], gates: list[int]) -> bytes:
+               ws_fids: list[int], gates: list[int],
+               prereq_fids: list[int], prereq_stages: list[int],
+               prereq_not_stages: list[int]) -> bytes:
     n = len(quest_fids)
-    assert len(target_aliases) == n == len(objective_labels) == len(xs) == len(ys) == len(zs) == len(ws_fids) == len(gates)
+    assert len(target_aliases) == n == len(objective_labels) == len(xs) == len(ys) == len(zs) == len(ws_fids) == len(gates) == len(prereq_fids) == len(prereq_stages) == len(prereq_not_stages)
     if n > 127:
         raise ValueError("a quest suporta no maximo 127 alvos (limite de 128 elementos por array)")
 
@@ -278,6 +289,9 @@ def build_qust(quest_fids: list[int], target_aliases: list[tuple[str, int]],
         ("CoordsZ", PTYPE_ARRAY_FLOAT, zs),
         ("QuestWorldspaces", PTYPE_ARRAY_OBJECT, ws_fids),
         ("FactionGate", PTYPE_ARRAY_INT, gates),
+        ("PrereqQuests", PTYPE_ARRAY_OBJECT, prereq_fids),
+        ("PrereqStage", PTYPE_ARRAY_INT, prereq_stages),
+        ("PrereqNotStage", PTYPE_ARRAY_INT, prereq_not_stages),
         ("BoSFaction", PTYPE_OBJECT, FACTIONS["bos"]),
         ("RailroadFaction", PTYPE_OBJECT, FACTIONS["railroad"]),
         ("InstituteFaction", PTYPE_OBJECT, FACTIONS["institute"]),
@@ -403,6 +417,9 @@ def build(repo: Path, out_path: Path) -> dict:
     zs: list[float] = []
     ws_fids: list[int] = []
     gates: list[int] = []
+    prereq_fids: list[int] = []
+    prereq_stages: list[int] = []
+    prereq_not_stages: list[int] = []
 
     for entry in entries:
         if entry["plugin"] not in plugin_index and entry["plugin"] != "Fallout4.esm":
@@ -441,8 +458,21 @@ def build(repo: Path, out_path: Path) -> dict:
             raise ValueError(f"gate invalido em {entry['editor_id']}: {gate!r}")
         gates.append(GATE_CODE[gate])
 
+        req = entry.get("requires")
+        if req is None:
+            prereq_fids.append(0)
+            prereq_stages.append(0)
+            prereq_not_stages.append(0)
+        else:
+            if req not in PREREQ_QUESTS:
+                raise ValueError(f"requires desconhecido em {entry['editor_id']}: {req!r}")
+            prereq_fids.append(PREREQ_QUESTS[req])
+            prereq_stages.append(int(entry.get("requires_stage") or 0))
+            prereq_not_stages.append(int(entry.get("requires_not_stage") or 0))
+
     qust_group = group(0, b"QUST", build_qust(
-        quest_fids, target_aliases, objective_labels, xs, ys, zs, ws_fids, gates
+        quest_fids, target_aliases, objective_labels, xs, ys, zs, ws_fids, gates,
+        prereq_fids, prereq_stages, prereq_not_stages
     ))
     note_group = group(0, b"NOTE", build_holotape())
     terminal_group = group(0, b"TERM", build_terminal())

@@ -32,6 +32,12 @@ float[] Property CoordsY Auto Const
 float[] Property CoordsZ Auto Const
 Worldspace[] Property QuestWorldspaces Auto Const
 int[] Property FactionGate Auto Const
+; Quest de gatilho (pre-requisito) de cada quest monitorada, na mesma ordem.
+; 0/None = sem gatilho. Quando preenchido, a quest so e elegivel se o gatilho
+; foi atingido (ver PrereqStage/PrereqNotStage).
+Form[] Property PrereqQuests Auto Const
+int[] Property PrereqStage Auto Const
+int[] Property PrereqNotStage Auto Const
 
 ; --- Faccao de cada gate (1=BoS, 2=Railroad, 3=Institute) -------------------
 Faction Property BoSFaction Auto Const
@@ -453,8 +459,42 @@ bool Function IsAvailable(int i)
         return false
     endif
     Actor act = ref as Actor
-    if act != None && act.IsDead()
-        return false
+    if act != None
+        if act.IsDead()
+            return false
+        endif
+        if act.IsDisabled()
+            return false
+        endif
+    endif
+    ; Gatilho (pre-requisito): a quest so e recomendada depois que o gatilho
+    ; for atingido. PrereqStage > 0 exige esse estagio concluido na quest
+    ; gatilho; PrereqStage == -1 exige a quest gatilho concluida; 0 = sem
+    ; exigencia positiva. PrereqNotStage > 0 bloqueia a partir desse estagio.
+    if PrereqQuests != None && i < PrereqQuests.Length
+        Quest pq = PrereqQuests[i] as Quest
+        if pq != None
+            int rs = 0
+            if PrereqStage != None && i < PrereqStage.Length
+                rs = PrereqStage[i]
+            endif
+            int rns = 0
+            if PrereqNotStage != None && i < PrereqNotStage.Length
+                rns = PrereqNotStage[i]
+            endif
+            if rs == -1
+                if !pq.IsCompleted()
+                    return false
+                endif
+            elseif rs > 0
+                if !pq.GetStageDone(rs)
+                    return false
+                endif
+            endif
+            if rns > 0 && pq.GetStageDone(rns)
+                return false
+            endif
+        endif
     endif
     return true
 EndFunction
