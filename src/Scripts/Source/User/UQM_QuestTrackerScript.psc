@@ -75,6 +75,9 @@ Function EnsureInit()
     Revealed = new bool[count]
     Shown = new bool[count]
     Eligible = new bool[count]
+    ; Forca o RefreshMarkers a limpar objetivos antigos quando a lista de
+    ; quests mudou (ex.: atualizacao do plugin com menos entradas).
+    markerStateReconciled = false
     initialized = true
 EndFunction
 

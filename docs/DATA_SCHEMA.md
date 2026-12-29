@@ -49,6 +49,8 @@ O CSV é aceito pelo validador para exportações intermediárias do FO4Edit/xEd
 
 1. A quest precisa ter fim (`IsCompleted()` possível). Se for repetível ou radiant, não entra. Excluídos por isso: `Amoral Combat` (repetível) e `Shipbreaker` (EditorID `DLC03WorkshopRadiantOwned05`, radiant).
 2. A quest precisa ser iniciável de forma independente; caminhos alternativos de falha (ex.: `Burning Cover`) ficam fora.
+   Quests iniciadas automaticamente por outra quest também ficam fora: `InstM01` (`Building a Better Crop`), `InstM02` (`Plugging a Leak`) e `InstM03` (`A House Divided`) são iniciadas pelos scripts de `Inst301`/`Inst303`/`InstM03Starter`, não por diálogo com Isaac Karlin, Justin Ayo ou Newton Oberly. Antes de a quest começar, esses NPCs só têm falas genéricas.
+   Quests que o jogo encerra permanentemente por avanço de outra quest também ficam fora: `FFGoodneighbor01` (`The Memory Den`) é iniciada por Irma, mas `MQ104` (`Unlikely Valentine`) chama `FFGoodneighbor01.Stop()` no estágio 50; depois disso a missão não pode mais ser iniciada e volta ao estágio 0, parecendo disponível para o UQM.
 3. Não use hubs de diálogo (`Dialogue*` sem objetivo real), quests de ponteiro (`*QuestPointers`, ex.: `Acadian Ideals`, `What Atom Requires`) nem quests que compartilham FormID com outros usos.
 4. Confirme sempre o par FormID + EditorID no FO4Edit: a wiki às vezes lista FormIDs de objetos relacionados em vez do registro `QUST`. Foi o caso de `Message in a Bottle` (6 notas de garrafa na wiki; a quest real é `DNMessageInABottleQuest`, FormID `001DA041`). Use `scripts/xedit/DumpQuests.pas` + `scripts/xedit/verify_against_dump.py` para reconferir.
 5. Cada entrada recebe um objetivo neutro ligado ao alias indicado por `target`: um NPC (`ALUA`) ou uma referência específica (`ALFR`), frequentemente um Map Marker vanilla quando a quest começa por evento ou local. `approx_coords` orienta a busca pelo alvo mais próximo e fornece o nome do local; o mod não cria registros MapMarker.
@@ -83,8 +85,9 @@ DN015,000284BC,Fallout4.esm,side,secondary,Cambridge Polymer Labs,Cambridge Poly
 
 ## Estado atual dos lotes
 
-- `quests_data.json`: 87 entradas, todas `Fallout4.esm`, todas `is_radiant: false`.
+- `quests_data.json`: 83 entradas, todas `Fallout4.esm`, todas `is_radiant: false`.
 - `quests_data_dlc.json`: 27 entradas (23 `DLCCoast.esm`, 4 `DLCNukaWorld.esm`), todas `is_radiant: false`. Automatron não tem side quests finitas e ficou fora.
-- `start_cell` ainda é `null` em todas as entradas; `approx_coords` está preenchido nas 114 entradas e descreve o local de início.
+- `start_cell` ainda é `null` em todas as entradas; `approx_coords` está preenchido nas 110 entradas e descreve o local de início.
 - FormIDs e EditorIDs vieram do Fallout Wiki (CC BY-SA 4.0) e de gamerguides.com.
-- **Conferido com FO4Edit 4.1.5f em 26/12/2026:** 87/87 e 27/27 entradas conferem com o dump de `QUST` (`scripts/xedit/DumpQuests.pas` + `scripts/xedit/verify_against_dump.py`). O dump foi feito com o load order ativo do usuário, que inclui o Unofficial Fallout 4 Patch; os dados continuam apontando para os plugins de origem.
+- **Conferido com FO4Edit 4.1.5f em 26/12/2026:** as entradas então presentes (87 base + 27 DLC) conferem com o dump de `QUST` (`scripts/xedit/DumpQuests.pas` + `scripts/xedit/verify_against_dump.py`). O dump foi feito com o load order ativo do usuário, que inclui o Unofficial Fallout 4 Patch; os dados continuam apontando para os plugins de origem.
+- **Ajuste de curadoria em 29/12/2026:** removidas `InstM01`, `InstM02` e `InstM03`, que são iniciadas automaticamente por outras quests e não por diálogo com os NPCs indicados; removida `FFGoodneighbor01`, que é encerrada por `MQ104` e apontava para o marcador da Livraria Old Corner em vez da Irma.

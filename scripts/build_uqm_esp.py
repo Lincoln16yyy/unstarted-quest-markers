@@ -3,7 +3,7 @@
 
 O plugin gerado contem:
   * QUST 03000810 UQM_QuestController: quest Misc que roda desde o inicio, com
-    114 objetivos (QOBJ) neutros (87 base + 27 DLC), com o nome localizado do
+    110 objetivos (QOBJ) neutros (83 base + 27 DLC), com o nome localizado do
     local de inicio. Cada objetivo aponta (QSTA) para um alias proprio,
     preenchido com o NPC/objeto que inicia a quest (Unique Actor/ALUA ou
     Reference/ALFR). Nao existem MapMarkers no plugin, entao nada dispara
