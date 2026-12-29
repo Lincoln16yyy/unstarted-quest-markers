@@ -2388,6 +2388,383 @@
         "source": "wiki"
       },
       "gate": null
+    },
+    {
+      "editor_id": "InstKickOut",
+      "form_id": "0016D036",
+      "plugin": "Fallout4.esm",
+      "type": "side",
+      "category": "secondary",
+      "name": "Banished from the Institute",
+      "start_location": "The Institute",
+      "start_cell": null,
+      "approx_coords": {
+        "x": -16775.35,
+        "y": 1159.66,
+        "z": 1116.98,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002B7CC",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "O Instituto"
+      },
+      "is_radiant": false,
+      "enabled_by_default": true,
+      "notes": "Inicia ao se tornar inimigo do Instituto; alvo e o marcador do Instituto na Commonwealth.",
+      "target": {
+        "type": "ref",
+        "form_id": "0002B7CC",
+        "plugin": "Fallout4.esm",
+        "name": "O Instituto",
+        "source": "location"
+      },
+      "gate": null
+    },
+    {
+      "editor_id": "FFDiamondCity10",
+      "form_id": "001764DF",
+      "plugin": "Fallout4.esm",
+      "type": "side",
+      "category": "secondary",
+      "name": "In Sheep's Clothing",
+      "start_location": "Diamond City",
+      "start_cell": null,
+      "approx_coords": {
+        "x": -1080.94,
+        "y": -2097.57,
+        "z": -804.31,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD5",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Diamond City"
+      },
+      "is_radiant": false,
+      "enabled_by_default": true,
+      "notes": "Comeca ao chegar em Diamond City depois de ser banido do Instituto (Political Leanings) ou apos o fim de jogo pelos Minutemen; Danny Sullivan fica ferido perto da prefeitura. Fica indisponivel se o jogador terminar o jogo pelo Instituto.",
+      "target": {
+        "type": "npc",
+        "form_id": "000190BF",
+        "plugin": "Fallout4.esm",
+        "name": "Danny Sullivan",
+        "edid": "DannySullivan",
+        "source": "wiki"
+      },
+      "gate": null
+    },
+    {
+      "editor_id": "MS07a",
+      "form_id": "0001CB51",
+      "plugin": "Fallout4.esm",
+      "type": "side",
+      "category": "secondary",
+      "name": "The Disappearing Act",
+      "start_location": "Valentine Detective Agency, Diamond City",
+      "start_cell": null,
+      "approx_coords": {
+        "x": -1080.94,
+        "y": -2097.57,
+        "z": -804.31,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD5",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Diamond City"
+      },
+      "is_radiant": false,
+      "enabled_by_default": true,
+      "notes": "Disponivel depois de Unlikely Valentine; comeca ao ler as anotacoes do caso Earl Sterling na agencia Valentine, em Diamond City; sem NPC iniciador.",
+      "target": {
+        "type": "ref",
+        "form_id": "0001CAD5",
+        "plugin": "Fallout4.esm",
+        "name": "Diamond City",
+        "source": "location"
+      },
+      "gate": null
+    },
+    {
+      "editor_id": "MS07b",
+      "form_id": "000229FD",
+      "plugin": "Fallout4.esm",
+      "type": "side",
+      "category": "secondary",
+      "name": "The Gilded Grasshopper",
+      "start_location": "Faneuil Hall",
+      "start_cell": null,
+      "approx_coords": {
+        "x": 26407.37,
+        "y": -5545.84,
+        "z": 584.89,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002BBA3",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Faneuil Hall"
+      },
+      "is_radiant": false,
+      "enabled_by_default": true,
+      "notes": "Comeca ao ler o arquivo de Marty Bullfinch na agencia Valentine ou ao ir direto ao topo de Faneuil Hall; ancora em Faneuil Hall.",
+      "target": {
+        "type": "ref",
+        "form_id": "0002BBA3",
+        "plugin": "Fallout4.esm",
+        "name": "Faneuil Hall",
+        "source": "location"
+      },
+      "gate": null
+    },
+    {
+      "editor_id": "FFGoodneighbor01",
+      "form_id": "00108EC0",
+      "plugin": "Fallout4.esm",
+      "type": "side",
+      "category": "secondary",
+      "name": "The Memory Den",
+      "start_location": "Memory Den, Goodneighbor",
+      "start_cell": null,
+      "approx_coords": {
+        "x": 20826.12,
+        "y": -11904.71,
+        "z": 762.97,
+        "worldspace": "Goodneighbor",
+        "worldspace_form_id": "00054BD5",
+        "vanilla_marker_form_id": "00022628",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Goodneighbor"
+      },
+      "is_radiant": false,
+      "enabled_by_default": true,
+      "notes": "Iniciada por Irma na Memory Den, em Goodneighbor; o jogo chama FFGoodneighbor01.Stop() no estagio 50 de MQ104 (Unlikely Valentine), entao depois disso a missao pode continuar aparecendo como disponivel.",
+      "target": {
+        "type": "npc",
+        "form_id": "000228A5",
+        "plugin": "Fallout4.esm",
+        "name": "Irma",
+        "edid": "Irma",
+        "source": "wiki"
+      },
+      "gate": null
+    },
+    {
+      "editor_id": "InstM03",
+      "form_id": "000B2D47",
+      "plugin": "Fallout4.esm",
+      "type": "side",
+      "category": "faction_institute",
+      "name": "A House Divided",
+      "start_location": "The Institute",
+      "start_cell": null,
+      "approx_coords": {
+        "x": -16775.35,
+        "y": 1159.66,
+        "z": 1116.98,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002B7CC",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "O Instituto"
+      },
+      "is_radiant": false,
+      "enabled_by_default": true,
+      "notes": "O jogo inicia a quest por script (InstM03Starter) depois de Inst303, quando o jogador sai do Instituto; Newton Oberly e o contato no Instituto.",
+      "target": {
+        "type": "npc",
+        "form_id": "0005E55B",
+        "plugin": "Fallout4.esm",
+        "name": "Newton Oberly",
+        "edid": "NewtonOberly",
+        "source": "wiki"
+      },
+      "gate": "institute"
+    },
+    {
+      "editor_id": "InstM01",
+      "form_id": "000986C7",
+      "plugin": "Fallout4.esm",
+      "type": "side",
+      "category": "faction_institute",
+      "name": "Building a Better Crop",
+      "start_location": "The Institute",
+      "start_cell": null,
+      "approx_coords": {
+        "x": -16775.35,
+        "y": 1159.66,
+        "z": 1116.98,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002B7CC",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "O Instituto"
+      },
+      "is_radiant": false,
+      "enabled_by_default": true,
+      "notes": "O jogo inicia a quest pela quest Inst301 (Mankind - Redefined), nao por dialogo; Isaac Karlin (e Clayton Holdren) sao os contatos no Instituto.",
+      "target": {
+        "type": "npc",
+        "form_id": "0005E55D",
+        "plugin": "Fallout4.esm",
+        "name": "Isaac Karlin",
+        "edid": "IsaacKarlin",
+        "source": "wiki"
+      },
+      "gate": "institute"
+    },
+    {
+      "editor_id": "InstM02",
+      "form_id": "000A8257",
+      "plugin": "Fallout4.esm",
+      "type": "side",
+      "category": "faction_institute",
+      "name": "Plugging a Leak",
+      "start_location": "The Institute",
+      "start_cell": null,
+      "approx_coords": {
+        "x": -16775.35,
+        "y": 1159.66,
+        "z": 1116.98,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002B7CC",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "O Instituto"
+      },
+      "is_radiant": false,
+      "enabled_by_default": true,
+      "notes": "O jogo inicia a quest pela quest Inst303, nao por dialogo; Justin Ayo e o contato no Instituto.",
+      "target": {
+        "type": "npc",
+        "form_id": "0005E563",
+        "plugin": "Fallout4.esm",
+        "name": "Justin Ayo",
+        "edid": "JustinAyo",
+        "source": "wiki"
+      },
+      "gate": "institute"
+    },
+    {
+      "editor_id": "FFDiamondCityWanted01",
+      "form_id": "0014182C",
+      "plugin": "Fallout4.esm",
+      "type": "misc",
+      "category": "miscellaneous",
+      "name": "Diamond City's Most Wanted (raiders)",
+      "start_location": "Dugout Inn / Diamond City Market",
+      "start_cell": null,
+      "approx_coords": {
+        "x": -1080.94,
+        "y": -2097.57,
+        "z": -804.31,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD5",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Diamond City"
+      },
+      "is_radiant": false,
+      "enabled_by_default": true,
+      "notes": "Poster de procurado em Diamond City (Swatters / Dugout Inn); quest repetivel de poster, restaurada com ancora em Diamond City.",
+      "target": {
+        "type": "ref",
+        "form_id": "0001CAD5",
+        "plugin": "Fallout4.esm",
+        "name": "Diamond City",
+        "source": "location"
+      },
+      "gate": null
+    },
+    {
+      "editor_id": "FFDiamondCityWanted04",
+      "form_id": "0018127D",
+      "plugin": "Fallout4.esm",
+      "type": "misc",
+      "category": "miscellaneous",
+      "name": "Diamond City's Most Wanted (super mutants)",
+      "start_location": "Dugout Inn / Diamond City Market",
+      "start_cell": null,
+      "approx_coords": {
+        "x": -1080.94,
+        "y": -2097.57,
+        "z": -804.31,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD5",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Diamond City"
+      },
+      "is_radiant": false,
+      "enabled_by_default": true,
+      "notes": "Poster de procurado em Diamond City (Swatters / Dugout Inn); quest repetivel de poster, restaurada com ancora em Diamond City.",
+      "target": {
+        "type": "ref",
+        "form_id": "0001CAD5",
+        "plugin": "Fallout4.esm",
+        "name": "Diamond City",
+        "source": "location"
+      },
+      "gate": null
+    },
+    {
+      "editor_id": "FFDiamondCityWanted07",
+      "form_id": "00181280",
+      "plugin": "Fallout4.esm",
+      "type": "misc",
+      "category": "miscellaneous",
+      "name": "Diamond City's Most Wanted (feral ghouls)",
+      "start_location": "Dugout Inn / Diamond City Market",
+      "start_cell": null,
+      "approx_coords": {
+        "x": -1080.94,
+        "y": -2097.57,
+        "z": -804.31,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD5",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Diamond City"
+      },
+      "is_radiant": false,
+      "enabled_by_default": true,
+      "notes": "Poster de procurado em Diamond City (Swatters / Dugout Inn); quest repetivel de poster, restaurada com ancora em Diamond City.",
+      "target": {
+        "type": "ref",
+        "form_id": "0001CAD5",
+        "plugin": "Fallout4.esm",
+        "name": "Diamond City",
+        "source": "location"
+      },
+      "gate": null
+    },
+    {
+      "editor_id": "FFDiamondCity12",
+      "form_id": "0014BF48",
+      "plugin": "Fallout4.esm",
+      "type": "misc",
+      "category": "unmarked",
+      "name": "Brother Against Brother",
+      "start_location": "Diamond City",
+      "start_cell": null,
+      "approx_coords": {
+        "x": -1080.94,
+        "y": -2097.57,
+        "z": -804.31,
+        "worldspace": "DiamondCity",
+        "worldspace_form_id": "00000F94",
+        "vanilla_marker_form_id": "0001CAD5",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "Diamond City"
+      },
+      "is_radiant": false,
+      "enabled_by_default": true,
+      "notes": "Comeca sozinha ao se aproximar da discussao no mercado de Diamond City; sem NPC ou item iniciador.",
+      "target": {
+        "type": "ref",
+        "form_id": "0001CAD5",
+        "plugin": "Fallout4.esm",
+        "name": "Diamond City",
+        "source": "location"
+      },
+      "gate": null
     }
   ]
 }

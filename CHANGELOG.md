@@ -2,20 +2,19 @@
 
 ## 1.0.1 (em preparação, não publicado)
 
-- Removidas da lista curada as missões `InstM01` (`Building a Better Crop`), `InstM02` (`Plugging a Leak`) e `InstM03` (`A House Divided`), que são iniciadas por scripts de outras quests e não por diálogo com os NPCs indicados; antes de começar, esses NPCs só têm falas genéricas.
-- Removida `FFGoodneighbor01` (`The Memory Den`), que apontava para o marcador da Livraria Old Corner em vez da Irma e é encerrada permanentemente por `MQ104` (`Unlikely Valentine`) ao resgatar Nick Valentine.
-- Removida `InstKickOut`, cujo alvo era apenas o Map Marker do Instituto (sem NPC ou item dentro) e que é iniciada automaticamente pela hostilidade ao Instituto.
-- Removida `FFDiamondCity12` (`Brother Against Brother`), iniciada automaticamente por gatilho de proximidade no mercado de Diamond City, sem NPC ou item iniciador.
-- Removidas `MS07a` (`The Disappearing Act`) e `MS07b` (`The Gilded Grasshopper`), iniciadas pela leitura de anotações/holotape na agência de detetives, e não por diálogo com um NPC.
-- Removidas `FFDiamondCityWanted01`, `FFDiamondCityWanted04` e `FFDiamondCityWanted07`, quests repetíveis de cartazes de procurado.
-- Removida `FFDiamondCity10` (`In Sheep's Clothing`), cujo alvo Danny Sullivan só oferece a missão em estágios muito tardios do jogo e cujo marcador apontava para Apartamentos Parkview.
-- Removida `DLC03Acadia_Institute` (`Forbidden Knowledge`), cujo alvo Moseley fica desabilitado em Far Harbor e cujo marcador estava ancorado por engano no Instituto, na Commonwealth.
 - Reancoradas todas as entradas de Diamond City e Goodneighbor para os marcadores e worldspaces corretos: `0001CAD5` (`Diamond City`, worldspace `00000F94`) e `00022628` (`Goodneighbor`, worldspace `00054BD5`). Antes elas usavam marcadores da Commonwealth (`0014536B` Apartamentos Parkview e `001A5B66` Livraria Old Corner), o que exibia o nome do local errado e quebrava a escolha do alvo mais próximo dentro dessas cidades.
 - Corrigidos os alvos/âncoras de `FFDiamondCity02` (alvo passou a ser a NPC Geneva), `MS07c` (âncora em Diamond City), `COMMacCreadyQuest` (âncora em Goodneighbor) e `BoSM01` (âncora em A Prydwen).
+- Restauradas as 13 entradas removidas nas builds de teste, agora com alvo e âncora corrigidos:
+  - `InstM01` (`Building a Better Crop`), `InstM02` (`Plugging a Leak`) e `InstM03` (`A House Divided`): o jogo inicia as missões por script (quests Inst301/Inst303/InstM03Starter), não por diálogo; os alvos são Isaac Karlin, Justin Ayo e Newton Oberly, no Instituto, com gate `institute`.
+  - `FFGoodneighbor01` (`The Memory Den`): alvo Irma, em Goodneighbor. A missão é encerrada por `MQ104` (`Unlikely Valentine`) no estágio 50 e pode continuar aparecendo como disponível depois disso.
+  - `InstKickOut` (`Banished from the Institute`): alvo o marcador d'O Instituto (`0002B7CC`), na Commonwealth.
+  - `FFDiamondCity10` (`In Sheep's Clothing`): alvo Danny Sullivan, âncora Diamond City. Fica indisponível se o jogo terminar pelo Instituto.
+  - `FFDiamondCity12` (`Brother Against Brother`), `MS07a` (`The Disappearing Act`), `MS07b` (`The Gilded Grasshopper`) e os cartazes repetíveis `FFDiamondCityWanted01`/`04`/`07`: âncora Diamond City; `MS07b` usa Faneuil Hall.
+  - `DLC03Acadia_Institute` (`Forbidden Knowledge`): alvo o marcador `MoseleyInstituteMarker` (`000B26A0`), no Instituto (Sistemas Avançados), com gate `institute`. Antes o alvo era o NPC William Moseley, cuja única referência fica desabilitada em Far Harbor; por isso o marcador apontava para o Instituto sem apontar para ninguém lá dentro.
 - `UQM_QuestTrackerScript` agora reconhece os worldspaces `DiamondCity` e `Goodneighbor` além de `Commonwealth`, `FarHarbor` e `NukaWorld`.
-- Lista final com 101 missões finitas (75 do jogo base + 26 DLCs: 22 de Far Harbor e 4 de Nuka-World), sem mudar o formato do plugin nem os FormIDs.
 - O script controlador agora limpa objetivos antigos ao carregar um save quando o tamanho da lista de missões muda.
-- `dist/UQM-1.0.1.zip` gerado e validado localmente; a release pública `1.0.0` permanece inalterada até a confirmação em jogo.
+- Lista final com 114 missões (87 do jogo base + 27 DLCs: 23 de Far Harbor e 4 de Nuka-World), sem mudar o formato do plugin nem os FormIDs.
+- `dist/UQM-1.0.1.zip` gerado e validado localmente (14.721 bytes; SHA-256 `e9e9dcf288c7550cf7f5652b6a711f8ed9f761e366cd29166312d53d09a10c37`); a release pública `1.0.0` permanece inalterada até a confirmação em jogo.
 
 ## 1.0.0
 

@@ -836,6 +836,37 @@
         "source": "wiki"
       },
       "gate": null
+    },
+    {
+      "editor_id": "DLC03Acadia_Institute",
+      "form_id": "013F3A",
+      "plugin": "DLCCoast.esm",
+      "type": "side",
+      "category": "dlc_farharbor",
+      "name": "Forbidden Knowledge",
+      "start_location": "The Institute",
+      "start_cell": null,
+      "approx_coords": {
+        "x": -16775.35,
+        "y": 1159.66,
+        "z": 1116.98,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002B7CC",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "O Instituto"
+      },
+      "is_radiant": false,
+      "enabled_by_default": true,
+      "notes": "Dada pelo Dr. Moseley no Instituto (Sistemas Avancados) depois de descobrir Acadia e estar aliado ao Instituto. O NPC fica desabilitado em Far Harbor ate a missao ser liberada; o alvo e o marcador onde ele fica no Instituto (MoseleyInstituteMarker, 000B26A0).",
+      "target": {
+        "type": "ref",
+        "form_id": "000B26A0",
+        "plugin": "Fallout4.esm",
+        "name": "MoseleyInstituteMarker (Dr. Moseley no Instituto)",
+        "source": "quest alias MoseleyInstituteMarker"
+      },
+      "gate": "institute"
     }
   ]
 }
