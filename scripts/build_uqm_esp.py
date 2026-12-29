@@ -3,7 +3,7 @@
 
 O plugin gerado contem:
   * QUST 03000810 UQM_QuestController: quest Misc que roda desde o inicio, com
-    110 objetivos (QOBJ) neutros (83 base + 27 DLC), com o nome localizado do
+    101 objetivos (QOBJ) neutros (75 base + 26 DLC), com o nome localizado do
     local de inicio. Cada objetivo aponta (QSTA) para um alias proprio,
     preenchido com o NPC/objeto que inicia a quest (Unique Actor/ALUA ou
     Reference/ALFR). Nao existem MapMarkers no plugin, entao nada dispara
@@ -73,6 +73,8 @@ GATE_CODE = {None: 0, "bos": 1, "railroad": 2, "institute": 3}
 # Mapeamento worldspace (JSON) -> FormIDs no espaco de indices do UQM.esp.
 WORLDSPACES = {
     "Commonwealth": {"json_form_id": "0000003C", "ws_fid": 0x0000003C},
+    "DiamondCity": {"json_form_id": "00000F94", "ws_fid": 0x00000F94},
+    "Goodneighbor": {"json_form_id": "00054BD5", "ws_fid": 0x00054BD5},
     "FarHarbor": {"json_form_id": "03000B0F", "ws_fid": 0x01000B0F},
     "NukaWorld": {"json_form_id": "0600290F", "ws_fid": 0x0200290F},
 }

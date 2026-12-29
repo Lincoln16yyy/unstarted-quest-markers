@@ -678,38 +678,6 @@
       "gate": null
     },
     {
-      "editor_id": "DLC03Acadia_Institute",
-      "form_id": "013F3A",
-      "plugin": "DLCCoast.esm",
-      "type": "side",
-      "category": "dlc_farharbor",
-      "name": "Forbidden Knowledge",
-      "start_location": "The Institute",
-      "start_cell": null,
-      "approx_coords": {
-        "x": -16775.35,
-        "y": 1159.66,
-        "z": 1116.98,
-        "worldspace": "Commonwealth",
-        "worldspace_form_id": "0000003C",
-        "vanilla_marker_form_id": "0002B7CC",
-        "vanilla_marker_plugin": "Fallout4.esm",
-        "vanilla_marker_name": "O Instituto"
-      },
-      "is_radiant": false,
-      "enabled_by_default": true,
-      "notes": "Dada por William Moseley.",
-      "target": {
-        "type": "npc",
-        "form_id": "0102F3F6",
-        "plugin": "DLCCoast.esm",
-        "name": "Dr. Moseley",
-        "edid": "WilliamMoseley",
-        "source": "wiki"
-      },
-      "gate": null
-    },
-    {
       "editor_id": "DLC03Acadia_BoS",
       "form_id": "013F39",
       "plugin": "DLCCoast.esm",
