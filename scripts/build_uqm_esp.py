@@ -38,6 +38,8 @@ SELF_INDEX = len(MASTERS)  # 0x03 no UQM.esp
 QUST_FID = 0x03000810
 HOLOTAPE_FID = 0x03000811
 TERMINAL_FID = 0x03000812
+DATAREV_FID = 0x03000813
+DATA_REVISION = 2
 TES4_FLAG_ESL = 0x00000200
 
 PLAYER_REF = 0x00000014  # PlayerRef (Fallout4.esm)
@@ -283,6 +285,8 @@ def build_qust(quest_fids: list[int], target_aliases: list[tuple[str, int]],
         ("VerboseLog", PTYPE_BOOL, False),
         ("TIMER_ID", PTYPE_INT, 1),
         ("QuestHolotape", PTYPE_OBJECT, HOLOTAPE_FID),
+        ("DataRevision", PTYPE_INT, DATA_REVISION),
+        ("DataRevisionGlobal", PTYPE_OBJECT, DATAREV_FID),
     ]
     vmad = build_qust_vmad(QUST_FID, [(SCRIPT_NAME, props)],
                            [(PLAYER_ALIAS_ID, ALIAS_SCRIPT_NAME, [])])
@@ -327,6 +331,14 @@ def build_qust(quest_fids: list[int], target_aliases: list[tuple[str, int]],
             sub(b"ALED"),
         ]
     return record_subs(b"QUST", QUST_FID, 0, subs)
+
+
+def build_glob() -> bytes:
+    subs = [
+        sub(b"EDID", zstr("UQM_DataRevision")),
+        sub(b"FLTV", struct.pack("<f", 0.0)),
+    ]
+    return record_subs(b"GLOB", DATAREV_FID, 0, subs)
 
 
 def build_holotape() -> bytes:
@@ -432,10 +444,11 @@ def build(repo: Path, out_path: Path) -> dict:
     ))
     note_group = group(0, b"NOTE", build_holotape())
     terminal_group = group(0, b"TERM", build_terminal())
-    body = note_group + qust_group + terminal_group
+    glob_group = group(0, b"GLOB", build_glob())
+    body = note_group + qust_group + terminal_group + glob_group
 
     # --- Cabecalho TES4 ------------------------------------------------------
-    num_records = 3
+    num_records = 4
     next_object_id = 0x00000813
     hedrs = [
         sub(b"HEDR", struct.pack("<fII", 1.0, num_records, next_object_id)),

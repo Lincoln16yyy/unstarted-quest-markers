@@ -13,14 +13,15 @@
   - `DLC03Acadia_Institute` (`Forbidden Knowledge`): alvo o marcador `MoseleyInstituteMarker` (`000B26A0`), no Instituto (Sistemas Avançados), com gate `institute`. Antes o alvo era o NPC William Moseley, cuja única referência fica desabilitada em Far Harbor; por isso o marcador apontava para o Instituto sem apontar para ninguém lá dentro.
 - `UQM_QuestTrackerScript` agora reconhece os worldspaces `DiamondCity` e `Goodneighbor` além de `Commonwealth`, `FarHarbor` e `NukaWorld`.
 - O script controlador agora limpa objetivos antigos ao carregar um save quando o tamanho da lista de missões muda.
-- Lista final com 114 missões (87 do jogo base + 27 DLCs: 23 de Far Harbor e 4 de Nuka-World), sem mudar o formato do plugin nem os FormIDs.
-- `dist/UQM-1.0.1.zip` gerado e validado localmente (14.721 bytes; SHA-256 `e9e9dcf288c7550cf7f5652b6a711f8ed9f761e366cd29166312d53d09a10c37`); a release pública `1.0.0` permanece inalterada até a confirmação em jogo.
+- Corrigida a limpeza de saves antigos: o save guarda os alvos (aliases) da versão do plugin que estava instalada. Quando a lista mudou de ordem, o rótulo novo aparecia em cima do alvo antigo (por exemplo, "Início: Refúgio 81" na Daisy em Goodneighbor e "Início: Restos do FMS Northern Star" nos Apartamentos Parkview). Agora o script compara uma revisão de dados guardada no global `UQM_DataRevision` (`03000813`, valor inicial `0`) com `DataRevision = 2` e, se forem diferentes, reinicia a quest uma vez (`Reset()` + `Start()`) para o jogo preencher os aliases de novo com os dados atuais do plugin. Ao atualizar, os pontos ativos somem e precisam ser mostrados de novo pela fita/terminal.
+- Lista final com 114 missões (87 do jogo base + 27 DLCs: 23 de Far Harbor e 4 de Nuka-World), sem mudar o formato do plugin nem os FormIDs da quest, da fita e do terminal.
+- `dist/UQM-1.0.1.zip` gerado e validado localmente (15.142 bytes; SHA-256 `837de0d92c9723b4149c4b96798c90408a78606e2679b79cf445398a05d17be4`); a release pública `1.0.0` permanece inalterada até a confirmação em jogo.
 
 ## 1.0.0
 
 - Primeira versão pública para Fallout 4 runtime 1.11.240.
 - Mostra objetivos neutros para uma lista curada de 114 missões finitas do jogo base e dos DLCs Far Harbor e Nuka-World, sem revelar o nome nem os detalhes das missões.
 - Inclui a fita com menu de terminal nativo do Pip-Boy e controles opcionais pelo MCM.
-- O plugin `UQM.esp` usa a flag ESPFE/ESL e FormIDs locais `0x810`–`0x812`; requer `Fallout4.esm`, `DLCCoast.esm` e `DLCNukaWorld.esm`.
+- O plugin `UQM.esp` usa a flag ESPFE/ESL e FormIDs locais `0x810`–`0x812` (a 1.0.1 acrescenta o global `0x813`); requer `Fallout4.esm`, `DLCCoast.esm` e `DLCNukaWorld.esm`.
 - O pacote `UQM-1.0.0.zip` contém o plugin, os scripts Papyrus compilados, a configuração do MCM, a licença MIT e a licença/atribuição CC BY-SA 4.0 dos dados.
 - Os cabeçalhos dos scripts `.pex` são sanitizados no build, sem caminho local do código-fonte, usuário do Windows, nome do computador ou pasta temporária.

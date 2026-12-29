@@ -43,6 +43,13 @@ float Property MinimumIntervalSeconds = 5.0 Auto Const
 bool Property VerboseLog = false Auto Const
 int Property TIMER_ID = 1 Auto Const
 
+; --- Revisao dos dados (limpeza de saves antigos) ---------------------------
+; Mude DataRevision no script e no plugin sempre que os alvos (aliases) mudarem
+; de lugar. Saves antigos guardam os alvos da versao anterior do plugin; a
+; quest e reiniciada uma vez para o jogo preencher os aliases de novo.
+int Property DataRevision = 2 Auto Const
+GlobalVariable Property DataRevisionGlobal Auto Const
+
 ; --- Estado (persistido no save) --------------------------------------------
 bool[] Revealed
 bool[] Shown
@@ -58,10 +65,38 @@ EndEvent
 
 
 Function Initialize()
+    if MigrateLegacySave()
+        return
+    endif
     EnsureInit()
     EnsureHolotape()
     RefreshMarkers()
     RestartTimer()
+EndFunction
+
+
+; Saves antigos guardam o alvo (alias) da versao do plugin que estava
+; instalada. Quando a lista de quests muda de posicao, o rotulo novo pode
+; aparecer em cima do alvo antigo (ex.: "Refugio 81" em cima da Daisy). Nesse
+; caso a quest e reiniciada uma vez para o jogo preencher os aliases de novo.
+bool Function MigrateLegacySave()
+    if DataRevisionGlobal == None
+        return false
+    endif
+    if DataRevisionGlobal.GetValueInt() >= DataRevision
+        return false
+    endif
+    if !initialized
+        ; Jogo novo (ou primeira instalacao): os aliases acabaram de ser
+        ; preenchidos com os dados atuais; so registra a revisao.
+        DataRevisionGlobal.SetValueInt(DataRevision)
+        return false
+    endif
+    DataRevisionGlobal.SetValueInt(DataRevision)
+    Debug.Trace("[UQM] Dados de save antigo: reiniciando a quest para limpar aliases antigos.")
+    Reset()
+    Start()
+    return true
 EndFunction
 
 
@@ -84,6 +119,9 @@ EndFunction
 
 ; Chamado pelo script do alias do jogador quando um save e carregado.
 Function HandlePlayerLoadGame()
+    if MigrateLegacySave()
+        return
+    endif
     EnsureInit()
     EnsureHolotape()
     CancelTimer(TIMER_ID)
@@ -159,6 +197,9 @@ EndFunction
 
 ; Chamado pelo menu Pip-Boy ou pelo MCM: revela o ponto elegivel mais proximo.
 Function RevealNext()
+    if MigrateLegacySave()
+        return
+    endif
     EnsureInit()
     EnsureHolotape()
     Debug.Notification("UQM: verificando " + TargetQuests.Length + " missoes; aguarde.")
@@ -184,6 +225,9 @@ EndFunction
 
 ; Chamado pelo menu Pip-Boy ou pelo MCM: preenche vagas, ate o limite de cinco.
 Function RevealFive()
+    if MigrateLegacySave()
+        return
+    endif
     EnsureInit()
     EnsureHolotape()
     Debug.Notification("UQM: verificando " + TargetQuests.Length + " missoes para achar ate cinco pontos; aguarde.")
@@ -275,6 +319,9 @@ EndFunction
 
 
 Function ForceRefresh()
+    if MigrateLegacySave()
+        return
+    endif
     EnsureHolotape()
     Debug.Notification("UQM: atualizando os pontos ativos; aguarde.")
     RefreshMarkers()
@@ -283,6 +330,9 @@ EndFunction
 
 
 Function DiagnoseAvailability()
+    if MigrateLegacySave()
+        return
+    endif
     EnsureHolotape()
     Debug.Notification("UQM: conferindo a disponibilidade das missoes; aguarde.")
     if TargetQuests == None
@@ -338,6 +388,9 @@ EndFunction
 
 
 Function HideAll()
+    if MigrateLegacySave()
+        return
+    endif
     EnsureInit()
     EnsureHolotape()
     Debug.Notification("UQM: removendo os marcadores ativos; aguarde.")
