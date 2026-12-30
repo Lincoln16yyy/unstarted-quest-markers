@@ -134,7 +134,8 @@
         "edid": "V81_TinaDeLuca",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Tina De Luca"
     },
     {
       "editor_id": "MS13",
@@ -166,7 +167,8 @@
         "edid": "PaulPembroke",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Paul Pembroke"
     },
     {
       "editor_id": "MS09Mission02",
@@ -198,7 +200,8 @@
         "edid": "EdwardDeegan",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Edward Deegan"
     },
     {
       "editor_id": "V81_01",
@@ -230,7 +233,8 @@
         "edid": "V81_ErinCombes",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Erin Combes"
     },
     {
       "editor_id": "MS02",
@@ -262,7 +266,8 @@
         "edid": "DonnyKowalsky",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Donny Kowalski"
     },
     {
       "editor_id": "MS19",
@@ -294,7 +299,8 @@
         "edid": "V81_PriscillaPenske",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Dr. Penske"
     },
     {
       "editor_id": "MS17",
@@ -325,7 +331,8 @@
         "name": "Honest Dan",
         "source": "manual"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Honest Dan"
     },
     {
       "editor_id": "MS01",
@@ -357,7 +364,8 @@
         "edid": "Billy",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Billy Peabody"
     },
     {
       "editor_id": "MS11",
@@ -389,7 +397,8 @@
         "edid": "MS11Lookout",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Lookout"
     },
     {
       "editor_id": "DN079",
@@ -421,7 +430,8 @@
         "edid": "TheodoreCollins",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Theodore Collins"
     },
     {
       "editor_id": "DialogueDrumlinDiner",
@@ -452,7 +462,8 @@
         "name": "Trudy",
         "source": "manual"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Trudy"
     },
     {
       "editor_id": "FFDiamondCity06",
@@ -484,7 +495,8 @@
         "edid": "MoeCronin",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Moe Cronin"
     },
     {
       "editor_id": "FFDiamondCity01",
@@ -515,7 +527,8 @@
         "name": "Abbot",
         "source": "manual"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Abbot"
     },
     {
       "editor_id": "DN101",
@@ -579,7 +592,8 @@
         "edid": "Daisy",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Daisy"
     },
     {
       "editor_id": "DN138",
@@ -642,7 +656,8 @@
         "edid": "V81_KatherinePinn",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Katy Pinn"
     },
     {
       "editor_id": "MS09Mission01",
@@ -674,7 +689,8 @@
         "edid": "EdwardDeegan",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Edward Deegan"
     },
     {
       "editor_id": "FFDiamondCity07",
@@ -706,7 +722,8 @@
         "edid": "CompanionPiper",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Piper Wright"
     },
     {
       "editor_id": "MS16",
@@ -738,7 +755,8 @@
         "edid": "MS16BobbiNoNose",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Bobbi No-Nose"
     },
     {
       "editor_id": "MS05B",
@@ -805,7 +823,8 @@
       "gate": null,
       "requires": "MS13PaulDies",
       "requires_stage": 50,
-      "requires_not_stage": 0
+      "requires_not_stage": 0,
+      "hint": "falar com Darcy Pembroke"
     },
     {
       "editor_id": "MS09",
@@ -837,7 +856,8 @@
         "edid": "",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Jack Cabot"
     },
     {
       "editor_id": "MS04",
@@ -869,7 +889,8 @@
         "edid": "KentConnolly",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Kent Connolly"
     },
     {
       "editor_id": "DialogueGoodneighborRufus",
@@ -901,7 +922,8 @@
         "edid": "RufusRubins",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Rufus Rubins"
     },
     {
       "editor_id": "DN143",
@@ -997,7 +1019,8 @@
         "edid": "AbrahamFinch",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Abraham Finch"
     },
     {
       "editor_id": "MinRecruit03",
@@ -1029,7 +1052,8 @@
         "edid": "BlakeAbernathy",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Blake Abernathy"
     },
     {
       "editor_id": "Min01",
@@ -1061,7 +1085,8 @@
         "edid": "Sturges",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Sturges"
     },
     {
       "editor_id": "DN151",
@@ -1093,7 +1118,8 @@
         "edid": "SupervisorWhite",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Supervisor White"
     },
     {
       "editor_id": "BoSM04",
@@ -1224,7 +1250,8 @@
         "edid": "DoctorCarrington",
         "source": "wiki"
       },
-      "gate": "railroad"
+      "gate": "railroad",
+      "hint": "falar com Stanley Carrington"
     },
     {
       "editor_id": "RRR04",
@@ -1256,7 +1283,8 @@
         "edid": "PAM",
         "source": "wiki"
       },
-      "gate": "railroad"
+      "gate": "railroad",
+      "hint": "falar com Predictive Analytic Machine"
     },
     {
       "editor_id": "RRR01a",
@@ -1288,7 +1316,8 @@
         "edid": "DoctorCarrington",
         "source": "wiki"
       },
-      "gate": "railroad"
+      "gate": "railroad",
+      "hint": "falar com Doctor Carrington"
     },
     {
       "editor_id": "RRR01b",
@@ -1320,7 +1349,8 @@
         "edid": "DoctorCarrington",
         "source": "wiki"
       },
-      "gate": "railroad"
+      "gate": "railroad",
+      "hint": "falar com Doctor Carrington"
     },
     {
       "editor_id": "RRM02",
@@ -1352,7 +1382,8 @@
         "edid": "Desdemona",
         "source": "wiki"
       },
-      "gate": "railroad"
+      "gate": "railroad",
+      "hint": "falar com Desdemona"
     },
     {
       "editor_id": "RR301",
@@ -1384,7 +1415,8 @@
         "edid": "Desdemona",
         "source": "wiki"
       },
-      "gate": "railroad"
+      "gate": "railroad",
+      "hint": "falar com Desdemona"
     },
     {
       "editor_id": "COMCaitQuest",
@@ -1416,7 +1448,8 @@
         "edid": "CompanionCait",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Cait"
     },
     {
       "editor_id": "COMCurieQuest",
@@ -1447,7 +1480,8 @@
         "name": "Curie",
         "source": "manual"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Curie"
     },
     {
       "editor_id": "COMMacCreadyQuest",
@@ -1479,7 +1513,8 @@
         "edid": "",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com MacCready"
     },
     {
       "editor_id": "MS07c",
@@ -1514,7 +1549,8 @@
       "gate": null,
       "requires": "MQ202",
       "requires_stage": -1,
-      "requires_not_stage": 0
+      "requires_not_stage": 0,
+      "hint": "falar com Nick Valentine"
     },
     {
       "editor_id": "DN054",
@@ -1578,7 +1614,8 @@
         "edid": "Solomon",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Solomon"
     },
     {
       "editor_id": "CZ",
@@ -1645,7 +1682,8 @@
       "gate": null,
       "requires": "MQ104",
       "requires_stage": -1,
-      "requires_not_stage": 0
+      "requires_not_stage": 0,
+      "hint": "falar com Ellie Perkins"
     },
     {
       "editor_id": "FFBunkerHill01",
@@ -1677,7 +1715,8 @@
         "edid": "JoeSavoldi",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Joe Savoldi"
     },
     {
       "editor_id": "DN070",
@@ -1741,7 +1780,8 @@
         "edid": "DoctorDuff",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Doctor Duff"
     },
     {
       "editor_id": "DN049",
@@ -1773,7 +1813,8 @@
         "edid": "DN049_LvlMrHandyGreeter",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Greeter"
     },
     {
       "editor_id": "DogmeatQuest",
@@ -1869,7 +1910,8 @@
         "edid": "FredAllen",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Fred Allen"
     },
     {
       "editor_id": "FFDiamondCity02",
@@ -1901,7 +1943,8 @@
         "edid": "Geneva",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Geneva"
     },
     {
       "editor_id": "FFGoodneighbor06",
@@ -1932,7 +1975,8 @@
         "name": "MacCready",
         "source": "manual"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com MacCready"
     },
     {
       "editor_id": "DN123",
@@ -1964,7 +2008,8 @@
         "edid": "DN123_Ness",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Ness"
     },
     {
       "editor_id": "FFDiamondCity08",
@@ -1996,7 +2041,8 @@
         "edid": "Sheffield",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Sheffield"
     },
     {
       "editor_id": "FFDiamondCity04",
@@ -2028,7 +2074,8 @@
         "edid": "ShengKawolski",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Sheng Kawolski"
     },
     {
       "editor_id": "FFBunkerHill03",
@@ -2060,7 +2107,8 @@
         "edid": "Kessler",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Kessler"
     },
     {
       "editor_id": "FFGoodneighbor07",
@@ -2092,7 +2140,8 @@
         "edid": "Hancock",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com John Hancock"
     },
     {
       "editor_id": "FFGoodneighbor04",
@@ -2124,7 +2173,8 @@
         "edid": "WhitechapelCharlie",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Whitechapel Charlie"
     },
     {
       "editor_id": "FFBunkerHill02",
@@ -2156,7 +2206,8 @@
         "edid": "Deb",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Deb"
     },
     {
       "editor_id": "Vault81Tour",
@@ -2188,7 +2239,8 @@
         "edid": "V81_AustinEngilll",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Austin"
     },
     {
       "editor_id": "DN053",
@@ -2220,7 +2272,8 @@
         "edid": "Virgil",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Brian Virgil"
     },
     {
       "editor_id": "MQ00MamaMurphy",
@@ -2252,7 +2305,8 @@
         "edid": "MamaMurphy",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Mama Murphy"
     },
     {
       "editor_id": "DN050",
@@ -2316,7 +2370,8 @@
         "edid": "Thomas",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Brother Thomas"
     },
     {
       "editor_id": "FFDiamondCity09",
@@ -2348,7 +2403,8 @@
         "edid": "MissEdna",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Miss Edna"
     },
     {
       "editor_id": "InstKickOut",
@@ -2412,7 +2468,8 @@
         "edid": "DannySullivan",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Danny Sullivan"
     },
     {
       "editor_id": "MS07a",
@@ -2514,7 +2571,8 @@
       "gate": null,
       "requires": "MQ104",
       "requires_stage": 0,
-      "requires_not_stage": 50
+      "requires_not_stage": 50,
+      "hint": "falar com Irma"
     },
     {
       "editor_id": "InstM03",

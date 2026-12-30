@@ -38,7 +38,8 @@
         "edid": "DLC03_Vault118_HandyPearl",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Pearl"
     },
     {
       "editor_id": "DLC03FarHarborFF01",
@@ -70,7 +71,8 @@
         "edid": "DLC03CassieDalton",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Cassie Dalton"
     },
     {
       "editor_id": "DLC03FarHarborFF03a",
@@ -102,7 +104,8 @@
         "edid": "Mariner",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com The Mariner"
     },
     {
       "editor_id": "DLC03FarHarborFF03b",
@@ -133,7 +136,8 @@
         "name": "The Mariner",
         "source": "manual"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com The Mariner"
     },
     {
       "editor_id": "DLC03FarHarborFF03c",
@@ -165,7 +169,8 @@
         "edid": "Mariner",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com The Mariner"
     },
     {
       "editor_id": "DLC03FarHarborFF02",
@@ -197,7 +202,8 @@
         "edid": "Avery",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Captain Avery"
     },
     {
       "editor_id": "DLC03FarHarborM02",
@@ -229,7 +235,8 @@
         "edid": "CaptainAvery",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Captain Avery"
     },
     {
       "editor_id": "DLC03FarHarborM01",
@@ -293,7 +300,8 @@
         "edid": "DLC03TeddyWright",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Teddy Wright"
     },
     {
       "editor_id": "DLC03FarHarborS03",
@@ -325,7 +333,8 @@
         "edid": "Mariner",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com The Mariner"
     },
     {
       "editor_id": "DLC03FarHarborS01",
@@ -357,7 +366,8 @@
         "edid": "DLC03Mitch",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Mitch"
     },
     {
       "editor_id": "DLC03FarHarborS02",
@@ -389,7 +399,8 @@
         "edid": "SmallBertha",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Small Bertha"
     },
     {
       "editor_id": "DLC03AcadiaM03",
@@ -421,7 +432,8 @@
         "edid": "DLC03Faraday",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Faraday"
     },
     {
       "editor_id": "DLC03AcadiaM01",
@@ -453,7 +465,8 @@
         "edid": "Chase",
         "source": "alias"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Chase"
     },
     {
       "editor_id": "DLC03AcadiaM04",
@@ -485,7 +498,8 @@
         "edid": "DLC03Cog",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Cog"
     },
     {
       "editor_id": "DLC03AcadiaM02",
@@ -517,7 +531,8 @@
         "edid": "DLC03Dejen",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Dejen"
     },
     {
       "editor_id": "DLC03CoA_FFNucleus03",
@@ -548,7 +563,8 @@
         "name": "Sister Mai",
         "source": "manual"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Sister Mai"
     },
     {
       "editor_id": "DLC03AtomM02",
@@ -580,7 +596,8 @@
         "edid": "Richter",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Grand Zealot Richter"
     },
     {
       "editor_id": "DLC03AtomM01",
@@ -612,7 +629,8 @@
         "edid": "GrandZealot",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Grand Zealot Richter"
     },
     {
       "editor_id": "DLC03CoA_FFNucleus01",
@@ -644,7 +662,8 @@
         "edid": "ZealotWare",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Zealot Ware"
     },
     {
       "editor_id": "DLC03CoA_FFNucleus02",
@@ -676,7 +695,8 @@
         "edid": "HighConfessor",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com High Confessor Tektus"
     },
     {
       "editor_id": "DLC03Acadia_BoS",
@@ -741,7 +761,8 @@
         "edid": "SierraPetrovita {{Icon|FO3}}<br />DLC04SierraPetrovita {{Icon|FO4NW}}",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Sierra Petrovita"
     },
     {
       "editor_id": "DLC04RaiderKickout",
@@ -773,7 +794,8 @@
         "edid": "DLC04MackenzieBridgeman",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Mackenzie Bridgeman"
     },
     {
       "editor_id": "DLC04SettlementFF02",
@@ -805,7 +827,8 @@
         "edid": "DLC04EncNira",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com N.I.R.A."
     },
     {
       "editor_id": "DLC04MS02",
@@ -837,7 +860,8 @@
         "edid": "DLC04_DaraHubbell",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Dara Hubbell"
     },
     {
       "editor_id": "DLC03Acadia_Institute",
