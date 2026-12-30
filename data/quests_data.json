@@ -1508,38 +1508,6 @@
       "requires_not_stage": 0
     },
     {
-      "editor_id": "FFGoodneighbor05",
-      "form_id": "001120DE",
-      "plugin": "Fallout4.esm",
-      "type": "misc",
-      "category": "miscellaneous",
-      "name": "Art Appreciation",
-      "start_location": "Goodneighbor",
-      "start_cell": null,
-      "approx_coords": {
-        "x": 20826.12,
-        "y": -11904.71,
-        "z": 762.97,
-        "worldspace": "Goodneighbor",
-        "worldspace_form_id": "00054BD5",
-        "vanilla_marker_form_id": "00022628",
-        "vanilla_marker_plugin": "Fallout4.esm",
-        "vanilla_marker_name": "Goodneighbor"
-      },
-      "is_radiant": false,
-      "enabled_by_default": true,
-      "notes": "",
-      "target": {
-        "type": "npc",
-        "form_id": "00022613",
-        "plugin": "Fallout4.esm",
-        "name": "John Hancock",
-        "edid": "Hancock",
-        "source": "wiki"
-      },
-      "gate": null
-    },
-    {
       "editor_id": "DN054",
       "form_id": "00048516",
       "plugin": "Fallout4.esm",
