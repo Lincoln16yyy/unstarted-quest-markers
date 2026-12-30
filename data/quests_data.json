@@ -70,7 +70,8 @@
         "edid": "VadimBobrovRef",
         "source": "wiki"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Vadim Bobrov no Dugout Inn"
     },
     {
       "editor_id": "MS10b",
@@ -624,7 +625,8 @@
         "name": "Sully Mathis",
         "source": "location"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Sully Mathis em Thicket Excavations"
     },
     {
       "editor_id": "V81_04",
@@ -987,7 +989,7 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "explorar o Refúgio 81"
+      "hint": "usar o interfone do Refúgio 81"
     },
     {
       "editor_id": "DN121",
@@ -1582,7 +1584,7 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "explorar a Garagem dos Gatos do Átomo"
+      "hint": "falar com Zeke na Garagem dos Gatos do Átomo"
     },
     {
       "editor_id": "FFDiamondCity03",
