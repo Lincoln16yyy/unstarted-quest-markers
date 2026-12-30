@@ -2,6 +2,8 @@
 
 ## 1.0.1 (em preparação, não publicado)
 
+- Revisão da branch `review-items` (30/12/2026): `InstKickOut` removida da lista (quest auto-iniciada ao ser banido); missões do Kells bloqueadas durante `BoS304` (`Ad Victoriam`, estágio 10); `RepairAliases` corrigido para ignorar `ActorBase`; `DataRevision` subiu para 11; `DiagnoseAvailability` conta pré-requisito e NPC desabilitado; MCM em inglês e build `-Lang en` com ZIP separado. A auditoria dos 111 pré-requisitos e a confirmação de alvos/dicas no FO4Edit ficam registradas em `docs/PREREQ_AUDIT.md`, com pendências marcadas.
+
 - Reancoradas todas as entradas de Diamond City e Goodneighbor para os marcadores e worldspaces corretos: `0001CAD5` (`Diamond City`, worldspace `00000F94`) e `00022628` (`Goodneighbor`, worldspace `00054BD5`). Antes elas usavam marcadores da Commonwealth (`0014536B` Apartamentos Parkview e `001A5B66` Livraria Old Corner), o que exibia o nome do local errado e quebrava a escolha do alvo mais próximo dentro dessas cidades.
 - Corrigidos os alvos/âncoras de `FFDiamondCity02` (alvo passou a ser a NPC Geneva), `MS07c` (âncora em Diamond City), `COMMacCreadyQuest` (âncora em Goodneighbor) e `BoSM01` (âncora em A Prydwen).
 - Restauradas as 13 entradas removidas nas builds de teste, agora com alvo e âncora corrigidos:

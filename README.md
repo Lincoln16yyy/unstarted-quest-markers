@@ -8,7 +8,7 @@
 
 O mod adiciona a fita **Unstarted Quest Markers** ao Pip-Boy. Com ela, você pode revelar pontos de início de missões ainda não iniciadas (até cinco ativos), atualizar os pontos existentes, diagnosticar por que nenhum alvo está disponível ou ocultar todos os pontos. O objetivo aparece como **Ponto de Interesse** e some quando a missão real começa ou termina.
 
-O texto dentro do mod está em português.
+O texto dentro do mod está em português. Há um pacote separado em inglês (`UQM-1.0.1-EN.zip`) com rótulos, terminal e MCM em inglês; as notificações do script ainda estão em português (pendente).
 
 ## Requisitos
 
@@ -44,7 +44,7 @@ Desative e remova o mod pelo Vortex/MO2. Para evitar dados de quest restantes no
 
 ## Limitações conhecidas
 
-- A lista é curada e contém 112 missões finitas; não inclui missões radiant, repetíveis, principais ou certas quests de ponteiro.
+- A lista é curada e contém 111 missões finitas; não inclui missões radiant, repetíveis, principais ou certas quests de ponteiro.
 - O alvo pode ser um NPC ou uma referência vanilla. Em interiores, o jogo pode mostrar o marcador na entrada até você entrar.
 - As coordenadas e o nome do local são aproximados; o mod não garante que todo alvo esteja exatamente no ponto onde a missão começa.
 - Far Harbor e Nuka-World são obrigatórios porque são masters do plugin.
