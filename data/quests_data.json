@@ -38,7 +38,8 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "explorar o Laboratório Cambridge Polymer"
+      "hint": "explorar o Laboratório Cambridge Polymer",
+      "hint_en": "explore Cambridge Polymer Labs"
     },
     {
       "editor_id": "MS14",
@@ -71,7 +72,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Vadim Bobrov no Dugout Inn"
+      "hint": "falar com Vadim Bobrov no Dugout Inn",
+      "hint_en": "talk to Vadim Bobrov at the Dugout Inn"
     },
     {
       "editor_id": "MS10b",
@@ -103,7 +105,8 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "subir a Trinity Tower e resgatar Rex"
+      "hint": "subir a Trinity Tower e resgatar Rex",
+      "hint_en": "climb Trinity Tower and rescue Rex"
     },
     {
       "editor_id": "V81_03",
@@ -136,7 +139,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Tina De Luca"
+      "hint": "falar com Tina De Luca",
+      "hint_en": "talk to Tina De Luca"
     },
     {
       "editor_id": "MS13",
@@ -169,7 +173,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Paul Pembroke"
+      "hint": "falar com Paul Pembroke",
+      "hint_en": "talk to Paul Pembroke"
     },
     {
       "editor_id": "MS09Mission02",
@@ -202,7 +207,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Edward Deegan"
+      "hint": "falar com Edward Deegan",
+      "hint_en": "talk to Edward Deegan"
     },
     {
       "editor_id": "V81_01",
@@ -235,7 +241,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Erin Combes"
+      "hint": "falar com Erin Combes",
+      "hint_en": "talk to Erin Combes"
     },
     {
       "editor_id": "MS02",
@@ -268,7 +275,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Donny Kowalski"
+      "hint": "falar com Donny Kowalski",
+      "hint_en": "talk to Donny Kowalski"
     },
     {
       "editor_id": "MS19",
@@ -301,7 +309,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Dr. Penske"
+      "hint": "falar com Dr. Penske",
+      "hint_en": "talk to Dr. Penske"
     },
     {
       "editor_id": "MS17",
@@ -333,7 +342,8 @@
         "source": "manual"
       },
       "gate": null,
-      "hint": "falar com Honest Dan"
+      "hint": "falar com Honest Dan",
+      "hint_en": "talk to Honest Dan"
     },
     {
       "editor_id": "MS01",
@@ -366,7 +376,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Billy Peabody"
+      "hint": "falar com Billy Peabody",
+      "hint_en": "talk to Billy Peabody"
     },
     {
       "editor_id": "MS11",
@@ -399,7 +410,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Lookout"
+      "hint": "falar com Lookout",
+      "hint_en": "talk to Lookout"
     },
     {
       "editor_id": "DN079",
@@ -432,7 +444,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Theodore Collins"
+      "hint": "falar com Theodore Collins",
+      "hint_en": "talk to Theodore Collins"
     },
     {
       "editor_id": "DialogueDrumlinDiner",
@@ -464,7 +477,8 @@
         "source": "manual"
       },
       "gate": null,
-      "hint": "falar com Trudy"
+      "hint": "falar com Trudy",
+      "hint_en": "talk to Trudy"
     },
     {
       "editor_id": "FFDiamondCity06",
@@ -497,7 +511,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Moe Cronin"
+      "hint": "falar com Moe Cronin",
+      "hint_en": "talk to Moe Cronin"
     },
     {
       "editor_id": "FFDiamondCity01",
@@ -529,7 +544,8 @@
         "source": "manual"
       },
       "gate": null,
-      "hint": "falar com Abbot"
+      "hint": "falar com Abbot",
+      "hint_en": "talk to Abbot"
     },
     {
       "editor_id": "DN101",
@@ -561,7 +577,8 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "explorar a Galeria Pickman"
+      "hint": "explorar a Galeria Pickman",
+      "hint_en": "explore Pickman Gallery"
     },
     {
       "editor_id": "FFGoodneighbor02",
@@ -594,7 +611,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Daisy"
+      "hint": "falar com Daisy",
+      "hint_en": "talk to Daisy"
     },
     {
       "editor_id": "DN138",
@@ -626,7 +644,8 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "falar com Sully Mathis em Thicket Excavations"
+      "hint": "falar com Sully Mathis em Thicket Excavations",
+      "hint_en": "talk to Sully Mathis at Thicket Excavations"
     },
     {
       "editor_id": "V81_04",
@@ -659,7 +678,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Katy Pinn"
+      "hint": "falar com Katy Pinn",
+      "hint_en": "talk to Katy Pinn"
     },
     {
       "editor_id": "MS09Mission01",
@@ -692,7 +712,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Edward Deegan"
+      "hint": "falar com Edward Deegan",
+      "hint_en": "talk to Edward Deegan"
     },
     {
       "editor_id": "FFDiamondCity07",
@@ -725,7 +746,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Piper Wright"
+      "hint": "falar com Piper Wright",
+      "hint_en": "talk to Piper Wright"
     },
     {
       "editor_id": "MS16",
@@ -758,7 +780,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Bobbi No-Nose"
+      "hint": "falar com Bobbi No-Nose",
+      "hint_en": "talk to Bobbi No-Nose"
     },
     {
       "editor_id": "MS05B",
@@ -790,7 +813,8 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "explorar o Museu de Bruxaria"
+      "hint": "explorar o Museu de Bruxaria",
+      "hint_en": "explore the Museum of Witchcraft"
     },
     {
       "editor_id": "MS13FindPhoto",
@@ -826,7 +850,8 @@
       "requires": "MS13PaulDies",
       "requires_stage": 50,
       "requires_not_stage": 0,
-      "hint": "falar com Darcy Pembroke"
+      "hint": "falar com Darcy Pembroke",
+      "hint_en": "talk to Darcy Pembroke"
     },
     {
       "editor_id": "MS09",
@@ -859,7 +884,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Jack Cabot"
+      "hint": "falar com Jack Cabot",
+      "hint_en": "talk to Jack Cabot"
     },
     {
       "editor_id": "MS04",
@@ -892,7 +918,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Kent Connolly"
+      "hint": "falar com Kent Connolly",
+      "hint_en": "talk to Kent Connolly"
     },
     {
       "editor_id": "DialogueGoodneighborRufus",
@@ -925,7 +952,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Rufus Rubins"
+      "hint": "falar com Rufus Rubins",
+      "hint_en": "talk to Rufus Rubins"
     },
     {
       "editor_id": "DN143",
@@ -957,7 +985,8 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "explorar o Refúgio 75"
+      "hint": "explorar o Refúgio 75",
+      "hint_en": "explore Vault 75"
     },
     {
       "editor_id": "V81_00_Intro",
@@ -989,7 +1018,8 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "usar o interfone do Refúgio 81"
+      "hint": "usar o interfone do Refúgio 81",
+      "hint_en": "use the Vault 81 intercom"
     },
     {
       "editor_id": "DN121",
@@ -1022,7 +1052,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Abraham Finch"
+      "hint": "falar com Abraham Finch",
+      "hint_en": "talk to Abraham Finch"
     },
     {
       "editor_id": "MinRecruit03",
@@ -1055,7 +1086,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Blake Abernathy"
+      "hint": "falar com Blake Abernathy",
+      "hint_en": "talk to Blake Abernathy"
     },
     {
       "editor_id": "Min01",
@@ -1088,7 +1120,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Sturges"
+      "hint": "falar com Sturges",
+      "hint_en": "talk to Sturges"
     },
     {
       "editor_id": "DN151",
@@ -1121,7 +1154,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Supervisor White"
+      "hint": "falar com Supervisor White",
+      "hint_en": "talk to Supervisor White"
     },
     {
       "editor_id": "BoSM04",
@@ -1154,7 +1188,8 @@
         "source": "location"
       },
       "gate": "bos",
-      "hint": "falar com Kells na Prydwen"
+      "hint": "falar com Kells na Prydwen",
+      "hint_en": "talk to Kells on the Prydwen"
     },
     {
       "editor_id": "BoSM02",
@@ -1187,7 +1222,8 @@
         "source": "location"
       },
       "gate": "bos",
-      "hint": "falar com Kells na Prydwen"
+      "hint": "falar com Kells na Prydwen",
+      "hint_en": "talk to Kells on the Prydwen"
     },
     {
       "editor_id": "BoSM01",
@@ -1220,7 +1256,8 @@
         "source": "location"
       },
       "gate": "bos",
-      "hint": "falar com Kells (ou Danse) na Prydwen"
+      "hint": "falar com Kells (ou Danse) na Prydwen",
+      "hint_en": "talk to Kells (or Danse) on the Prydwen"
     },
     {
       "editor_id": "RRM01",
@@ -1253,7 +1290,8 @@
         "source": "wiki"
       },
       "gate": "railroad",
-      "hint": "falar com Stanley Carrington"
+      "hint": "falar com Stanley Carrington",
+      "hint_en": "talk to Stanley Carrington"
     },
     {
       "editor_id": "RRR04",
@@ -1286,7 +1324,8 @@
         "source": "wiki"
       },
       "gate": "railroad",
-      "hint": "falar com Predictive Analytic Machine"
+      "hint": "falar com Predictive Analytic Machine",
+      "hint_en": "talk to Predictive Analytic Machine"
     },
     {
       "editor_id": "RRR01a",
@@ -1319,7 +1358,8 @@
         "source": "wiki"
       },
       "gate": "railroad",
-      "hint": "falar com Doctor Carrington"
+      "hint": "falar com Doctor Carrington",
+      "hint_en": "talk to Doctor Carrington"
     },
     {
       "editor_id": "RRR01b",
@@ -1352,7 +1392,8 @@
         "source": "wiki"
       },
       "gate": "railroad",
-      "hint": "falar com Doctor Carrington"
+      "hint": "falar com Doctor Carrington",
+      "hint_en": "talk to Doctor Carrington"
     },
     {
       "editor_id": "RRM02",
@@ -1385,7 +1426,8 @@
         "source": "wiki"
       },
       "gate": "railroad",
-      "hint": "falar com Desdemona"
+      "hint": "falar com Desdemona",
+      "hint_en": "talk to Desdemona"
     },
     {
       "editor_id": "RR301",
@@ -1418,7 +1460,8 @@
         "source": "wiki"
       },
       "gate": "railroad",
-      "hint": "falar com Desdemona"
+      "hint": "falar com Desdemona",
+      "hint_en": "talk to Desdemona"
     },
     {
       "editor_id": "COMCaitQuest",
@@ -1451,7 +1494,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Cait"
+      "hint": "falar com Cait",
+      "hint_en": "talk to Cait"
     },
     {
       "editor_id": "COMCurieQuest",
@@ -1483,7 +1527,8 @@
         "source": "manual"
       },
       "gate": null,
-      "hint": "falar com Curie"
+      "hint": "falar com Curie",
+      "hint_en": "talk to Curie"
     },
     {
       "editor_id": "COMMacCreadyQuest",
@@ -1516,7 +1561,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com MacCready"
+      "hint": "falar com MacCready",
+      "hint_en": "talk to MacCready"
     },
     {
       "editor_id": "MS07c",
@@ -1552,7 +1598,8 @@
       "requires": "MQ202",
       "requires_stage": -1,
       "requires_not_stage": 0,
-      "hint": "falar com Nick Valentine"
+      "hint": "falar com Nick Valentine",
+      "hint_en": "talk to Nick Valentine"
     },
     {
       "editor_id": "DN054",
@@ -1584,7 +1631,8 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "falar com Zeke na Garagem dos Gatos do Átomo"
+      "hint": "falar com Zeke na Garagem dos Gatos do Átomo",
+      "hint_en": "talk to Zeke at the Atom Cats Garage"
     },
     {
       "editor_id": "FFDiamondCity03",
@@ -1617,7 +1665,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Solomon"
+      "hint": "falar com Solomon",
+      "hint_en": "talk to Solomon"
     },
     {
       "editor_id": "CZ",
@@ -1649,7 +1698,8 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "explorar a Zona de Combate"
+      "hint": "explorar a Zona de Combate",
+      "hint_en": "explore the Combat Zone"
     },
     {
       "editor_id": "MS07",
@@ -1685,7 +1735,8 @@
       "requires": "MQ104",
       "requires_stage": -1,
       "requires_not_stage": 0,
-      "hint": "falar com Ellie Perkins"
+      "hint": "falar com Ellie Perkins",
+      "hint_en": "talk to Ellie Perkins"
     },
     {
       "editor_id": "FFBunkerHill01",
@@ -1718,7 +1769,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Joe Savoldi"
+      "hint": "falar com Joe Savoldi",
+      "hint_en": "talk to Joe Savoldi"
     },
     {
       "editor_id": "DN070",
@@ -1750,7 +1802,8 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "procurar tesouros em Jamaica Plain"
+      "hint": "procurar tesouros em Jamaica Plain",
+      "hint_en": "search for treasures in Jamaica Plain"
     },
     {
       "editor_id": "FFDiamondCity05",
@@ -1783,7 +1836,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Doctor Duff"
+      "hint": "falar com Doctor Duff",
+      "hint_en": "talk to Doctor Duff"
     },
     {
       "editor_id": "DN049",
@@ -1816,7 +1870,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Greeter"
+      "hint": "falar com Greeter",
+      "hint_en": "talk to Greeter"
     },
     {
       "editor_id": "DogmeatQuest",
@@ -1848,7 +1903,8 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "encontrar Dogmeat no Posto Red Rocket"
+      "hint": "encontrar Dogmeat no Posto Red Rocket",
+      "hint_en": "find Dogmeat at Red Rocket Truck Stop"
     },
     {
       "editor_id": "DN083_Barney",
@@ -1880,7 +1936,8 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "explorar a Casa da Família Rook"
+      "hint": "explorar a Casa da Família Rook",
+      "hint_en": "explore the Rook Family House"
     },
     {
       "editor_id": "FFGoodneighbor03",
@@ -1913,7 +1970,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Fred Allen"
+      "hint": "falar com Fred Allen",
+      "hint_en": "talk to Fred Allen"
     },
     {
       "editor_id": "FFDiamondCity02",
@@ -1946,7 +2004,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Geneva"
+      "hint": "falar com Geneva",
+      "hint_en": "talk to Geneva"
     },
     {
       "editor_id": "FFGoodneighbor06",
@@ -1978,7 +2037,8 @@
         "source": "manual"
       },
       "gate": null,
-      "hint": "falar com MacCready"
+      "hint": "falar com MacCready",
+      "hint_en": "talk to MacCready"
     },
     {
       "editor_id": "DN123",
@@ -2011,7 +2071,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Ness"
+      "hint": "falar com Ness",
+      "hint_en": "talk to Ness"
     },
     {
       "editor_id": "FFDiamondCity08",
@@ -2044,7 +2105,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Sheffield"
+      "hint": "falar com Sheffield",
+      "hint_en": "talk to Sheffield"
     },
     {
       "editor_id": "FFDiamondCity04",
@@ -2077,7 +2139,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Sheng Kawolski"
+      "hint": "falar com Sheng Kawolski",
+      "hint_en": "talk to Sheng Kawolski"
     },
     {
       "editor_id": "FFBunkerHill03",
@@ -2110,7 +2173,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Kessler"
+      "hint": "falar com Kessler",
+      "hint_en": "talk to Kessler"
     },
     {
       "editor_id": "FFGoodneighbor07",
@@ -2143,7 +2207,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com John Hancock"
+      "hint": "falar com John Hancock",
+      "hint_en": "talk to John Hancock"
     },
     {
       "editor_id": "FFGoodneighbor04",
@@ -2176,7 +2241,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Whitechapel Charlie"
+      "hint": "falar com Whitechapel Charlie",
+      "hint_en": "talk to Whitechapel Charlie"
     },
     {
       "editor_id": "FFBunkerHill02",
@@ -2209,7 +2275,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Deb"
+      "hint": "falar com Deb",
+      "hint_en": "talk to Deb"
     },
     {
       "editor_id": "Vault81Tour",
@@ -2242,7 +2309,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Austin"
+      "hint": "falar com Austin",
+      "hint_en": "talk to Austin"
     },
     {
       "editor_id": "DN053",
@@ -2275,7 +2343,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Brian Virgil"
+      "hint": "falar com Brian Virgil",
+      "hint_en": "talk to Brian Virgil"
     },
     {
       "editor_id": "MQ00MamaMurphy",
@@ -2308,7 +2377,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Mama Murphy"
+      "hint": "falar com Mama Murphy",
+      "hint_en": "talk to Mama Murphy"
     },
     {
       "editor_id": "DN050",
@@ -2340,7 +2410,8 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "explorar a Fábrica da General Atomics"
+      "hint": "explorar a Fábrica da General Atomics",
+      "hint_en": "explore the General Atomics Factory"
     },
     {
       "editor_id": "DN019JoinCult",
@@ -2373,7 +2444,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Brother Thomas"
+      "hint": "falar com Brother Thomas",
+      "hint_en": "talk to Brother Thomas"
     },
     {
       "editor_id": "FFDiamondCity09",
@@ -2406,7 +2478,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Miss Edna"
+      "hint": "falar com Miss Edna",
+      "hint_en": "talk to Miss Edna"
     },
     {
       "editor_id": "InstKickOut",
@@ -2438,7 +2511,8 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "voltar ao Instituto (após ser banido)"
+      "hint": "voltar ao Instituto (após ser banido)",
+      "hint_en": "return to the Institute (after being banished)"
     },
     {
       "editor_id": "FFDiamondCity10",
@@ -2471,7 +2545,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Danny Sullivan"
+      "hint": "falar com Danny Sullivan",
+      "hint_en": "talk to Danny Sullivan"
     },
     {
       "editor_id": "MS07a",
@@ -2506,7 +2581,8 @@
       "requires": "MQ104",
       "requires_stage": -1,
       "requires_not_stage": 0,
-      "hint": "ler as anotações do caso Earl Sterling na agência Valentine"
+      "hint": "ler as anotações do caso Earl Sterling na agência Valentine",
+      "hint_en": "read Earl Sterling case notes at Valentine Detective Agency"
     },
     {
       "editor_id": "MS07b",
@@ -2538,7 +2614,8 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "ir ao topo de Faneuil Hall"
+      "hint": "ir ao topo de Faneuil Hall",
+      "hint_en": "go to the top of Faneuil Hall"
     },
     {
       "editor_id": "FFGoodneighbor01",
@@ -2574,7 +2651,8 @@
       "requires": "MQ104",
       "requires_stage": 0,
       "requires_not_stage": 50,
-      "hint": "falar com Irma"
+      "hint": "falar com Irma",
+      "hint_en": "talk to Irma"
     },
     {
       "editor_id": "InstM03",
@@ -2609,7 +2687,9 @@
       "gate": "institute",
       "requires": "Inst303",
       "requires_stage": -1,
-      "requires_not_stage": 0
+      "requires_not_stage": 0,
+      "hint_en": "talk to Newton Oberly in the Institute",
+      "hint": "falar com Newton Oberly no Instituto"
     },
     {
       "editor_id": "InstM01",
@@ -2644,7 +2724,9 @@
       "gate": "institute",
       "requires": "Inst301",
       "requires_stage": -1,
-      "requires_not_stage": 0
+      "requires_not_stage": 0,
+      "hint_en": "talk to Isaac Karlin in the Institute",
+      "hint": "falar com Isaac Karlin no Instituto"
     },
     {
       "editor_id": "InstM02",
@@ -2679,7 +2761,9 @@
       "gate": "institute",
       "requires": "Inst303",
       "requires_stage": -1,
-      "requires_not_stage": 0
+      "requires_not_stage": 0,
+      "hint_en": "talk to Justin Ayo in the Institute",
+      "hint": "falar com Justin Ayo no Instituto"
     },
     {
       "editor_id": "FFDiamondCityWanted01",
@@ -2711,7 +2795,8 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "ler o cartaz de procurado em Diamond City"
+      "hint": "ler o cartaz de procurado em Diamond City",
+      "hint_en": "read the wanted poster in Diamond City"
     },
     {
       "editor_id": "FFDiamondCityWanted04",
@@ -2743,7 +2828,8 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "ler o cartaz de procurado em Diamond City"
+      "hint": "ler o cartaz de procurado em Diamond City",
+      "hint_en": "read the wanted poster in Diamond City"
     },
     {
       "editor_id": "FFDiamondCityWanted07",
@@ -2775,7 +2861,8 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "ler o cartaz de procurado em Diamond City"
+      "hint": "ler o cartaz de procurado em Diamond City",
+      "hint_en": "read the wanted poster in Diamond City"
     },
     {
       "editor_id": "FFDiamondCity12",
@@ -2807,7 +2894,8 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "falar com os irmãos em Diamond City"
+      "hint": "falar com os irmãos em Diamond City",
+      "hint_en": "talk to the brothers in Diamond City"
     }
   ]
 }

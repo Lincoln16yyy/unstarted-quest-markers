@@ -39,7 +39,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Pearl"
+      "hint": "falar com Pearl",
+      "hint_en": "talk to Pearl"
     },
     {
       "editor_id": "DLC03FarHarborFF01",
@@ -72,7 +73,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Cassie Dalton"
+      "hint": "falar com Cassie Dalton",
+      "hint_en": "talk to Cassie Dalton"
     },
     {
       "editor_id": "DLC03FarHarborFF03a",
@@ -105,7 +107,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com The Mariner"
+      "hint": "falar com The Mariner",
+      "hint_en": "talk to The Mariner"
     },
     {
       "editor_id": "DLC03FarHarborFF03b",
@@ -137,7 +140,8 @@
         "source": "manual"
       },
       "gate": null,
-      "hint": "falar com The Mariner"
+      "hint": "falar com The Mariner",
+      "hint_en": "talk to The Mariner"
     },
     {
       "editor_id": "DLC03FarHarborFF03c",
@@ -170,7 +174,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com The Mariner"
+      "hint": "falar com The Mariner",
+      "hint_en": "talk to The Mariner"
     },
     {
       "editor_id": "DLC03FarHarborFF02",
@@ -203,7 +208,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Captain Avery"
+      "hint": "falar com Captain Avery",
+      "hint_en": "talk to Captain Avery"
     },
     {
       "editor_id": "DLC03FarHarborM02",
@@ -236,7 +242,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Captain Avery"
+      "hint": "falar com Captain Avery",
+      "hint_en": "talk to Captain Avery"
     },
     {
       "editor_id": "DLC03FarHarborM01",
@@ -268,7 +275,8 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "falar com Teddy Wright em Far Harbor"
+      "hint": "falar com Teddy Wright em Far Harbor",
+      "hint_en": "talk to Teddy Wright in Far Harbor"
     },
     {
       "editor_id": "DLC03FarHarborM03",
@@ -301,7 +309,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Teddy Wright"
+      "hint": "falar com Teddy Wright",
+      "hint_en": "talk to Teddy Wright"
     },
     {
       "editor_id": "DLC03FarHarborS03",
@@ -334,7 +343,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com The Mariner"
+      "hint": "falar com The Mariner",
+      "hint_en": "talk to The Mariner"
     },
     {
       "editor_id": "DLC03FarHarborS01",
@@ -367,7 +377,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Mitch"
+      "hint": "falar com Mitch",
+      "hint_en": "talk to Mitch"
     },
     {
       "editor_id": "DLC03FarHarborS02",
@@ -400,7 +411,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Small Bertha"
+      "hint": "falar com Small Bertha",
+      "hint_en": "talk to Small Bertha"
     },
     {
       "editor_id": "DLC03AcadiaM03",
@@ -433,7 +445,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Faraday"
+      "hint": "falar com Faraday",
+      "hint_en": "talk to Faraday"
     },
     {
       "editor_id": "DLC03AcadiaM01",
@@ -466,7 +479,8 @@
         "source": "alias"
       },
       "gate": null,
-      "hint": "falar com Chase"
+      "hint": "falar com Chase",
+      "hint_en": "talk to Chase"
     },
     {
       "editor_id": "DLC03AcadiaM04",
@@ -499,7 +513,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Cog"
+      "hint": "falar com Cog",
+      "hint_en": "talk to Cog"
     },
     {
       "editor_id": "DLC03AcadiaM02",
@@ -532,7 +547,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Dejen"
+      "hint": "falar com Dejen",
+      "hint_en": "talk to Dejen"
     },
     {
       "editor_id": "DLC03CoA_FFNucleus03",
@@ -564,7 +580,8 @@
         "source": "manual"
       },
       "gate": null,
-      "hint": "falar com Sister Mai"
+      "hint": "falar com Sister Mai",
+      "hint_en": "talk to Sister Mai"
     },
     {
       "editor_id": "DLC03AtomM02",
@@ -597,7 +614,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Grand Zealot Richter"
+      "hint": "falar com Grand Zealot Richter",
+      "hint_en": "talk to Grand Zealot Richter"
     },
     {
       "editor_id": "DLC03AtomM01",
@@ -630,7 +648,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Grand Zealot Richter"
+      "hint": "falar com Grand Zealot Richter",
+      "hint_en": "talk to Grand Zealot Richter"
     },
     {
       "editor_id": "DLC03CoA_FFNucleus01",
@@ -663,7 +682,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Zealot Ware"
+      "hint": "falar com Zealot Ware",
+      "hint_en": "talk to Zealot Ware"
     },
     {
       "editor_id": "DLC03CoA_FFNucleus02",
@@ -696,7 +716,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com High Confessor Tektus"
+      "hint": "falar com High Confessor Tektus",
+      "hint_en": "talk to High Confessor Tektus"
     },
     {
       "editor_id": "DLC03Acadia_BoS",
@@ -729,7 +750,8 @@
         "source": "location"
       },
       "gate": null,
-      "hint": "falar com Kells na Prydwen"
+      "hint": "falar com Kells na Prydwen",
+      "hint_en": "talk to Kells on the Prydwen"
     },
     {
       "editor_id": "DLC04MS01",
@@ -762,7 +784,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Sierra Petrovita"
+      "hint": "falar com Sierra Petrovita",
+      "hint_en": "talk to Sierra Petrovita"
     },
     {
       "editor_id": "DLC04RaiderKickout",
@@ -795,7 +818,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Mackenzie Bridgeman"
+      "hint": "falar com Mackenzie Bridgeman",
+      "hint_en": "talk to Mackenzie Bridgeman"
     },
     {
       "editor_id": "DLC04SettlementFF02",
@@ -828,7 +852,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com N.I.R.A."
+      "hint": "falar com N.I.R.A.",
+      "hint_en": "talk to N.I.R.A."
     },
     {
       "editor_id": "DLC04MS02",
@@ -861,7 +886,8 @@
         "source": "wiki"
       },
       "gate": null,
-      "hint": "falar com Dara Hubbell"
+      "hint": "falar com Dara Hubbell",
+      "hint_en": "talk to Dara Hubbell"
     },
     {
       "editor_id": "DLC03Acadia_Institute",
@@ -893,7 +919,8 @@
         "source": "quest alias MoseleyInstituteMarker"
       },
       "gate": "institute",
-      "hint": "falar com Dr. Moseley no Instituto"
+      "hint": "falar com Dr. Moseley no Instituto",
+      "hint_en": "talk to Dr. Moseley in the Institute"
     }
   ]
 }

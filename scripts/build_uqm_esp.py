@@ -405,7 +405,17 @@ def quest_form_id(entry: dict, plugin_index: dict[str, int]) -> int:
     return (plugin_index[plugin] << 24) | raw
 
 
-def build(repo: Path, out_path: Path) -> dict:
+def build(repo: Path, out_path: Path, lang: str = "pt") -> dict:
+    global QUEST_FULL, TERMINAL_OPTIONS
+    if lang == "en":
+        QUEST_FULL = "Point of Interest"
+        TERMINAL_OPTIONS = (
+            "Show next point",
+            "Show up to five points",
+            "Refresh active points",
+            "Diagnose availability",
+            "Hide all points",
+        )
     base, dlc = load_entries(repo)
     entries = base + dlc
     plugin_index = {"DLCCoast.esm": 1, "DLCNukaWorld.esm": 2}
@@ -439,7 +449,8 @@ def build(repo: Path, out_path: Path) -> dict:
         target_aliases.append((fill_sig, tfid))
 
         coords = entry.get("approx_coords") or {}
-        hint = entry.get("hint")
+        hint_field = "hint_en" if lang == "en" else "hint"
+        hint = entry.get(hint_field) or entry.get("hint")
         if hint:
             marker_name = hint
         else:
@@ -519,9 +530,10 @@ def main() -> int:
     repo = Path(__file__).resolve().parent.parent
     ap = argparse.ArgumentParser(description="Gera UQM.esp para o Unstarted Quest Markers.")
     ap.add_argument("--out", default=str(repo / "build" / "UQM.esp"), help="caminho do .esp de saida")
+    ap.add_argument("--lang", default="pt", choices=["pt", "en"], help="idioma dos rotulos (pt ou en)")
     args = ap.parse_args()
 
-    info = build(repo, Path(args.out))
+    info = build(repo, Path(args.out), lang=args.lang)
     for key, value in info.items():
         print(f"{key}: {value}")
     return 0
