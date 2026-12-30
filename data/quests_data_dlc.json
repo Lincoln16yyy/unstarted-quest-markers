@@ -701,11 +701,11 @@
       "notes": "Dada por Lancer Captain Kells.",
       "target": {
         "type": "ref",
-        "form_id": "0001CC15",
+        "form_id": "00090E59",
         "plugin": "Fallout4.esm",
-        "name": "Lancer Captain Kells",
-        "edid": "BoSKellsRef",
-        "source": "placed ref"
+        "name": "A Prydwen",
+        "edid": "",
+        "source": "location"
       },
       "gate": null
     },
