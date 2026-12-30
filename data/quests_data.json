@@ -2553,12 +2553,12 @@
       "enabled_by_default": true,
       "notes": "O jogo inicia a quest por script (InstM03Starter) depois de Inst303, quando o jogador sai do Instituto; Newton Oberly e o contato no Instituto.",
       "target": {
-        "type": "npc",
-        "form_id": "0005E55B",
+        "type": "ref",
+        "form_id": "00061C3B",
         "plugin": "Fallout4.esm",
         "name": "Newton Oberly",
-        "edid": "NewtonOberly",
-        "source": "wiki"
+        "edid": "NewtonOberlyRef",
+        "source": "placed ref"
       },
       "gate": "institute",
       "requires": "Inst303",
@@ -2588,12 +2588,12 @@
       "enabled_by_default": true,
       "notes": "O jogo inicia a quest pela quest Inst301 (Mankind - Redefined), nao por dialogo; Isaac Karlin (e Clayton Holdren) sao os contatos no Instituto.",
       "target": {
-        "type": "npc",
-        "form_id": "0005E55D",
+        "type": "ref",
+        "form_id": "00061C36",
         "plugin": "Fallout4.esm",
         "name": "Isaac Karlin",
-        "edid": "IsaacKarlin",
-        "source": "wiki"
+        "edid": "IsaacKarlinRef",
+        "source": "placed ref"
       },
       "gate": "institute",
       "requires": "Inst301",
@@ -2623,12 +2623,12 @@
       "enabled_by_default": true,
       "notes": "O jogo inicia a quest pela quest Inst303, nao por dialogo; Justin Ayo e o contato no Instituto.",
       "target": {
-        "type": "npc",
-        "form_id": "0005E563",
+        "type": "ref",
+        "form_id": "00061C37",
         "plugin": "Fallout4.esm",
         "name": "Justin Ayo",
-        "edid": "JustinAyo",
-        "source": "wiki"
+        "edid": "JustinAyoRef",
+        "source": "placed ref"
       },
       "gate": "institute",
       "requires": "Inst303",
