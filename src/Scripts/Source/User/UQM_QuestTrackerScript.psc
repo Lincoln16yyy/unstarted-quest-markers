@@ -371,47 +371,91 @@ Function DiagnoseAvailability()
     int startedQuest = 0
     int completedQuest = 0
     int factionBlocked = 0
+    int prereqBlocked = 0
     int emptyAlias = 0
     int deadActor = 0
+    int disabledActor = 0
     int available = 0
     string emptyAliasIndices = ""
     int i = 0
     while i < TargetQuests.Length
-        Quest q = TargetQuests[i]
-        if q == None
-            missingQuest += 1
-        elseif q.IsCompleted()
-            completedQuest += 1
-        elseif q.GetStage() > 0
-            startedQuest += 1
-        elseif !FactionAllowed(i)
-            factionBlocked += 1
+        if IsAvailable(i)
+            available += 1
         else
-            ReferenceAlias a = (GetAlias(i + 1)) as ReferenceAlias
-            if a == None || a.GetReference() == None
-                emptyAlias += 1
-                if emptyAliasIndices == ""
-                    emptyAliasIndices = "" + i
-                else
-                    emptyAliasIndices += "," + i
-                endif
+            Quest q = TargetQuests[i]
+            if q == None
+                missingQuest += 1
+            elseif q.IsCompleted()
+                completedQuest += 1
+            elseif q.GetStage() > 0
+                startedQuest += 1
+            elseif !FactionAllowed(i)
+                factionBlocked += 1
             else
-                Actor act = a.GetReference() as Actor
-                if act != None && act.IsDead()
-                    deadActor += 1
+                ; pre-requisito
+                bool blockedByPrereq = false
+                if PrereqQuests != None && i < PrereqQuests.Length
+                    Quest pq = PrereqQuests[i] as Quest
+                    if pq != None
+                        int rs = 0
+                        if PrereqStage != None && i < PrereqStage.Length
+                            rs = PrereqStage[i]
+                        endif
+                        int rns = 0
+                        if PrereqNotStage != None && i < PrereqNotStage.Length
+                            rns = PrereqNotStage[i]
+                        endif
+                        if rs == -1
+                            if !pq.IsCompleted()
+                                blockedByPrereq = true
+                            endif
+                        elseif rs > 0
+                            if !pq.GetStageDone(rs)
+                                blockedByPrereq = true
+                            endif
+                        endif
+                        if rns > 0 && pq.GetStageDone(rns)
+                            blockedByPrereq = true
+                        endif
+                    endif
+                endif
+                if blockedByPrereq
+                    prereqBlocked += 1
                 else
-                    available += 1
+                    ReferenceAlias a = (GetAlias(i + 1)) as ReferenceAlias
+                    if a == None || a.GetReference() == None
+                        emptyAlias += 1
+                        if emptyAliasIndices == ""
+                            emptyAliasIndices = "" + i
+                        else
+                            emptyAliasIndices += "," + i
+                        endif
+                    else
+                        Actor act = a.GetReference() as Actor
+                        if act != None
+                            if act.IsDead()
+                                deadActor += 1
+                            elseif act.IsDisabled()
+                                disabledActor += 1
+                            else
+                                ; disponivel segundo IsAvailable, mas nao contado: inconsistencia
+                                available += 1
+                            endif
+                        else
+                            ; alvo nao e ator: tratar como disponivel
+                            available += 1
+                        endif
+                    endif
                 endif
             endif
         endif
         i += 1
     endwhile
 
-    Debug.Notification("UQM diag: eleg " + available + ", ini " + startedQuest + ", concl " + completedQuest + ", fac " + factionBlocked + ", alias " + emptyAlias + ", morto " + deadActor + ", None " + missingQuest + ".")
-    Debug.Trace("[UQM] Diagnose: total=" + TargetQuests.Length + " available=" + available + " missingQuest=" + missingQuest + " started=" + startedQuest + " completed=" + completedQuest + " factionBlocked=" + factionBlocked + " emptyAlias=" + emptyAlias + " deadActor=" + deadActor)
+    Debug.Notification("UQM diag: eleg " + available + ", ini " + startedQuest + ", concl " + completedQuest + ", fac " + factionBlocked + ", prereq " + prereqBlocked + ", alias " + emptyAlias + ", morto " + deadActor + ", desab " + disabledActor + ", None " + missingQuest + ".")
+    Debug.Trace("[UQM] Diagnose: total=" + TargetQuests.Length + " available=" + available + " missingQuest=" + missingQuest + " started=" + startedQuest + " completed=" + completedQuest + " factionBlocked=" + factionBlocked + " prereqBlocked=" + prereqBlocked + " emptyAlias=" + emptyAlias + " deadActor=" + deadActor + " disabledActor=" + disabledActor)
     Debug.Trace("[UQM] Empty alias indices: " + emptyAliasIndices)
 EndFunction
-
 
 Function HideAll()
     MigrateLegacySave()
