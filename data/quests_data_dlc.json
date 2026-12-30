@@ -750,7 +750,7 @@
         "source": "location"
       },
       "gate": "bos",
-      "requires": "Inst306",
+      "requires": "BoS304",
       "requires_stage": 0,
       "requires_not_stage": 10,
       "hint": "falar com Kells na Prydwen",
