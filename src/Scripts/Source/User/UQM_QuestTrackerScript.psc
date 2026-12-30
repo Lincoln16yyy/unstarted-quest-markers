@@ -56,7 +56,7 @@ int Property TIMER_ID = 1 Auto Const
 ; Mude DataRevision no script e no plugin sempre que os alvos (aliases) mudarem
 ; de lugar. Saves antigos guardam os alvos da versao anterior do plugin; a
 ; quest e reiniciada uma vez para o jogo preencher os aliases de novo.
-int Property DataRevision = 9 Auto Const
+int Property DataRevision = 10 Auto Const
 GlobalVariable Property DataRevisionGlobal Auto Const
 
 ; --- Estado (persistido no save) --------------------------------------------
@@ -117,7 +117,11 @@ int Function RepairAliases()
     int i = 0
     while i < count
         ReferenceAlias a = (GetAlias(i + 1)) as ReferenceAlias
-        ObjectReference want = TargetRefs[i] as ObjectReference
+        ; TargetRefs pode ser ObjectReference (alvo de local) ou ActorBase (NPC).
+        ; Apenas referencias de objeto podem ser forcadas no alias; NPCs sao
+        ; preenchidos pelo motor do jogo.
+        Form wantForm = TargetRefs[i]
+        ObjectReference want = wantForm as ObjectReference
         if a != None && want != None && a.GetReference() != want
             a.Clear()
             a.ForceRefTo(want)
