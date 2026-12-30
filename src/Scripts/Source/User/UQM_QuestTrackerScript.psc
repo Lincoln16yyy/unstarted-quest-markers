@@ -38,6 +38,9 @@ int[] Property FactionGate Auto Const
 Form[] Property PrereqQuests Auto Const
 int[] Property PrereqStage Auto Const
 int[] Property PrereqNotStage Auto Const
+Form[] Property PrereqRelease Auto Const
+Quest Property InstKickOutQuest Auto Const
+GlobalVariable Property PlayerInstituteKickedOut Auto Const
 
 ; --- Faccao de cada gate (1=BoS, 2=Railroad, 3=Institute) -------------------
 Faction Property BoSFaction Auto Const
@@ -56,7 +59,7 @@ int Property TIMER_ID = 1 Auto Const
 ; Mude DataRevision no script e no plugin sempre que os alvos (aliases) mudarem
 ; de lugar. Saves antigos guardam os alvos da versao anterior do plugin; a
 ; quest e reiniciada uma vez para o jogo preencher os aliases de novo.
-int Property DataRevision = 12 Auto Const
+int Property DataRevision = 13 Auto Const
 GlobalVariable Property DataRevisionGlobal Auto Const
 
 ; --- Estado (persistido no save) --------------------------------------------
@@ -372,6 +375,7 @@ Function DiagnoseAvailability()
     int completedQuest = 0
     int factionBlocked = 0
     int prereqBlocked = 0
+    int banishBlocked = 0
     int emptyAlias = 0
     int deadActor = 0
     int disabledActor = 0
@@ -387,6 +391,12 @@ Function DiagnoseAvailability()
                 missingQuest += 1
             elseif q.IsCompleted()
                 completedQuest += 1
+            elseif q == InstKickOutQuest
+                if PlayerInstituteKickedOut == None || PlayerInstituteKickedOut.GetValueInt() == 0
+                    banishBlocked += 1
+                else
+                    startedQuest += 1
+                endif
             elseif q.GetStage() > 0
                 startedQuest += 1
             elseif !FactionAllowed(i)
@@ -415,7 +425,16 @@ Function DiagnoseAvailability()
                             endif
                         endif
                         if rns > 0 && pq.GetStageDone(rns)
-                            blockedByPrereq = true
+                            bool released = false
+                            if PrereqRelease != None && i < PrereqRelease.Length
+                                Quest rel = PrereqRelease[i] as Quest
+                                if rel != None && rel.IsCompleted()
+                                    released = true
+                                endif
+                            endif
+                            if !released
+                                blockedByPrereq = true
+                            endif
                         endif
                     endif
                 endif
@@ -452,8 +471,8 @@ Function DiagnoseAvailability()
         i += 1
     endwhile
 
-    Debug.Notification("UQM diag: eleg " + available + ", ini " + startedQuest + ", concl " + completedQuest + ", fac " + factionBlocked + ", prereq " + prereqBlocked + ", alias " + emptyAlias + ", morto " + deadActor + ", desab " + disabledActor + ", None " + missingQuest + ".")
-    Debug.Trace("[UQM] Diagnose: total=" + TargetQuests.Length + " available=" + available + " missingQuest=" + missingQuest + " started=" + startedQuest + " completed=" + completedQuest + " factionBlocked=" + factionBlocked + " prereqBlocked=" + prereqBlocked + " emptyAlias=" + emptyAlias + " deadActor=" + deadActor + " disabledActor=" + disabledActor)
+    Debug.Notification("UQM diag: eleg " + available + ", ini " + startedQuest + ", concl " + completedQuest + ", fac " + factionBlocked + ", prereq " + prereqBlocked + ", banido " + banishBlocked + ", alias " + emptyAlias + ", morto " + deadActor + ", desab " + disabledActor + ", None " + missingQuest + ".")
+    Debug.Trace("[UQM] Diagnose: total=" + TargetQuests.Length + " available=" + available + " missingQuest=" + missingQuest + " started=" + startedQuest + " completed=" + completedQuest + " factionBlocked=" + factionBlocked + " prereqBlocked=" + prereqBlocked + " banishBlocked=" + banishBlocked + " emptyAlias=" + emptyAlias + " deadActor=" + deadActor + " disabledActor=" + disabledActor)
     Debug.Trace("[UQM] Empty alias indices: " + emptyAliasIndices)
 EndFunction
 
@@ -495,7 +514,14 @@ bool Function IsAvailable(int i)
         return false
     endif
     Quest q = TargetQuests[i]
-    if q == None || q.IsCompleted() || q.GetStage() > 0
+    if q == None || q.IsCompleted()
+        return false
+    endif
+    if q == InstKickOutQuest
+        if PlayerInstituteKickedOut == None || PlayerInstituteKickedOut.GetValueInt() == 0
+            return false
+        endif
+    elseif q.GetStage() > 0
         return false
     endif
     if !FactionAllowed(i)
@@ -543,7 +569,16 @@ bool Function IsAvailable(int i)
                 endif
             endif
             if rns > 0 && pq.GetStageDone(rns)
-                return false
+                bool released = false
+                if PrereqRelease != None && i < PrereqRelease.Length
+                    Quest rel = PrereqRelease[i] as Quest
+                    if rel != None && rel.IsCompleted()
+                        released = true
+                    endif
+                endif
+                if !released
+                    return false
+                endif
             endif
         endif
     endif

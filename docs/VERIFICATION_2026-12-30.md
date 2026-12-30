@@ -1,10 +1,11 @@
-# Verificação da revisão — 30/12/2026 (branch `review-items`)
+# Verificação da revisão — 30/12/2026 (branch `fix-instkickout-0831`)
 
 ## Itens 5 a 10
 
 ### 5. Pré-requisitos
-- Conferido no dump do FO4Edit (`tools/uqm/dump_quests.tsv`): 84/84 entradas base e 27/27 DLC têm FormID + EditorID correspondentes.
-- A lista completa das 111 missões está em `docs/PREREQ_AUDIT.md`.
+- Conferido no dump do FO4Edit (`tools/uqm/dump_quests.tsv`): 84/84 entradas do primeiro arquivo e 28/28 do segundo têm FormID + EditorID correspondentes.
+- A lista completa das 112 missões está em `docs/PREREQ_AUDIT.md`.
+- `InstKickOut` restaurada no índice 111; estágios confirmados no registro `QUST 0016D036`: 0, 10, 20, 100 e 200; global `PlayerInstitute_KickedOut` = `000C9B0D`.
 - Status: as regras existentes foram mantidas; a confirmação de cada condição de diálogo/script no FO4Edit ficou marcada como **pendente**.
 - Suporte a várias condições simultâneas: **pendente**.
 
@@ -29,13 +30,13 @@
 - Status “repetível” dos cartazes `FFDiamondCityWanted01/04/07` não foi confirmado no FO4Edit: **pendente**.
 
 ### 10. Documentos e simplificação
-- `README.md`, `docs/DATA_SCHEMA.md` e `CHANGELOG.md` atualizados para 111 missões e para a revisão.
+- `README.md`, `docs/DATA_SCHEMA.md` e `CHANGELOG.md` atualizados para 112 missões e para a revisão.
 - Auditoria criada em `docs/PREREQ_AUDIT.md`.
 - Simplificação adicional: **pendente**.
 
 ## O que precisa ser testado em jogo
-- Marcador do Instituto não aparece antes do banimento.
-- Marcadores do Kells ficam ocultos durante `BoS304` (`Ad Victoriam`, estágio 10), quando `BoS302B` (`Tactical Thinking`) é iniciada.
-- Save antigo migra com `DataRevision = 12`; a quest controladora nova (`03000830`) força o preenchimento de todos os aliases, inclusive NPCs.
+- Marcador do Instituto aparece só depois do banimento e some quando a quest é concluída.
+- Marcadores do Kells ficam ocultos durante `BoS304` (`Ad Victoriam`, estágio 10) e voltam quando `BoS302B` (`Tactical Thinking`) é concluída.
+- Save que já usa a quest `03000830` mantém as 111 posições antigas e ganha o alias novo no índice 111; `DataRevision = 13` roda a migração.
 - Diagnóstico mostra contagens de pré-requisito e NPC desabilitado.
 - ZIP em inglês instala e mostra MCM/terminal em inglês.
