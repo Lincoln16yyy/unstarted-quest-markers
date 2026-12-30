@@ -749,7 +749,10 @@
         "edid": "",
         "source": "location"
       },
-      "gate": null,
+      "gate": "bos",
+      "requires": "Inst306",
+      "requires_stage": 0,
+      "requires_not_stage": 10,
       "hint": "falar com Kells na Prydwen",
       "hint_en": "talk to Kells on the Prydwen"
     },

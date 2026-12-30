@@ -3,7 +3,7 @@
 
 O plugin gerado contem:
   * QUST 03000820 UQM_QuestController: quest Misc que roda desde o inicio, com
-    101 objetivos (QOBJ) neutros (75 base + 26 DLC), com o nome localizado do
+    112 objetivos (QOBJ) neutros (85 base + 27 DLC), com o nome localizado do
     local de inicio. Cada objetivo aponta (QSTA) para um alias proprio,
     preenchido com o NPC/objeto que inicia a quest (Unique Actor/ALUA ou
     Reference/ALFR). Nao existem MapMarkers no plugin, entao nada dispara
@@ -57,6 +57,27 @@ TERMINAL_OPTIONS = (
     "Diagnosticar disponibilidade",
     "Ocultar todos os pontos",
 )
+
+# Rotulos localizados por idioma. Usado em build() para evitar mutacao de
+# globais entre chamadas.
+LABELS = {
+    "pt": {
+        "quest_full": "Ponto de Interesse",
+        "terminal_options": TERMINAL_OPTIONS,
+        "objective_prefix": "Inicio: ",
+    },
+    "en": {
+        "quest_full": "Point of Interest",
+        "terminal_options": (
+            "Show next point",
+            "Show up to five points",
+            "Refresh active points",
+            "Diagnose availability",
+            "Hide all points",
+        ),
+        "objective_prefix": "Start: ",
+    },
+}
 PLAYER_ALIAS_ID = 0
 PLAYER_ALIAS_NAME = "UQM_Player"
 PLAYER_ALIAS_FLAGS = 0x290  # Allow Dead (0x10) + Allow Disabled (0x80) + Allow Reserved (0x200)
@@ -81,6 +102,8 @@ PREREQ_QUESTS = {
     "MQ104": 0x0001F25E,    # Nao e bem Sao Valentim
     "MQ202": 0x000229E9,    # Mentes Perigosas
     "MS13PaulDies": 0x0008806F,  # Morte de Paul Pembroke (Diamond City Blues)
+    "InstKickOut": 0x0016D036,  # Sofreu Banimento do Instituto (auto-gatilho)
+    "Inst306": 0x000AC7B3,      # Fim da Linha (bloqueia Kells durante missao de matar a Ferrovia)
 }
 
 # Mapeamento worldspace (JSON) -> FormIDs no espaco de indices do UQM.esp.
@@ -146,7 +169,7 @@ def group(group_type: int, label, children: bytes, stamp: int = 0) -> bytes:
         label = struct.pack("<I", label)
     assert len(label) == 4
     size = 24 + len(children)
-    header = struct.pack("<<4sI4sIIHH".replace("<<", "<"), b"GRUP", size, label, group_type, stamp, 0, 0).replace(b"GRUP", b"GRUP")
+    header = struct.pack("<4sI4sIIHH", b"GRUP", size, label, group_type, stamp, 0, 0)
     return header + children
 
 
@@ -233,30 +256,30 @@ def build_qust_vmad(quest_fid: int, scripts: list[tuple], alias_scripts: list[tu
     return bytes(out)
 
 
-def build_terminal_vmad() -> bytes:
+def build_terminal_vmad(terminal_options=TERMINAL_OPTIONS) -> bytes:
     props = [("Tracker", PTYPE_OBJECT, QUST_FID)]
     out = bytearray(struct.pack("<hhH", 6, 2, 0))
     out.append(3)
     out += encode_script(TERMINAL_SCRIPT_NAME, props)
-    out += struct.pack("<H", len(TERMINAL_OPTIONS))
-    for fragment_id in range(1, len(TERMINAL_OPTIONS) + 1):
+    out += struct.pack("<H", len(terminal_options))
+    for fragment_id in range(1, len(terminal_options) + 1):
         out += struct.pack("<HhB", fragment_id, 0, 1)
         out += _ls(TERMINAL_SCRIPT_NAME)
         out += _ls(f"Fragment_Terminal_{fragment_id:02d}")
     return bytes(out)
 
 
-def build_terminal() -> bytes:
+def build_terminal(terminal_options=TERMINAL_OPTIONS) -> bytes:
     subs = [
         sub(b"EDID", zstr("UQM_TerminalMain")),
-        sub(b"VMAD", build_terminal_vmad()),
+        sub(b"VMAD", build_terminal_vmad(terminal_options)),
         sub(b"FULL", zstr("Unstarted Quest Markers")),
         sub(b"PNAM", bytes.fromhex("CC4C3300")),
         sub(b"FNAM", b"\x00\x00"),
         sub(b"SNAM", bytes(20) + b"\xFF" * 4),
-        sub(b"ISIZ", struct.pack("<I", len(TERMINAL_OPTIONS))),
+        sub(b"ISIZ", struct.pack("<I", len(terminal_options))),
     ]
-    for fragment_id, label in enumerate(TERMINAL_OPTIONS, start=1):
+    for fragment_id, label in enumerate(terminal_options, start=1):
         subs.extend(
             [
                 sub(b"ITXT", zstr(label)),
@@ -276,7 +299,8 @@ def build_qust(quest_fids: list[int], target_aliases: list[tuple[str, int]],
                xs: list[float], ys: list[float], zs: list[float],
                ws_fids: list[int], gates: list[int],
                prereq_fids: list[int], prereq_stages: list[int],
-               prereq_not_stages: list[int]) -> bytes:
+               prereq_not_stages: list[int],
+               quest_full: str = "Ponto de Interesse") -> bytes:
     n = len(quest_fids)
     assert len(target_aliases) == n == len(objective_labels) == len(xs) == len(ys) == len(zs) == len(ws_fids) == len(gates) == len(prereq_fids) == len(prereq_stages) == len(prereq_not_stages)
     if n > 127:
@@ -313,7 +337,7 @@ def build_qust(quest_fids: list[int], target_aliases: list[tuple[str, int]],
     subs = [
         sub(b"EDID", zstr(QUEST_EDID)),
         sub(b"VMAD", vmad),
-        sub(b"FULL", zstr(QUEST_FULL)),
+        sub(b"FULL", zstr(quest_full)),
         sub(b"DNAM", dnam),
         sub(b"NEXT"),
     ]
@@ -406,16 +430,12 @@ def quest_form_id(entry: dict, plugin_index: dict[str, int]) -> int:
 
 
 def build(repo: Path, out_path: Path, lang: str = "pt") -> dict:
-    global QUEST_FULL, TERMINAL_OPTIONS
-    if lang == "en":
-        QUEST_FULL = "Point of Interest"
-        TERMINAL_OPTIONS = (
-            "Show next point",
-            "Show up to five points",
-            "Refresh active points",
-            "Diagnose availability",
-            "Hide all points",
-        )
+    if lang not in LABELS:
+        raise ValueError(f"idioma nao suportado: {lang!r}")
+    labels = LABELS[lang]
+    quest_full = labels["quest_full"]
+    terminal_options = labels["terminal_options"]
+    objective_prefix = labels["objective_prefix"]
     base, dlc = load_entries(repo)
     entries = base + dlc
     plugin_index = {"DLCCoast.esm": 1, "DLCNukaWorld.esm": 2}
@@ -450,12 +470,18 @@ def build(repo: Path, out_path: Path, lang: str = "pt") -> dict:
 
         coords = entry.get("approx_coords") or {}
         hint_field = "hint_en" if lang == "en" else "hint"
-        hint = entry.get(hint_field) or entry.get("hint")
+        hint = entry.get(hint_field)
+        if hint is None and lang == "en":
+            raise ValueError(
+                f"hint_en ausente em {entry['editor_id']}: necessario para build em ingles"
+            )
+        if hint is None:
+            hint = entry.get("hint")
         if hint:
             marker_name = hint
         else:
             marker_name = coords.get("vanilla_marker_name") or entry.get("start_location") or "local"
-        objective_labels.append("Inicio: " + marker_name)
+        objective_labels.append(objective_prefix + marker_name)
         ws_name = coords.get("worldspace")
         if ws_name not in WORLDSPACES:
             raise ValueError(f"worldspace desconhecido em {entry['editor_id']}: {ws_name!r}")
@@ -488,10 +514,11 @@ def build(repo: Path, out_path: Path, lang: str = "pt") -> dict:
 
     qust_group = group(0, b"QUST", build_qust(
         quest_fids, target_aliases, objective_labels, xs, ys, zs, ws_fids, gates,
-        prereq_fids, prereq_stages, prereq_not_stages
+        prereq_fids, prereq_stages, prereq_not_stages,
+        quest_full=quest_full,
     ))
     note_group = group(0, b"NOTE", build_holotape())
-    terminal_group = group(0, b"TERM", build_terminal())
+    terminal_group = group(0, b"TERM", build_terminal(terminal_options))
     glob_group = group(0, b"GLOB", build_glob())
     body = note_group + qust_group + terminal_group + glob_group
 
@@ -529,10 +556,13 @@ def build(repo: Path, out_path: Path, lang: str = "pt") -> dict:
 def main() -> int:
     repo = Path(__file__).resolve().parent.parent
     ap = argparse.ArgumentParser(description="Gera UQM.esp para o Unstarted Quest Markers.")
-    ap.add_argument("--out", default=str(repo / "build" / "UQM.esp"), help="caminho do .esp de saida")
+    ap.add_argument("--out", default=None, help="caminho do .esp de saida (padrao: build/UQM.esp ou build/UQM_EN.esp)")
     ap.add_argument("--lang", default="pt", choices=["pt", "en"], help="idioma dos rotulos (pt ou en)")
     args = ap.parse_args()
 
+    if args.out is None:
+        default_name = "UQM_EN.esp" if args.lang == "en" else "UQM.esp"
+        args.out = str(repo / "build" / default_name)
     info = build(repo, Path(args.out), lang=args.lang)
     for key, value in info.items():
         print(f"{key}: {value}")

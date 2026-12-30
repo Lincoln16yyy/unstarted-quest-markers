@@ -58,8 +58,9 @@ CATEGORIAS_PERMITIDAS = {
     "dlc_automatron",
 }
 
-# Arrays de script do Papyrus suportam no maximo 128 elementos.
-MAX_ENTRIES = 128
+# Arrays de script do Papyrus suportam no maximo 128 elementos; o build limita a
+# 127 porque o alias do jogador ocupa uma vaga a mais (player + n alvos).
+MAX_ENTRIES = 127
 
 CAMPOS_OBRIGATORIOS = ("editor_id", "form_id", "plugin", "is_radiant")
 
@@ -190,6 +191,15 @@ def validar_entrada(i: int, item: dict[str, Any], res: Resultado) -> tuple[str, 
         )
         if not ok:
             res.erro(f"{prefixo}: approx_coords deve ser null ou {{'x': num, 'y': num, 'z': num}}")
+
+    # Consistencia de localizacao: hint e hint_en devem aparecer juntos.
+    tem_hint = bool(item.get("hint"))
+    tem_hint_en = bool(item.get("hint_en"))
+    if tem_hint != tem_hint_en:
+        res.aviso(
+            f"{prefixo}: hint e hint_en devem ser ambos presentes ou ausentes "
+            f"(hint={tem_hint}, hint_en={tem_hint_en})"
+        )
 
     return form_norm, plugin, editor_id
 
