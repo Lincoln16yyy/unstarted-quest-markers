@@ -1,7 +1,8 @@
 param(
     [string]$GamePath = "C:\Program Files (x86)\Steam\steamapps\common\Fallout 4",
     [string]$Version = "1.0.0",
-    [string]$OutputDirectory = ""
+    [string]$OutputDirectory = "",
+    [string]$Lang = "pt"
 )
 
 $ErrorActionPreference = "Stop"
@@ -9,6 +10,9 @@ $ErrorActionPreference = "Stop"
 $repo = Split-Path -Parent $PSScriptRoot
 if ($Version -notmatch '^\d+\.\d+\.\d+$') {
     throw "Version must use MAJOR.MINOR.PATCH format."
+}
+if ($Lang -notin @("pt", "en")) {
+    throw "Lang must be pt or en."
 }
 if (-not $OutputDirectory) {
     $OutputDirectory = Join-Path $repo "dist"
@@ -32,6 +36,7 @@ $requiredSources = @(
     (Join-Path $repo "data\quests_data.json"),
     (Join-Path $repo "data\quests_data_dlc.json"),
     (Join-Path $repo "MCM\Config\UQM\config.json"),
+    (Join-Path $repo "MCM\Config\UQM\config_en.json"),
     (Join-Path $repo "LICENSE"),
     (Join-Path $repo "LICENSE-DATA"),
     (Join-Path $repo "src\Scripts\Source\User\UQM_QuestTrackerScript.psc"),
@@ -50,7 +55,8 @@ $workRoot = Join-Path (Join-Path $repo "build") ("release-work-" + [guid]::NewGu
 $compiledDir = Join-Path $workRoot "compiled"
 $packageRoot = Join-Path $workRoot "package"
 $pluginPath = Join-Path $workRoot "UQM.esp"
-$zipPath = Join-Path $outputDirectory "UQM-$Version.zip"
+$suffix = if ($Lang -eq "en") { "-EN" } else { "" }
+$zipPath = Join-Path $outputDirectory "UQM-$Version$suffix.zip"
 $temporaryZip = Join-Path $outputDirectory ("UQM-$Version-" + [guid]::NewGuid().ToString("N") + ".tmp.zip")
 
 try {
@@ -63,7 +69,7 @@ try {
         }
     }
 
-    & $python.Source $buildScript --out $pluginPath
+    & $python.Source $buildScript --out $pluginPath --lang $Lang
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $pluginPath -PathType Leaf)) {
         throw "UQM.esp generation failed (exit $LASTEXITCODE)."
     }
@@ -99,7 +105,8 @@ try {
     foreach ($name in $expectedPex) {
         Copy-Item -LiteralPath (Join-Path $compiledDir $name) -Destination (Join-Path $packageScripts $name)
     }
-    Copy-Item -LiteralPath (Join-Path $repo "MCM\Config\UQM\config.json") -Destination $packageMcm
+    $mcmSource = if ($Lang -eq "en") { Join-Path $repo "MCM\Config\UQM\config_en.json" } else { Join-Path $repo "MCM\Config\UQM\config.json" }
+    Copy-Item -LiteralPath $mcmSource -Destination (Join-Path $packageMcm "config.json")
     Copy-Item -LiteralPath (Join-Path $repo "LICENSE") -Destination (Join-Path $packageRoot "LICENSE")
     Copy-Item -LiteralPath (Join-Path $repo "LICENSE-DATA") -Destination (Join-Path $packageRoot "LICENSE-DATA")
 

@@ -1,0 +1,72 @@
+{
+  "modName": "UQM",
+  "displayName": "Unstarted Quest Markers",
+  "minMcmVersion": 1,
+  "content": [
+    {
+      "text": "<font size='18'>Points of Interest</font>",
+      "type": "text"
+    },
+    {
+      "text": "Markers do not reveal the quest name. Up to five points are shown at a time.",
+      "type": "text"
+    }
+  ],
+  "pages": [
+    {
+      "pageDisplayName": "Markers",
+      "content": [
+        {
+          "text": "Show next point",
+          "type": "button",
+          "help": "Reveals the nearest eligible point to the player.",
+          "action": {
+            "type": "CallFunction",
+            "form": "UQM.esp|000820",
+            "function": "RevealNext"
+          }
+        },
+        {
+          "text": "Show up to five points",
+          "type": "button",
+          "help": "Fills the available slots, up to five active markers.",
+          "action": {
+            "type": "CallFunction",
+            "form": "UQM.esp|000820",
+            "function": "RevealFive"
+          }
+        },
+        {
+          "text": "Refresh active points",
+          "type": "button",
+          "help": "Rechecks quests and updates the active markers.",
+          "action": {
+            "type": "CallFunction",
+            "form": "UQM.esp|000820",
+            "function": "ForceRefresh"
+          }
+        },
+        {
+          "text": "Diagnose availability",
+          "type": "button",
+          "help": "Shows how many quests are eligible without revealing names.",
+          "action": {
+            "type": "CallFunction",
+            "form": "UQM.esp|000820",
+            "function": "DiagnoseAvailability"
+          }
+        },
+        {
+          "text": "Hide all points",
+          "type": "button",
+          "help": "Removes the markers from the map. They do not return until revealed again.",
+          "action": {
+            "type": "CallFunction",
+            "form": "UQM.esp|000820",
+            "function": "HideAll"
+          }
+        }
+      ]
+    }
+  ]
+}

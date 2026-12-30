@@ -102,8 +102,7 @@ PREREQ_QUESTS = {
     "MQ104": 0x0001F25E,    # Nao e bem Sao Valentim
     "MQ202": 0x000229E9,    # Mentes Perigosas
     "MS13PaulDies": 0x0008806F,  # Morte de Paul Pembroke (Diamond City Blues)
-    "InstKickOut": 0x0016D036,  # Sofreu Banimento do Instituto (auto-gatilho)
-    "Inst306": 0x000AC7B3,      # Fim da Linha (bloqueia Kells durante missao de matar a Ferrovia)
+    "BoS304": 0x00173ED9,      # Ad Victoriam (bloqueia missoes do Kells quando tatico para matar a Ferrovia)
 }
 
 # Mapeamento worldspace (JSON) -> FormIDs no espaco de indices do UQM.esp.

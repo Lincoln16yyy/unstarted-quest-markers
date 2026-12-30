@@ -1188,7 +1188,7 @@
         "source": "location"
       },
       "gate": "bos",
-      "requires": "Inst306",
+      "requires": "BoS304",
       "requires_stage": 0,
       "requires_not_stage": 10,
       "hint": "falar com Kells na Prydwen",
@@ -1225,7 +1225,7 @@
         "source": "location"
       },
       "gate": "bos",
-      "requires": "Inst306",
+      "requires": "BoS304",
       "requires_stage": 0,
       "requires_not_stage": 10,
       "hint": "falar com Kells na Prydwen",
@@ -1262,7 +1262,7 @@
         "source": "location"
       },
       "gate": "bos",
-      "requires": "Inst306",
+      "requires": "BoS304",
       "requires_stage": 0,
       "requires_not_stage": 10,
       "hint": "falar com Kells (ou Danse) na Prydwen",
@@ -2489,42 +2489,6 @@
       "gate": null,
       "hint": "falar com Miss Edna",
       "hint_en": "talk to Miss Edna"
-    },
-    {
-      "editor_id": "InstKickOut",
-      "form_id": "0016D036",
-      "plugin": "Fallout4.esm",
-      "type": "side",
-      "category": "secondary",
-      "name": "Banished from the Institute",
-      "start_location": "The Institute",
-      "start_cell": null,
-      "approx_coords": {
-        "x": -16775.35,
-        "y": 1159.66,
-        "z": 1116.98,
-        "worldspace": "Commonwealth",
-        "worldspace_form_id": "0000003C",
-        "vanilla_marker_form_id": "0002B7CC",
-        "vanilla_marker_plugin": "Fallout4.esm",
-        "vanilla_marker_name": "O Instituto"
-      },
-      "is_radiant": false,
-      "enabled_by_default": true,
-      "notes": "Inicia ao se tornar inimigo do Instituto; alvo e o marcador do Instituto na Commonwealth.",
-      "target": {
-        "type": "ref",
-        "form_id": "0002B7CC",
-        "plugin": "Fallout4.esm",
-        "name": "O Instituto",
-        "source": "location"
-      },
-      "gate": null,
-      "requires": "InstKickOut",
-      "requires_stage": 10,
-      "requires_not_stage": 0,
-      "hint": "voltar ao Instituto (após ser banido)",
-      "hint_en": "return to the Institute (after being banished)"
     },
     {
       "editor_id": "FFDiamondCity10",
