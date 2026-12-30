@@ -753,6 +753,7 @@
       "requires": "BoS304",
       "requires_stage": 0,
       "requires_not_stage": 10,
+      "requires_release": "BoS302B",
       "hint": "falar com Kells na Prydwen",
       "hint_en": "talk to Kells on the Prydwen"
     },
@@ -924,6 +925,39 @@
       "gate": "institute",
       "hint": "falar com Dr. Moseley no Instituto",
       "hint_en": "talk to Dr. Moseley in the Institute"
+    },
+    {
+      "editor_id": "InstKickOut",
+      "form_id": "0016D036",
+      "plugin": "Fallout4.esm",
+      "type": "side",
+      "category": "secondary",
+      "name": "Banished from the Institute",
+      "start_location": "The Institute",
+      "start_cell": null,
+      "approx_coords": {
+        "x": -16775.35,
+        "y": 1159.66,
+        "z": 1116.98,
+        "worldspace": "Commonwealth",
+        "worldspace_form_id": "0000003C",
+        "vanilla_marker_form_id": "0002B7CC",
+        "vanilla_marker_plugin": "Fallout4.esm",
+        "vanilla_marker_name": "O Instituto"
+      },
+      "is_radiant": false,
+      "enabled_by_default": true,
+      "notes": "Inicia ao ser banido; aparece somente depois de PlayerInstitute_KickedOut=1 e antes de a quest ser concluida (estagio 200).",
+      "target": {
+        "type": "ref",
+        "form_id": "0002B7CC",
+        "plugin": "Fallout4.esm",
+        "name": "O Instituto",
+        "source": "location"
+      },
+      "gate": null,
+      "hint": "voltar ao Instituto (após ser banido)",
+      "hint_en": "return to the Institute (after being banished)"
     }
   ]
 }

@@ -44,7 +44,7 @@ Desative e remova o mod pelo Vortex/MO2. Para evitar dados de quest restantes no
 
 ## Limitações conhecidas
 
-- A lista é curada e contém 111 missões finitas; não inclui missões radiant, repetíveis, principais ou certas quests de ponteiro.
+- A lista é curada e contém 112 missões finitas; não inclui missões radiant, repetíveis, principais ou certas quests de ponteiro.
 - O alvo pode ser um NPC ou uma referência vanilla. Em interiores, o jogo pode mostrar o marcador na entrada até você entrar.
 - As coordenadas e o nome do local são aproximados; o mod não garante que todo alvo esteja exatamente no ponto onde a missão começa.
 - Far Harbor e Nuka-World são obrigatórios porque são masters do plugin.

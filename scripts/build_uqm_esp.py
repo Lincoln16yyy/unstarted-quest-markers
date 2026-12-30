@@ -3,7 +3,7 @@
 
 O plugin gerado contem:
   * QUST 03000830 UQM_QuestController: quest Misc que roda desde o inicio, com
-    112 objetivos (QOBJ) neutros (85 base + 27 DLC), com o nome localizado do
+    112 objetivos (QOBJ) neutros (84 base + 28 do segundo arquivo, incluindo InstKickOut), com o nome localizado do
     local de inicio. Cada objetivo aponta (QSTA) para um alias proprio,
     preenchido com o NPC/objeto que inicia a quest (Unique Actor/ALUA ou
     Reference/ALFR). Nao existem MapMarkers no plugin, entao nada dispara
@@ -40,7 +40,7 @@ QUST_FID = 0x03000830
 HOLOTAPE_FID = 0x03000811
 TERMINAL_FID = 0x03000812
 DATAREV_FID = 0x03000813
-DATA_REVISION = 9
+DATA_REVISION = 13
 TES4_FLAG_ESL = 0x00000200
 
 PLAYER_REF = 0x00000014  # PlayerRef (Fallout4.esm)
@@ -103,7 +103,11 @@ PREREQ_QUESTS = {
     "MQ202": 0x000229E9,    # Mentes Perigosas
     "MS13PaulDies": 0x0008806F,  # Morte de Paul Pembroke (Diamond City Blues)
     "BoS304": 0x00173ED9,      # Ad Victoriam: estagio 10 inicia Tactical Thinking (BoS302B), que manda o Kells matar a Ferrovia
+    "BoS302B": 0x00107A1C,     # Tactical Thinking: ao concluir, libera as missoes do Kells
 }
+
+INSTKICKOUT_FID = 0x0016D036
+PLAYER_INSTITUTE_KICKEDOUT_FID = 0x000C9B0D
 
 # Mapeamento worldspace (JSON) -> FormIDs no espaco de indices do UQM.esp.
 WORLDSPACES = {
@@ -298,10 +302,10 @@ def build_qust(quest_fids: list[int], target_aliases: list[tuple[str, int]],
                xs: list[float], ys: list[float], zs: list[float],
                ws_fids: list[int], gates: list[int],
                prereq_fids: list[int], prereq_stages: list[int],
-               prereq_not_stages: list[int],
+               prereq_not_stages: list[int], prereq_release_fids: list[int],
                quest_full: str = "Ponto de Interesse") -> bytes:
     n = len(quest_fids)
-    assert len(target_aliases) == n == len(objective_labels) == len(xs) == len(ys) == len(zs) == len(ws_fids) == len(gates) == len(prereq_fids) == len(prereq_stages) == len(prereq_not_stages)
+    assert len(target_aliases) == n == len(objective_labels) == n == len(xs) == n == len(ys) == n == len(zs) == n == len(ws_fids) == n == len(gates) == n == len(prereq_fids) == n == len(prereq_stages) == n == len(prereq_not_stages) == n == len(prereq_release_fids)
     if n > 127:
         raise ValueError("a quest suporta no maximo 127 alvos (limite de 128 elementos por array)")
 
@@ -316,6 +320,9 @@ def build_qust(quest_fids: list[int], target_aliases: list[tuple[str, int]],
         ("PrereqQuests", PTYPE_ARRAY_OBJECT, prereq_fids),
         ("PrereqStage", PTYPE_ARRAY_INT, prereq_stages),
         ("PrereqNotStage", PTYPE_ARRAY_INT, prereq_not_stages),
+        ("PrereqRelease", PTYPE_ARRAY_OBJECT, prereq_release_fids),
+        ("InstKickOutQuest", PTYPE_OBJECT, INSTKICKOUT_FID),
+        ("PlayerInstituteKickedOut", PTYPE_OBJECT, PLAYER_INSTITUTE_KICKEDOUT_FID),
         ("BoSFaction", PTYPE_OBJECT, FACTIONS["bos"]),
         ("RailroadFaction", PTYPE_OBJECT, FACTIONS["railroad"]),
         ("InstituteFaction", PTYPE_OBJECT, FACTIONS["institute"]),
@@ -450,6 +457,7 @@ def build(repo: Path, out_path: Path, lang: str = "pt") -> dict:
     prereq_fids: list[int] = []
     prereq_stages: list[int] = []
     prereq_not_stages: list[int] = []
+    prereq_release_fids: list[int] = []
 
     for entry in entries:
         if entry["plugin"] not in plugin_index and entry["plugin"] != "Fallout4.esm":
@@ -504,16 +512,24 @@ def build(repo: Path, out_path: Path, lang: str = "pt") -> dict:
             prereq_fids.append(0)
             prereq_stages.append(0)
             prereq_not_stages.append(0)
+            prereq_release_fids.append(0)
         else:
             if req not in PREREQ_QUESTS:
                 raise ValueError(f"requires desconhecido em {entry['editor_id']}: {req!r}")
             prereq_fids.append(PREREQ_QUESTS[req])
             prereq_stages.append(int(entry.get("requires_stage") or 0))
             prereq_not_stages.append(int(entry.get("requires_not_stage") or 0))
+            rel = entry.get("requires_release")
+            if rel is None:
+                prereq_release_fids.append(0)
+            else:
+                if rel not in PREREQ_QUESTS:
+                    raise ValueError(f"requires_release desconhecido em {entry['editor_id']}: {rel!r}")
+                prereq_release_fids.append(PREREQ_QUESTS[rel])
 
     qust_group = group(0, b"QUST", build_qust(
         quest_fids, target_aliases, objective_labels, xs, ys, zs, ws_fids, gates,
-        prereq_fids, prereq_stages, prereq_not_stages,
+        prereq_fids, prereq_stages, prereq_not_stages, prereq_release_fids,
         quest_full=quest_full,
     ))
     note_group = group(0, b"NOTE", build_holotape())
@@ -523,7 +539,7 @@ def build(repo: Path, out_path: Path, lang: str = "pt") -> dict:
 
     # --- Cabecalho TES4 ------------------------------------------------------
     num_records = 4
-    next_object_id = 0x00000821
+    next_object_id = 0x00000831
     hedrs = [
         sub(b"HEDR", struct.pack("<fII", 1.0, num_records, next_object_id)),
         sub(b"CNAM", zstr("UQM")),

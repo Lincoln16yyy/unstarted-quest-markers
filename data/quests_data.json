@@ -1191,6 +1191,7 @@
       "requires": "BoS304",
       "requires_stage": 0,
       "requires_not_stage": 10,
+      "requires_release": "BoS302B",
       "hint": "falar com Kells na Prydwen",
       "hint_en": "talk to Kells on the Prydwen"
     },
@@ -1228,6 +1229,7 @@
       "requires": "BoS304",
       "requires_stage": 0,
       "requires_not_stage": 10,
+      "requires_release": "BoS302B",
       "hint": "falar com Kells na Prydwen",
       "hint_en": "talk to Kells on the Prydwen"
     },
@@ -1265,6 +1267,7 @@
       "requires": "BoS304",
       "requires_stage": 0,
       "requires_not_stage": 10,
+      "requires_release": "BoS302B",
       "hint": "falar com Kells (ou Danse) na Prydwen",
       "hint_en": "talk to Kells (or Danse) on the Prydwen"
     },
