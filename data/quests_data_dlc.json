@@ -260,7 +260,8 @@
         "name": "Far Harbor",
         "source": "location"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Teddy Wright em Far Harbor"
     },
     {
       "editor_id": "DLC03FarHarborM03",
@@ -707,7 +708,8 @@
         "edid": "",
         "source": "location"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com Kells na Prydwen"
     },
     {
       "editor_id": "DLC04MS01",
@@ -866,7 +868,8 @@
         "name": "MoseleyInstituteMarker (Dr. Moseley no Instituto)",
         "source": "quest alias MoseleyInstituteMarker"
       },
-      "gate": "institute"
+      "gate": "institute",
+      "hint": "falar com Dr. Moseley no Instituto"
     }
   ]
 }

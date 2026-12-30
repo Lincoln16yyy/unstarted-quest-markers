@@ -439,7 +439,11 @@ def build(repo: Path, out_path: Path) -> dict:
         target_aliases.append((fill_sig, tfid))
 
         coords = entry.get("approx_coords") or {}
-        marker_name = coords.get("vanilla_marker_name") or entry.get("start_location") or "local"
+        hint = entry.get("hint")
+        if hint:
+            marker_name = hint
+        else:
+            marker_name = coords.get("vanilla_marker_name") or entry.get("start_location") or "local"
         objective_labels.append("Inicio: " + marker_name)
         ws_name = coords.get("worldspace")
         if ws_name not in WORLDSPACES:

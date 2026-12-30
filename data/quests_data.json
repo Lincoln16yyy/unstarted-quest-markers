@@ -37,7 +37,8 @@
         "name": "Laboratório Cambridge Polymer",
         "source": "location"
       },
-      "gate": null
+      "gate": null,
+      "hint": "explorar o Laboratório Cambridge Polymer"
     },
     {
       "editor_id": "MS14",
@@ -100,7 +101,8 @@
         "name": "Trinity Tower",
         "source": "location"
       },
-      "gate": null
+      "gate": null,
+      "hint": "subir a Trinity Tower e resgatar Rex"
     },
     {
       "editor_id": "V81_03",
@@ -544,7 +546,8 @@
         "name": "Galeria Pickman",
         "source": "location"
       },
-      "gate": null
+      "gate": null,
+      "hint": "explorar a Galeria Pickman"
     },
     {
       "editor_id": "FFGoodneighbor02",
@@ -766,7 +769,8 @@
         "name": "Museu de Bruxaria",
         "source": "location"
       },
-      "gate": null
+      "gate": null,
+      "hint": "explorar o Museu de Bruxaria"
     },
     {
       "editor_id": "MS13FindPhoto",
@@ -928,7 +932,8 @@
         "name": "Refúgio 75",
         "source": "location"
       },
-      "gate": null
+      "gate": null,
+      "hint": "explorar o Refúgio 75"
     },
     {
       "editor_id": "V81_00_Intro",
@@ -959,7 +964,8 @@
         "name": "Refúgio 81",
         "source": "location"
       },
-      "gate": null
+      "gate": null,
+      "hint": "explorar o Refúgio 81"
     },
     {
       "editor_id": "DN121",
@@ -1119,7 +1125,8 @@
         "edid": "",
         "source": "location"
       },
-      "gate": "bos"
+      "gate": "bos",
+      "hint": "falar com Kells na Prydwen"
     },
     {
       "editor_id": "BoSM02",
@@ -1151,7 +1158,8 @@
         "edid": "",
         "source": "location"
       },
-      "gate": "bos"
+      "gate": "bos",
+      "hint": "falar com Kells na Prydwen"
     },
     {
       "editor_id": "BoSM01",
@@ -1183,7 +1191,8 @@
         "edid": "",
         "source": "location"
       },
-      "gate": "bos"
+      "gate": "bos",
+      "hint": "falar com Kells (ou Danse) na Prydwen"
     },
     {
       "editor_id": "RRM01",
@@ -1536,7 +1545,8 @@
         "name": "Garagem dos Gatos do Átomo",
         "source": "location"
       },
-      "gate": null
+      "gate": null,
+      "hint": "explorar a Garagem dos Gatos do Átomo"
     },
     {
       "editor_id": "FFDiamondCity03",
@@ -1599,7 +1609,8 @@
         "name": "Zona de Combate",
         "source": "location"
       },
-      "gate": null
+      "gate": null,
+      "hint": "explorar a Zona de Combate"
     },
     {
       "editor_id": "MS07",
@@ -1697,7 +1708,8 @@
         "name": "Jamaica Plain",
         "source": "location"
       },
-      "gate": null
+      "gate": null,
+      "hint": "procurar tesouros em Jamaica Plain"
     },
     {
       "editor_id": "FFDiamondCity05",
@@ -1792,7 +1804,8 @@
         "name": "Parada de caminhoneiros Red Rocket",
         "source": "location"
       },
-      "gate": null
+      "gate": null,
+      "hint": "encontrar Dogmeat no Posto Red Rocket"
     },
     {
       "editor_id": "DN083_Barney",
@@ -1823,7 +1836,8 @@
         "name": "Casa da Família Rook",
         "source": "location"
       },
-      "gate": null
+      "gate": null,
+      "hint": "explorar a Casa da Família Rook"
     },
     {
       "editor_id": "FFGoodneighbor03",
@@ -2269,7 +2283,8 @@
         "name": "Fábrica da General Atomics",
         "source": "location"
       },
-      "gate": null
+      "gate": null,
+      "hint": "explorar a Fábrica da General Atomics"
     },
     {
       "editor_id": "DN019JoinCult",
@@ -2364,7 +2379,8 @@
         "name": "O Instituto",
         "source": "location"
       },
-      "gate": null
+      "gate": null,
+      "hint": "voltar ao Instituto (após ser banido)"
     },
     {
       "editor_id": "FFDiamondCity10",
@@ -2430,7 +2446,8 @@
       "gate": null,
       "requires": "MQ104",
       "requires_stage": -1,
-      "requires_not_stage": 0
+      "requires_not_stage": 0,
+      "hint": "ler as anotações do caso Earl Sterling na agência Valentine"
     },
     {
       "editor_id": "MS07b",
@@ -2461,7 +2478,8 @@
         "name": "Faneuil Hall",
         "source": "location"
       },
-      "gate": null
+      "gate": null,
+      "hint": "ir ao topo de Faneuil Hall"
     },
     {
       "editor_id": "FFGoodneighbor01",
@@ -2632,7 +2650,8 @@
         "name": "Diamond City",
         "source": "location"
       },
-      "gate": null
+      "gate": null,
+      "hint": "ler o cartaz de procurado em Diamond City"
     },
     {
       "editor_id": "FFDiamondCityWanted04",
@@ -2663,7 +2682,8 @@
         "name": "Diamond City",
         "source": "location"
       },
-      "gate": null
+      "gate": null,
+      "hint": "ler o cartaz de procurado em Diamond City"
     },
     {
       "editor_id": "FFDiamondCityWanted07",
@@ -2694,7 +2714,8 @@
         "name": "Diamond City",
         "source": "location"
       },
-      "gate": null
+      "gate": null,
+      "hint": "ler o cartaz de procurado em Diamond City"
     },
     {
       "editor_id": "FFDiamondCity12",
@@ -2725,7 +2746,8 @@
         "name": "Diamond City",
         "source": "location"
       },
-      "gate": null
+      "gate": null,
+      "hint": "falar com os irmãos em Diamond City"
     }
   ]
 }
