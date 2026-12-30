@@ -2,7 +2,11 @@
 
 ## 1.0.1 (em preparação, não publicado)
 
-- Revisão da branch `review-items` (30/12/2026): `InstKickOut` removida da lista (quest auto-iniciada ao ser banido); missões do Kells bloqueadas durante `BoS304` (`Ad Victoriam`, estágio 10); `RepairAliases` corrigido para ignorar `ActorBase`; `DataRevision` subiu para 11; `DiagnoseAvailability` conta pré-requisito e NPC desabilitado; MCM em inglês e build `-Lang en` com ZIP separado. A auditoria dos 111 pré-requisitos e a confirmação de alvos/dicas no FO4Edit ficam registradas em `docs/PREREQ_AUDIT.md`, com pendências marcadas.
+- Correção de saves da 1.0.0: a quest controladora passou a usar o FormID `03000830` (antes `03000820`), e os dois MCMs foram atualizados para `UQM.esp|000830`. A quest nova não tem aliases preenchidos no save antigo, então o jogo preenche todos os alvos de novo, inclusive os NPCs. `DataRevision` subiu para 12.
+- `InstKickOut` removida da lista (quest auto-iniciada ao ser banido); pendente decisão do usuário se deve voltar.
+- Missões do Kells (`BoSM01`, `BoSM02`, `BoSM04`, `DLC03Acadia_BoS`) bloqueadas com `requires = BoS304` e `requires_not_stage = 10`: `BoS304` (`Ad Victoriam`, FormID `0x00173ED9` no dump do FO4Edit) inicia `BoS302B` (`Tactical Thinking`, FormID `0x00107A1C`), que manda o Kells matar a Ferrovia.
+- `RepairAliases` corrigido para ignorar `ActorBase`; `DataRevision` subiu para 12; `DiagnoseAvailability` conta pré-requisito e NPC desabilitado.
+- MCM em inglês e build `-Lang en` com ZIP separado. A auditoria dos 111 pré-requisitos e as pendências de FO4Edit ficam em `docs/PREREQ_AUDIT.md`.
 
 - Reancoradas todas as entradas de Diamond City e Goodneighbor para os marcadores e worldspaces corretos: `0001CAD5` (`Diamond City`, worldspace `00000F94`) e `00022628` (`Goodneighbor`, worldspace `00054BD5`). Antes elas usavam marcadores da Commonwealth (`0014536B` Apartamentos Parkview e `001A5B66` Livraria Old Corner), o que exibia o nome do local errado e quebrava a escolha do alvo mais próximo dentro dessas cidades.
 - Corrigidos os alvos/âncoras de `FFDiamondCity02` (alvo passou a ser a NPC Geneva), `MS07c` (âncora em Diamond City), `COMMacCreadyQuest` (âncora em Goodneighbor) e `BoSM01` (âncora em A Prydwen).
