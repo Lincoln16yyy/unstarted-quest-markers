@@ -22,7 +22,7 @@
           "help": "Revela o ponto elegivel mais proximo do jogador.",
           "action": {
             "type": "CallFunction",
-            "form": "UQM.esp|000820",
+            "form": "UQM.esp|000830",
             "function": "RevealNext"
           }
         },
@@ -32,7 +32,7 @@
           "help": "Preenche as vagas disponiveis, ate cinco marcadores ativos.",
           "action": {
             "type": "CallFunction",
-            "form": "UQM.esp|000820",
+            "form": "UQM.esp|000830",
             "function": "RevealFive"
           }
         },
@@ -42,7 +42,7 @@
           "help": "Reavalia as missoes e atualiza os marcadores ativos.",
           "action": {
             "type": "CallFunction",
-            "form": "UQM.esp|000820",
+            "form": "UQM.esp|000830",
             "function": "ForceRefresh"
           }
         },
@@ -52,7 +52,7 @@
           "help": "Mostra quantas quests estao elegiveis, sem revelar nomes.",
           "action": {
             "type": "CallFunction",
-            "form": "UQM.esp|000820",
+            "form": "UQM.esp|000830",
             "function": "DiagnoseAvailability"
           }
         },
@@ -62,7 +62,7 @@
           "help": "Remove os marcadores do mapa. Eles nao voltam ate serem revelados de novo.",
           "action": {
             "type": "CallFunction",
-            "form": "UQM.esp|000820",
+            "form": "UQM.esp|000830",
             "function": "HideAll"
           }
         }

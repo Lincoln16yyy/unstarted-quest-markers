@@ -2,7 +2,7 @@
 """Gera o plugin UQM.esp do mod Unstarted Quest Markers.
 
 O plugin gerado contem:
-  * QUST 03000820 UQM_QuestController: quest Misc que roda desde o inicio, com
+  * QUST 03000830 UQM_QuestController: quest Misc que roda desde o inicio, com
     112 objetivos (QOBJ) neutros (85 base + 27 DLC), com o nome localizado do
     local de inicio. Cada objetivo aponta (QSTA) para um alias proprio,
     preenchido com o NPC/objeto que inicia a quest (Unique Actor/ALUA ou
@@ -36,7 +36,7 @@ from pathlib import Path
 MASTERS = ["Fallout4.esm", "DLCCoast.esm", "DLCNukaWorld.esm"]
 SELF_INDEX = len(MASTERS)  # 0x03 no UQM.esp
 
-QUST_FID = 0x03000820
+QUST_FID = 0x03000830
 HOLOTAPE_FID = 0x03000811
 TERMINAL_FID = 0x03000812
 DATAREV_FID = 0x03000813
@@ -102,7 +102,7 @@ PREREQ_QUESTS = {
     "MQ104": 0x0001F25E,    # Nao e bem Sao Valentim
     "MQ202": 0x000229E9,    # Mentes Perigosas
     "MS13PaulDies": 0x0008806F,  # Morte de Paul Pembroke (Diamond City Blues)
-    "BoS304": 0x00173ED9,      # Ad Victoriam (bloqueia missoes do Kells quando tatico para matar a Ferrovia)
+    "BoS304": 0x00173ED9,      # Ad Victoriam: estagio 10 inicia Tactical Thinking (BoS302B), que manda o Kells matar a Ferrovia
 }
 
 # Mapeamento worldspace (JSON) -> FormIDs no espaco de indices do UQM.esp.

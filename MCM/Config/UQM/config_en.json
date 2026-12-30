@@ -22,7 +22,7 @@
           "help": "Reveals the nearest eligible point to the player.",
           "action": {
             "type": "CallFunction",
-            "form": "UQM.esp|000820",
+            "form": "UQM.esp|000830",
             "function": "RevealNext"
           }
         },
@@ -32,7 +32,7 @@
           "help": "Fills the available slots, up to five active markers.",
           "action": {
             "type": "CallFunction",
-            "form": "UQM.esp|000820",
+            "form": "UQM.esp|000830",
             "function": "RevealFive"
           }
         },
@@ -42,7 +42,7 @@
           "help": "Rechecks quests and updates the active markers.",
           "action": {
             "type": "CallFunction",
-            "form": "UQM.esp|000820",
+            "form": "UQM.esp|000830",
             "function": "ForceRefresh"
           }
         },
@@ -52,7 +52,7 @@
           "help": "Shows how many quests are eligible without revealing names.",
           "action": {
             "type": "CallFunction",
-            "form": "UQM.esp|000820",
+            "form": "UQM.esp|000830",
             "function": "DiagnoseAvailability"
           }
         },
@@ -62,7 +62,7 @@
           "help": "Removes the markers from the map. They do not return until revealed again.",
           "action": {
             "type": "CallFunction",
-            "form": "UQM.esp|000820",
+            "form": "UQM.esp|000830",
             "function": "HideAll"
           }
         }
