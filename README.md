@@ -6,7 +6,7 @@
 
 ## O que faz
 
-O mod adiciona a fita **Unstarted Quest Markers** ao Pip-Boy. Com ela, você pode revelar pontos de início de missões ainda não iniciadas (até cinco ativos), atualizar os pontos existentes, diagnosticar por que nenhum alvo está disponível ou ocultar todos os pontos. O objetivo aparece como **Ponto de Interesse** e some quando a missão real começa ou termina.
+O mod adiciona a fita **Unstarted Quest Markers** ao Pip-Boy. Com ela, você pode revelar pontos de início de missões ainda não iniciadas (até cinco ativos), atualizar os pontos existentes, diagnosticar por que nenhum alvo está disponível ou ocultar todos os pontos. O objetivo aparece como **Ponto de Interesse** e some quando a missão real começa ou termina. Missões de Far Harbor e Nuka-World só são recomendadas quando você está no mapa do DLC correspondente.
 
 O texto dentro do mod está em português. Há um pacote separado em inglês (`UQM-1.0.1-EN.zip`) com rótulos, terminal e MCM em inglês; as notificações do script ainda estão em português (pendente).
 

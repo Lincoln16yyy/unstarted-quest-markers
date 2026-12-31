@@ -12,8 +12,8 @@ Scriptname UQM_QuestTrackerScript extends Quest
 ; O menu do terminal nativo e o MCM chamam as funcoes de controle dos marcadores.
 ;   - revela o ponto elegivel mais proximo ou preenche ate cinco vagas;
 ;   - remove pontos de quests com progresso ou concluidas;
-;   - quests bloqueadas por faccao (gate) ou com o NPC iniciador morto nao
-;     sao reveladas.
+;   - quests bloqueadas por faccao (gate), fora do mapa de DLC (Far Harbor ou
+;     Nuka-World) ou com o NPC iniciador morto nao sao reveladas.
 ;
 ; Eventos:
 ;   OnInit             -> dispara quando a quest controladora inicia
@@ -374,6 +374,7 @@ Function DiagnoseAvailability()
     int startedQuest = 0
     int completedQuest = 0
     int factionBlocked = 0
+    int mapBlocked = 0
     int prereqBlocked = 0
     int banishBlocked = 0
     int emptyAlias = 0
@@ -404,6 +405,8 @@ Function DiagnoseAvailability()
                 startedQuest += 1
             elseif !FactionAllowed(i)
                 factionBlocked += 1
+            elseif !MapAllows(i)
+                mapBlocked += 1
             else
                 ; pre-requisito
                 if !PrereqAllows(i)
@@ -439,8 +442,8 @@ Function DiagnoseAvailability()
         i += 1
     endwhile
 
-    Debug.Notification("UQM diag: eleg " + available + ", ini " + startedQuest + ", concl " + completedQuest + ", fac " + factionBlocked + ", prereq " + prereqBlocked + ", banido " + banishBlocked + ", desativada " + hiddenByDesign + ", alias " + emptyAlias + ", morto " + deadActor + ", desab " + disabledActor + ", None " + missingQuest + ".")
-    Debug.Trace("[UQM] Diagnose: total=" + TargetQuests.Length + " available=" + available + " missingQuest=" + missingQuest + " started=" + startedQuest + " completed=" + completedQuest + " factionBlocked=" + factionBlocked + " prereqBlocked=" + prereqBlocked + " banishBlocked=" + banishBlocked + " hiddenByDesign=" + hiddenByDesign + " emptyAlias=" + emptyAlias + " deadActor=" + deadActor + " disabledActor=" + disabledActor)
+    Debug.Notification("UQM diag: eleg " + available + ", ini " + startedQuest + ", concl " + completedQuest + ", fac " + factionBlocked + ", mapa " + mapBlocked + ", prereq " + prereqBlocked + ", banido " + banishBlocked + ", desativada " + hiddenByDesign + ", alias " + emptyAlias + ", morto " + deadActor + ", desab " + disabledActor + ", None " + missingQuest + ".")
+    Debug.Trace("[UQM] Diagnose: total=" + TargetQuests.Length + " available=" + available + " missingQuest=" + missingQuest + " started=" + startedQuest + " completed=" + completedQuest + " factionBlocked=" + factionBlocked + " mapBlocked=" + mapBlocked + " prereqBlocked=" + prereqBlocked + " banishBlocked=" + banishBlocked + " hiddenByDesign=" + hiddenByDesign + " emptyAlias=" + emptyAlias + " deadActor=" + deadActor + " disabledActor=" + disabledActor)
     Debug.Trace("[UQM] Empty alias indices: " + emptyAliasIndices)
 EndFunction
 
@@ -498,6 +501,9 @@ bool Function IsAvailable(int i)
     if !FactionAllowed(i)
         return false
     endif
+    if !MapAllows(i)
+        return false
+    endif
     ReferenceAlias a = (GetAlias(i + 1)) as ReferenceAlias
     if a == None
         return false
@@ -550,6 +556,48 @@ bool Function IsHiddenQuest(Quest q)
     endif
     Quest hideEdna = Game.GetFormFromFile(0x00145676, "Fallout4.esm") as Quest
     return hideEdna != None && q == hideEdna
+EndFunction
+
+
+; Indice do plugin de um Form no load order (0 = Fallout4.esm).
+int Function PluginIndex(Form f)
+    if f == None
+        return 0
+    endif
+    return f.GetFormID() / 16777216
+EndFunction
+
+
+; Quests de outro mapa (Far Harbor, Nuka-World): a worldspace da quest e de
+; um plugin de DLC (indice de load order maior que zero). A quest so e
+; recomendada quando o jogador esta nesse mapa: na mesma worldspace, em outra
+; worldspace do mesmo DLC ou em uma Location do mesmo DLC (cobre interiores
+; como Acadia, Nucleo, Vault 118 e Nuka-Town). Quests do Commonwealth, Diamond
+; City e Goodneighbor (indice 0) nao sao restringidas.
+bool Function MapAllows(int i)
+    if QuestWorldspaces == None || i >= QuestWorldspaces.Length
+        return true
+    endif
+    Worldspace qws = QuestWorldspaces[i]
+    int mapIndex = PluginIndex(qws)
+    if mapIndex == 0
+        return true
+    endif
+    Actor p = Game.GetPlayer()
+    if p == None
+        return false
+    endif
+    Worldspace pws = p.GetWorldSpace()
+    if pws != None
+        if pws == qws || PluginIndex(pws) == mapIndex
+            return true
+        endif
+    endif
+    Location loc = p.GetCurrentLocation()
+    if loc != None && PluginIndex(loc) == mapIndex
+        return true
+    endif
+    return false
 EndFunction
 
 

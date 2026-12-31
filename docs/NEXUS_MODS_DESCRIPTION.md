@@ -6,7 +6,7 @@ Find neutral, spoiler-free markers for a curated list of unstarted Fallout 4 que
 
 ## Description
 
-Unstarted Quest Markers adds neutral quest objectives for a curated set of 112 finite quests that have not started yet. The marker shows the starting location without revealing the quest name or details. When the real quest starts or finishes, the neutral point is removed.
+Unstarted Quest Markers adds neutral quest objectives for a curated set of 112 finite quests that have not started yet. The marker shows the starting location without revealing the quest name or details. When the real quest starts or finishes, the neutral point is removed. Far Harbor and Nuka-World quests are recommended only while you are in the matching DLC map.
 
 Open the Unstarted Quest Markers holotape and use the native Pip-Boy terminal menu to reveal one point, fill up to five available slots, refresh active points, diagnose eligibility, or hide all points. Mouse, directional keys, confirm, and the native back control are handled by the game. The optional Mod Configuration Menu offers the same actions.
 
