@@ -36,7 +36,10 @@
 
 ## O que precisa ser testado em jogo
 - Marcador do Instituto aparece só depois do banimento e some quando a quest é concluída.
-- Marcadores do Kells ficam ocultos durante `BoS304` (`Ad Victoriam`, estágio 10) e voltam quando `BoS302B` (`Tactical Thinking`) é concluída.
+- Marcadores do Kells ficam ocultos enquanto `BoS302B` (`Tactical Thinking`) estiver rodando (inclusive antes de falar com Kells) e voltam quando `BoS302B` é concluída. Em save antigo, o script também bloqueia pela quest de liberação (`requires_release = BoS302B`) mesmo que o gatilho gravado seja `BoS304`.
 - Save que já usa a quest `03000830` mantém as 111 posições antigas e ganha o alias novo no índice 111; `DataRevision = 13` roda a migração.
 - Diagnóstico mostra contagens de pré-requisito e NPC desabilitado.
+- `DLC03Acadia_Institute` não aparece mais na lista de recomendações; o marcador do Dr. Moseley não deve mais levar a um lugar vazio. A quest continua no jogo e começa normalmente por script.
+- `FFDiamondCity10` também não aparece mais na lista de recomendações; o marcador não deve mais apontar para o Danny Sullivan guarda do portão. A quest continua no jogo e começa normalmente no fim de jogo.
+- `FFDiamondCity09` também não aparece mais na lista de recomendações; o marcador não deve mais apontar para a Miss Edna antes da missão. A quest continua no jogo e é iniciada pelo Story Manager quando as condições são cumpridas.
 - ZIP em inglês instala e mostra MCM/terminal em inglês.

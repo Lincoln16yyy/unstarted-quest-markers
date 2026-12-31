@@ -1188,7 +1188,7 @@
         "source": "location"
       },
       "gate": "bos",
-      "requires": "BoS304",
+      "requires": "BoS302B",
       "requires_stage": 0,
       "requires_not_stage": 10,
       "requires_release": "BoS302B",
@@ -1226,7 +1226,7 @@
         "source": "location"
       },
       "gate": "bos",
-      "requires": "BoS304",
+      "requires": "BoS302B",
       "requires_stage": 0,
       "requires_not_stage": 10,
       "requires_release": "BoS302B",
@@ -1264,7 +1264,7 @@
         "source": "location"
       },
       "gate": "bos",
-      "requires": "BoS304",
+      "requires": "BoS302B",
       "requires_stage": 0,
       "requires_not_stage": 10,
       "requires_release": "BoS302B",
@@ -2480,7 +2480,7 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "",
+      "notes": "Iniciada pelo Story Manager (FFDiamondCity09QuestNode), nao por dialogo; antes disso a Miss Edna so tem falas da escola e o marcador nela nao inicia nada. Quando a missao comeca, ela e movida para a capela e a cena do casamento roda. Por isso a quest nao e recomendada (mantida no mesmo indice e ocultada por IsHiddenQuest).",
       "target": {
         "type": "npc",
         "form_id": "00002EF4",
@@ -2514,7 +2514,7 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Comeca ao chegar em Diamond City depois de ser banido do Instituto (Political Leanings) ou apos o fim de jogo pelos Minutemen; Danny Sullivan fica ferido perto da prefeitura. Fica indisponivel se o jogador terminar o jogo pelo Instituto.",
+      "notes": "Comeca sozinha no fim de jogo (ao chegar em Diamond City depois de ser banido do Instituto ou apos o fim de jogo pelos Minutemen); antes disso o Danny Sullivan e o guarda do portao e so fala frases genericas. Quando a missao comeca, ele fica ferido e e movido para perto da prefeitura. Por isso a quest nao e recomendada (mantida no mesmo indice e ocultada por IsHiddenQuest).",
       "target": {
         "type": "npc",
         "form_id": "000190BF",

@@ -102,8 +102,8 @@ PREREQ_QUESTS = {
     "MQ104": 0x0001F25E,    # Nao e bem Sao Valentim
     "MQ202": 0x000229E9,    # Mentes Perigosas
     "MS13PaulDies": 0x0008806F,  # Morte de Paul Pembroke (Diamond City Blues)
-    "BoS304": 0x00173ED9,      # Ad Victoriam: estagio 10 inicia Tactical Thinking (BoS302B), que manda o Kells matar a Ferrovia
-    "BoS302B": 0x00107A1C,     # Tactical Thinking: ao concluir, libera as missoes do Kells
+    "BoS304": 0x00173ED9,      # Ad Victoriam (mantido para consulta; nao e mais o gatilho do Kells)
+    "BoS302B": 0x00107A1C,     # Tactical Thinking: bloqueia o Kells enquanto roda e libera ao concluir
 }
 
 INSTKICKOUT_FID = 0x0016D036

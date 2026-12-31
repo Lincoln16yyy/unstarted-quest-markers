@@ -14,6 +14,7 @@ Nenhum item foi confirmado na build 1.0.0 com ESL/ESPFE (`UQM.esp` com flag `0x2
 - [ ] Não aparece a mensagem de "Local descoberto".
 - [ ] Ao iniciar a missão real, o `Ponto de Interesse` some e fica o marcador nativo.
 - [ ] Quests de facção incompatível e NPC iniciador morto não aparecem.
+- [ ] No Commonwealth, missões de Far Harbor e Nuka-World não são recomendadas; dentro do mapa de cada DLC, elas voltam a ser elegíveis.
 - [ ] Depois de salvar e carregar o save, os pontos revelados continuam corretos.
 - [ ] Com `VerboseLog = true`, `Papyrus.0.log` tem linhas `[UQM]` e nenhum erro relacionado ao mod.
 - [ ] Com o MCM instalado, os mesmos controles funcionam pelo MCM.
