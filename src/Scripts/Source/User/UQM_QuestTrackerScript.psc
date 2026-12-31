@@ -379,6 +379,7 @@ Function DiagnoseAvailability()
     int emptyAlias = 0
     int deadActor = 0
     int disabledActor = 0
+    int hiddenByDesign = 0
     int available = 0
     string emptyAliasIndices = ""
     int i = 0
@@ -389,6 +390,8 @@ Function DiagnoseAvailability()
             Quest q = TargetQuests[i]
             if q == None
                 missingQuest += 1
+            elseif IsHiddenQuest(q)
+                hiddenByDesign += 1
             elseif q.IsCompleted()
                 completedQuest += 1
             elseif q == InstKickOutQuest
@@ -436,8 +439,8 @@ Function DiagnoseAvailability()
         i += 1
     endwhile
 
-    Debug.Notification("UQM diag: eleg " + available + ", ini " + startedQuest + ", concl " + completedQuest + ", fac " + factionBlocked + ", prereq " + prereqBlocked + ", banido " + banishBlocked + ", alias " + emptyAlias + ", morto " + deadActor + ", desab " + disabledActor + ", None " + missingQuest + ".")
-    Debug.Trace("[UQM] Diagnose: total=" + TargetQuests.Length + " available=" + available + " missingQuest=" + missingQuest + " started=" + startedQuest + " completed=" + completedQuest + " factionBlocked=" + factionBlocked + " prereqBlocked=" + prereqBlocked + " banishBlocked=" + banishBlocked + " emptyAlias=" + emptyAlias + " deadActor=" + deadActor + " disabledActor=" + disabledActor)
+    Debug.Notification("UQM diag: eleg " + available + ", ini " + startedQuest + ", concl " + completedQuest + ", fac " + factionBlocked + ", prereq " + prereqBlocked + ", banido " + banishBlocked + ", desativada " + hiddenByDesign + ", alias " + emptyAlias + ", morto " + deadActor + ", desab " + disabledActor + ", None " + missingQuest + ".")
+    Debug.Trace("[UQM] Diagnose: total=" + TargetQuests.Length + " available=" + available + " missingQuest=" + missingQuest + " started=" + startedQuest + " completed=" + completedQuest + " factionBlocked=" + factionBlocked + " prereqBlocked=" + prereqBlocked + " banishBlocked=" + banishBlocked + " hiddenByDesign=" + hiddenByDesign + " emptyAlias=" + emptyAlias + " deadActor=" + deadActor + " disabledActor=" + disabledActor)
     Debug.Trace("[UQM] Empty alias indices: " + emptyAliasIndices)
 EndFunction
 
@@ -482,6 +485,9 @@ bool Function IsAvailable(int i)
     if q == None || q.IsCompleted()
         return false
     endif
+    if IsHiddenQuest(q)
+        return false
+    endif
     if q == InstKickOutQuest
         if PlayerInstituteKickedOut == None || PlayerInstituteKickedOut.GetValueInt() == 0
             return false
@@ -513,6 +519,37 @@ bool Function IsAvailable(int i)
         return false
     endif
     return true
+EndFunction
+
+
+; Quests que nao devem ser recomendadas (a entrada fica na lista so para
+; preservar os indices dos saves):
+;   - DLC03Acadia_Institute (01013F3A, Forbidden Knowledge): iniciada por
+;     script ao fim de DLC03MQ01. O Dr. Moseley so e colocado no Instituto
+;     quando a missao comeca; antes disso o marcador aponta para um lugar
+;     vazio.
+;   - FFDiamondCity10 (001764DF, In Sheep's Clothing): a missao comeca sozinha
+;     no fim de jogo; antes disso o marcador aponta para o Danny Sullivan
+;     guarda do portao, que so fala frases genericas. Quando a missao comeca,
+;     ele e ferido e movido para perto da prefeitura.
+;   - FFDiamondCity09 (00145676, Wedding Day): a missao e iniciada pelo Story
+;     Manager (no FFDiamondCity09QuestNode), nao por dialogo. Antes disso a
+;     Miss Edna so tem falas da escola; quando a missao comeca, ela e movida
+;     para a capela e a cena do casamento roda.
+bool Function IsHiddenQuest(Quest q)
+    if q == None
+        return false
+    endif
+    Quest hideCoast = Game.GetFormFromFile(0x01013F3A, "DLCCoast.esm") as Quest
+    if hideCoast != None && q == hideCoast
+        return true
+    endif
+    Quest hideDanny = Game.GetFormFromFile(0x001764DF, "Fallout4.esm") as Quest
+    if hideDanny != None && q == hideDanny
+        return true
+    endif
+    Quest hideEdna = Game.GetFormFromFile(0x00145676, "Fallout4.esm") as Quest
+    return hideEdna != None && q == hideEdna
 EndFunction
 
 

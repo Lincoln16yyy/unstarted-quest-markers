@@ -914,7 +914,7 @@
       },
       "is_radiant": false,
       "enabled_by_default": true,
-      "notes": "Dada pelo Dr. Moseley no Instituto (Sistemas Avancados) depois de descobrir Acadia e estar aliado ao Instituto. O NPC fica desabilitado em Far Harbor ate a missao ser liberada; o alvo e o marcador onde ele fica no Instituto (MoseleyInstituteMarker, 000B26A0).",
+      "notes": "Desativada na recomendacao: a quest e iniciada por script (DLC03MQ01, estagio 400; DLC03MQ03/MQ05 em alguns casos) e o Dr. Moseley so e movido e habilitado no Instituto quando ela comeca. Antes disso o marcador fica vazio e o NPC nao tem dialogo. A entrada permanece na lista para nao mudar os indices dos saves.",
       "target": {
         "type": "ref",
         "form_id": "000B26A0",

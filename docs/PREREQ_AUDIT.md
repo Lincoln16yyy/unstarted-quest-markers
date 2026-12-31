@@ -77,8 +77,8 @@ A coluna **Status** separa o que foi conferido no dump do FO4Edit do que ainda d
 | MQ00MamaMurphy | The Sight | Fallout4.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
 | DN050 | Quality Assurance | Fallout4.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
 | DN019JoinCult | A Pillar of the Community | Fallout4.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
-| FFDiamondCity09 | Wedding Day | Fallout4.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
-| FFDiamondCity10 | In Sheep's Clothing | Fallout4.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
+| FFDiamondCity09 | Wedding Day | Fallout4.esm | - | 0 | 0 | - | nao recomendada: iniciada pelo Story Manager (FFDiamondCity09QuestNode), nao por dialogo; antes disso a Miss Edna so tem falas da escola; ocultada por IsHiddenQuest; confirmacao FO4Edit pendente |
+| FFDiamondCity10 | In Sheep's Clothing | Fallout4.esm | - | 0 | 0 | - | nao recomendada: quest comeca sozinha no fim de jogo e antes disso o alvo e o Danny guarda do portao (so frases genericas); ocultada por IsHiddenQuest; confirmacao FO4Edit pendente |
 | MS07a | The Disappearing Act | Fallout4.esm | MQ104 | -1 | 0 | - | regra existente: requires=MQ104, stage=-1, not_stage=0; fonte: dados do repositorio; confirmacao FO4Edit pendente |
 | MS07b | The Gilded Grasshopper | Fallout4.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
 | FFGoodneighbor01 | The Memory Den | Fallout4.esm | MQ104 | 0 | 50 | - | regra existente: requires=MQ104, stage=0, not_stage=50; fonte: dados do repositorio; confirmacao FO4Edit pendente |
@@ -115,7 +115,7 @@ A coluna **Status** separa o que foi conferido no dump do FO4Edit do que ainda d
 | DLC04RaiderKickout | Open Season | DLCNukaWorld.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
 | DLC04SettlementFF02 | Precious Medals | DLCNukaWorld.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
 | DLC04MS02 | Trip to the Stars | DLCNukaWorld.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
-| DLC03Acadia_Institute | Forbidden Knowledge | DLCCoast.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
+| DLC03Acadia_Institute | Forbidden Knowledge | DLCCoast.esm | - | 0 | 0 | - | nao recomendada: quest iniciada por script e Dr. Moseley so aparece depois que ela comeca; ocultada por IsHiddenQuest; confirmacao FO4Edit pendente |
 | InstKickOut | Banished from the Institute | Fallout4.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
 
 Total: 112 missões.
