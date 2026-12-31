@@ -36,7 +36,7 @@
 
 ## O que precisa ser testado em jogo
 - Marcador do Instituto aparece só depois do banimento e some quando a quest é concluída.
-- Marcadores do Kells ficam ocultos durante `BoS304` (`Ad Victoriam`, estágio 10) e voltam quando `BoS302B` (`Tactical Thinking`) é concluída.
+- Marcadores do Kells ficam ocultos enquanto `BoS302B` (`Tactical Thinking`) estiver rodando (inclusive antes de falar com Kells) e voltam quando `BoS302B` é concluída. Em save antigo, o script também bloqueia pela quest de liberação (`requires_release = BoS302B`) mesmo que o gatilho gravado seja `BoS304`.
 - Save que já usa a quest `03000830` mantém as 111 posições antigas e ganha o alias novo no índice 111; `DataRevision = 13` roda a migração.
 - Diagnóstico mostra contagens de pré-requisito e NPC desabilitado.
 - ZIP em inglês instala e mostra MCM/terminal em inglês.

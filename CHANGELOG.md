@@ -4,7 +4,7 @@
 
 - Correção de saves da 1.0.0: a quest controladora usa o FormID `03000830`, e os dois MCMs usam `UQM.esp|000830`. `DataRevision` subiu para 13.
 - `InstKickOut` restaurada no fim da lista (índice 111), visível só depois de `PlayerInstitute_KickedOut = 1` (GLOB `000C9B0D`) e antes de a quest ser concluída (estágio 200). Estágios confirmados no registro `QUST 0016D036`: 0, 10, 20, 100 e 200. O filtro `GetStage() > 0` tem exceção para ela.
-- Missões do Kells (`BoSM01`, `BoSM02`, `BoSM04`, `DLC03Acadia_BoS`) bloqueadas com `requires = BoS304`, `requires_not_stage = 10` e `requires_release = BoS302B`: `BoS304` (`Ad Victoriam`, `0x00173ED9`) inicia `BoS302B` (`Tactical Thinking`, `0x00107A1C`), que manda o Kells matar a Ferrovia; ao concluir `BoS302B`, as missões são liberadas.
+- Missões do Kells (`BoSM01`, `BoSM02`, `BoSM04`, `DLC03Acadia_BoS`) bloqueadas com `requires = BoS302B`, `requires_not_stage = 10` e `requires_release = BoS302B`: `BoS302B` (`Tactical Thinking`, `0x00107A1C`) é iniciada automaticamente no estágio 10 quando `BoS302` termina; enquanto estiver rodando (inclusive antes de falar com Kells), as missões do Kells ficam ocultas; ao concluir `BoS302B`, são liberadas. O script também bloqueia quando a quest de liberação está rodando, para cobrir saves antigos que guardaram `BoS304` como gatilho.
 - `RepairAliases` corrigido para ignorar `ActorBase`; `DiagnoseAvailability` conta pré-requisito, NPC desabilitado e bloqueio de banimento.
 - `next_object_id` do cabeçalho TES4 corrigido para `0x831`. MCM em inglês e build `-Lang en` com ZIP separado. A auditoria dos 112 pré-requisitos e as pendências de FO4Edit ficam em `docs/PREREQ_AUDIT.md`.
 

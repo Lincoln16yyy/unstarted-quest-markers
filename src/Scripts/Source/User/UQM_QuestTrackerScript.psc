@@ -403,42 +403,7 @@ Function DiagnoseAvailability()
                 factionBlocked += 1
             else
                 ; pre-requisito
-                bool blockedByPrereq = false
-                if PrereqQuests != None && i < PrereqQuests.Length
-                    Quest pq = PrereqQuests[i] as Quest
-                    if pq != None
-                        int rs = 0
-                        if PrereqStage != None && i < PrereqStage.Length
-                            rs = PrereqStage[i]
-                        endif
-                        int rns = 0
-                        if PrereqNotStage != None && i < PrereqNotStage.Length
-                            rns = PrereqNotStage[i]
-                        endif
-                        if rs == -1
-                            if !pq.IsCompleted()
-                                blockedByPrereq = true
-                            endif
-                        elseif rs > 0
-                            if !pq.GetStageDone(rs)
-                                blockedByPrereq = true
-                            endif
-                        endif
-                        if rns > 0 && pq.GetStageDone(rns)
-                            bool released = false
-                            if PrereqRelease != None && i < PrereqRelease.Length
-                                Quest rel = PrereqRelease[i] as Quest
-                                if rel != None && rel.IsCompleted()
-                                    released = true
-                                endif
-                            endif
-                            if !released
-                                blockedByPrereq = true
-                            endif
-                        endif
-                    endif
-                endif
-                if blockedByPrereq
+                if !PrereqAllows(i)
                     prereqBlocked += 1
                 else
                     ReferenceAlias a = (GetAlias(i + 1)) as ReferenceAlias
@@ -544,42 +509,60 @@ bool Function IsAvailable(int i)
             return false
         endif
     endif
-    ; Gatilho (pre-requisito): a quest so e recomendada depois que o gatilho
-    ; for atingido. PrereqStage > 0 exige esse estagio concluido na quest
-    ; gatilho; PrereqStage == -1 exige a quest gatilho concluida; 0 = sem
-    ; exigencia positiva. PrereqNotStage > 0 bloqueia a partir desse estagio.
-    if PrereqQuests != None && i < PrereqQuests.Length
-        Quest pq = PrereqQuests[i] as Quest
-        if pq != None
-            int rs = 0
-            if PrereqStage != None && i < PrereqStage.Length
-                rs = PrereqStage[i]
+    if !PrereqAllows(i)
+        return false
+    endif
+    return true
+EndFunction
+
+
+; Gatilho (pre-requisito): a quest so e recomendada depois que o gatilho
+; for atingido. PrereqStage > 0 exige esse estagio concluido na quest
+; gatilho; PrereqStage == -1 exige a quest gatilho concluida; 0 = sem
+; exigencia positiva. PrereqNotStage > 0 bloqueia a partir desse estagio.
+; PrereqRelease: se a quest de liberacao estiver rodando (ex.: BoS302B,
+; Tactical Thinking), a quest monitorada fica bloqueada ate a liberacao
+; terminar. Isso cobre saves antigos cujo gatilho gravado ainda e outro.
+bool Function PrereqAllows(int i)
+    if PrereqQuests == None || i >= PrereqQuests.Length
+        return true
+    endif
+    Quest pq = PrereqQuests[i] as Quest
+    if pq != None
+        int rs = 0
+        if PrereqStage != None && i < PrereqStage.Length
+            rs = PrereqStage[i]
+        endif
+        int rns = 0
+        if PrereqNotStage != None && i < PrereqNotStage.Length
+            rns = PrereqNotStage[i]
+        endif
+        if rs == -1
+            if !pq.IsCompleted()
+                return false
             endif
-            int rns = 0
-            if PrereqNotStage != None && i < PrereqNotStage.Length
-                rns = PrereqNotStage[i]
+        elseif rs > 0
+            if !pq.GetStageDone(rs)
+                return false
             endif
-            if rs == -1
-                if !pq.IsCompleted()
-                    return false
-                endif
-            elseif rs > 0
-                if !pq.GetStageDone(rs)
-                    return false
-                endif
-            endif
-            if rns > 0 && pq.GetStageDone(rns)
-                bool released = false
-                if PrereqRelease != None && i < PrereqRelease.Length
-                    Quest rel = PrereqRelease[i] as Quest
-                    if rel != None && rel.IsCompleted()
-                        released = true
-                    endif
-                endif
-                if !released
-                    return false
+        endif
+        if rns > 0 && pq.GetStageDone(rns)
+            bool released = false
+            if PrereqRelease != None && i < PrereqRelease.Length
+                Quest rel = PrereqRelease[i] as Quest
+                if rel != None && rel.IsCompleted()
+                    released = true
                 endif
             endif
+            if !released
+                return false
+            endif
+        endif
+    endif
+    if PrereqRelease != None && i < PrereqRelease.Length
+        Quest activeRelease = PrereqRelease[i] as Quest
+        if activeRelease != None && activeRelease.IsRunning()
+            return false
         endif
     endif
     return true

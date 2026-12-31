@@ -750,7 +750,7 @@
         "source": "location"
       },
       "gate": "bos",
-      "requires": "BoS304",
+      "requires": "BoS302B",
       "requires_stage": 0,
       "requires_not_stage": 10,
       "requires_release": "BoS302B",

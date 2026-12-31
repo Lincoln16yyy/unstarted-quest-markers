@@ -39,9 +39,9 @@ A coluna **Status** separa o que foi conferido no dump do FO4Edit do que ainda d
 | MinRecruit03 | Returning the Favor | Fallout4.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
 | Min01 | Sanctuary | Fallout4.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
 | DN151 | Troubled Waters | Fallout4.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
-| BoSM04 | A Loose End | Fallout4.esm | BoS304 | 0 | 10 | BoS302B | regra existente: requires=BoS304, stage=0, not_stage=10, release=BoS302B; fonte: dados do repositorio; confirmacao FO4Edit pendente |
-| BoSM02 | Duty or Dishonor | Fallout4.esm | BoS304 | 0 | 10 | BoS302B | regra existente: requires=BoS304, stage=0, not_stage=10, release=BoS302B; fonte: dados do repositorio; confirmacao FO4Edit pendente |
-| BoSM01 | The Lost Patrol | Fallout4.esm | BoS304 | 0 | 10 | BoS302B | regra existente: requires=BoS304, stage=0, not_stage=10, release=BoS302B; fonte: dados do repositorio; confirmacao FO4Edit pendente |
+| BoSM04 | A Loose End | Fallout4.esm | BoS302B | 0 | 10 | BoS302B | bloqueia enquanto Tactical Thinking (BoS302B) roda; libera ao concluir; confirmacao FO4Edit pendente |
+| BoSM02 | Duty or Dishonor | Fallout4.esm | BoS302B | 0 | 10 | BoS302B | bloqueia enquanto Tactical Thinking (BoS302B) roda; libera ao concluir; confirmacao FO4Edit pendente |
+| BoSM01 | The Lost Patrol | Fallout4.esm | BoS302B | 0 | 10 | BoS302B | bloqueia enquanto Tactical Thinking (BoS302B) roda; libera ao concluir; confirmacao FO4Edit pendente |
 | RRM01 | Boston After Dark | Fallout4.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
 | RRR04 | Mercer Safehouse | Fallout4.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
 | RRR01a | Butcher's Bill | Fallout4.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
@@ -110,7 +110,7 @@ A coluna **Status** separa o que foi conferido no dump do FO4Edit do que ainda d
 | DLC03AtomM01 | Visions in the Fog | DLCCoast.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
 | DLC03CoA_FFNucleus01 | The Trial of Brother Devin | DLCCoast.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
 | DLC03CoA_FFNucleus02 | Witch Hunt | DLCCoast.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
-| DLC03Acadia_BoS | Search and Destroy | DLCCoast.esm | BoS304 | 0 | 10 | BoS302B | regra existente: requires=BoS304, stage=0, not_stage=10, release=BoS302B; fonte: dados do repositorio; confirmacao FO4Edit pendente |
+| DLC03Acadia_BoS | Search and Destroy | DLCCoast.esm | BoS302B | 0 | 10 | BoS302B | bloqueia enquanto Tactical Thinking (BoS302B) roda; libera ao concluir; confirmacao FO4Edit pendente |
 | DLC04MS01 | Cappy in a Haystack | DLCNukaWorld.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
 | DLC04RaiderKickout | Open Season | DLCNukaWorld.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
 | DLC04SettlementFF02 | Precious Medals | DLCNukaWorld.esm | - | 0 | 0 | - | sem requisito no JSON; confirmacao FO4Edit pendente |
